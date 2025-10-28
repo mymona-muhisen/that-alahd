@@ -1,0 +1,199 @@
+:root {
+  --accent: #2563eb;
+  --accent-2: #10b981;
+  --text-dark: #23395b;
+  --bg-soft: #f6f8fb;
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  direction: rtl;
+}
+
+header {
+  text-align: center;
+  color: #2b4c7e;
+}
+
+header p {
+  color: #3e485f;
+}
+
+
+
+
+body::-webkit-scrollbar {
+  width: 12px
+}
+
+body::-webkit-scrollbar-track {
+  background: #eaf0fa;
+  border-radius: 6px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: #142751;
+}
+
+
+/* body bg */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(180deg, #eaf0fa, #ffffff 60%);
+  font-family: "Almarai", "Tajawal", sans-serif;
+}
+
+/* container that holds the cards: center everything horizontally */
+.contract-list {
+  padding: 32px 24px;
+  gap: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* إضافة هذا السطر للتوسيط العمودي */
+  padding: 100px 0px 0px; /* نفس القيمة لتوحيد التصميم */
+}
+
+/*  حاوية البطاقات  */
+.services-list {
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  gap: 32px;
+  padding: 36px 32px 20px;
+  justify-content: center;
+}
+
+/* responsive: two cards (centered) */
+@media (max-width: 992px) {
+  .services-list {
+    grid-template-columns: repeat(2, 300px);
+    gap: 36px;
+    padding: 32px 16px;
+  }
+  .contract-list {
+    grid-template-columns: minmax(200px, 250);
+    gap: 10px;
+    padding: 20px 90px; /* ⬅️ زيادة الـ padding من الجانبين */
+  }
+}
+
+/* تحسين العرض على الشاشات الصغيرة - single column */
+@media (max-width: 600px) {
+  .services-list {
+    grid-template-columns: 300px;
+    gap: 20px;
+    padding: 24px 12px;
+    width: 100%;
+    justify-items: center;
+  }
+  .contract-list {
+    display: grid;
+    padding: 24px 16px;
+    width: 100%;
+  }
+}
+
+/*  البطاقة  */
+.project-card {
+  background-color: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(43, 76, 126, 0.08);
+  padding: 32px 24px;
+  text-align: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 270px;
+  text-decoration: none;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.09);
+}
+
+/* icon container — keep it on the inline start for RTL visually right */
+.project-card > div:first-child {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    180deg,
+    rgba(37, 99, 235, 0.08),
+    rgba(37, 99, 235, 0.02)
+  );
+}
+
+/* icons size as in الكود الثاني */
+.project-card i {
+  font-size: 26px;
+  color: #2563eb;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.project-card:hover i {
+  color: #23395b;
+  transform: scale(1.2);
+  animation: floatSlow 1.2s ease-in-out 1;
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/*  العنوان والوصف  */
+.project-card h3 {
+  font-family: "tajawal", sans-serif;
+  color: #2b4c7e;
+  margin: 0;
+  text-align: right;
+}
+
+.project-card p {
+  font-family: "tajawal", sans-serif;
+  font-size: 15px;
+  color: #6b7280;
+  margin: 0;
+  text-align: right;
+}
+
+/*  text */
+.card-text {
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+}
+
+/* footer  */
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(
+    90deg,
+    #2563eb,
+    #142751
+    
+  );
+  border-top-left-radius: 15px;
+  border-top-right-radius: 3px;
+  box-shadow: 0 -6px 30px rgba(15, 23, 42, 0.08);
+}
+
+footer p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+}
