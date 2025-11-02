@@ -3,10 +3,7 @@ import Header from "./components/header";
 import ServicesList from "./components/ServicesList";
 import ContractList from "./components/contractList";
 import { Route, Routes } from "react-router-dom";
-
 function App() {
-
-  
   return (
     <div className="App">
       <Routes>
@@ -24,7 +21,6 @@ function App() {
             title="إنشاء العقد"
             subtitle=" أنشئ عقدًا من الصفر أو استخدم قالب جاهز للتعديل."/>
             <ContractList/>
-              
           </>
         }/>
       </Routes>

@@ -10,13 +10,14 @@ export const ServicesData = [
     id: "file-signature",
     iconClass: "fa-solid fa-file-signature",
     title: "التوقيع والتوثيق الإلكتروني",
+    path : "/contract",
     desc: "يوفر النظام توقيعًا رقميًا آمنًا وموثوقًا، مع بصمة رقمية فريدة لكل عقد، لضمان السلامة القانونية والمطابقة للتشريعات السورية.",
   },
   {
     id: "magnifying-glass",
     iconClass: "fa-solid fa-magnifying-glass",
     title: "البحث والتصفح الذكي",
-        path : "/contract",
+    path : "/contract",
     desc: "نظام بحث متطور يمكنك من استرجاع العقود باستخدام معايير متعددة مثل: نوع العقد، الأطراف، التاريخ، وحالة التوقيع.",
   },
   {
@@ -40,12 +41,6 @@ export const ServicesData = [
     path : "/contract",
     desc: "لوحة تحكم تمكنك من توليد تقارير يومية ومالية عن أداء العقود، والإيرادات، ونشاط المستخدمين.",
   },
-  //   {
-  //     id: "triangle-exclamation",
-  //     iconClass: "fa-solid fa-triangle-exclamation",
-  //     title: "التحذيرات القانونية الذكية",
-  //     desc: "نظام يحلل بنود العقد أثناء الكتابة وينبه إلى البنود التي قد تسبب نزاعات قضائية مستقبلية.",
-  //   },
 ];
 
 

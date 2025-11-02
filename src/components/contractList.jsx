@@ -1,9 +1,28 @@
+import React, { useState } from "react";
 import { ContractsData } from "./ContractsData";
 import ProjectCard from "./projectCard";
-export default function contractList() {
-  // const navigate = useNavigate();
+import TemplatesModal from "./templateModal";
+import { TemplatesData } from "./templatesData";  // ✅ استيراد من ملف منفصل
+
+export default function ContractList() {
+  const [modalOpen, setModalOpen] = useState(false);
+
+  function handleCardClick(item) {
+    if (item.id === "template") {
+      setModalOpen(true);
+      return;
+    }
+
+    // لو أردت لاحقًا فتح محرر من "البدء من الصفر" يمكنك هنا فعل ذلك
+    if (item.id === "new") {
+      // افتح محرر (حالياً نفتح نفس المودال كمثال أو يمكن فتح مودال آخر)
+      setModalOpen(true);
+      return;
+    }
+  }
 
   return (
+    <>
       <div className="contract-list">
         {ContractsData.map((item) => (
           <ProjectCard
@@ -13,10 +32,19 @@ export default function contractList() {
             title={item.title}
             desc={item.desc}
             text={item.text}
-            path={item.path}
-            // onClick={() => navigate(c.path)}
+            onClick={() => handleCardClick(item)}
           />
         ))}
       </div>
+
+      <div>
+        <TemplatesModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        templates={TemplatesData}
+      />
+      </div>
+      
+    </>
   );
 }
