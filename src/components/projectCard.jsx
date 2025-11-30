@@ -1,34 +1,39 @@
 import { Link } from "react-router-dom";
 
-export default function ProjectCard({iconClass ,title , desc=null, text = null, path= null , onClick = null  }){
+export default function ProjectCard({
+  iconClass,
+  title,
+  desc = null,
+  text = null,
+  path = null,
+  onClick = null,
+  children = null,
+}) {
+  const inner = (
+    <>
+      <div>
+        <i className={iconClass} aria-hidden="true"></i>
+      </div>
+      <h3>{title}</h3>
+      {desc && <p>{desc}</p>}
 
-        const inner =(
-            <>
-                
-                <div >
-                    <i className= {iconClass} aria-hidden="true"></i>
-                </div>
-                <h3>{title}</h3>
-                {desc && (<p>{desc}</p>)}
-                {text && (
-                <div className="card-text">
-                    {text} <span className="arrow">↑</span>
-                </div>
-                )}
-                
-        </>
-        );
-        
-        
-
-    if (onClick) {
-    return (
-        <div className="project-card" onClick={onClick}>
-        {inner}
+      {text && (
+        <div className="card-text">
+          {text} <span className="arrow">↑</span>
         </div>
+      )}
+      {children && <div className="project-card-preview">{children}</div>}
+    </>
+  );
+
+  if (onClick) {
+    return (
+      <div className="project-card" onClick={onClick}>
+        {inner}
+      </div>
     );
-}
- if (path) {
+  }
+  if (path) {
     return (
       <Link to={path} className="project-card">
         {inner}
