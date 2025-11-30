@@ -1,0 +1,487 @@
+/* ROOT VARIABLES    */
+/* ---------------------------------- */
+:root {
+  --accent: #2563eb;
+  --accent-2: #10b981;
+  --text-dark: #23395b;
+  --bg-soft: #f6f8fb;
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  direction: rtl;
+}
+
+/* BUTTONS    */
+/* ---------------------------------- */
+.btn {
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid;
+  padding: 6px 10px;
+}
+
+/* حجم صغير */
+.btn--sm {
+  padding: 6px 10px;
+  font-size: 14px;
+}
+/* حجم كبير */
+.btn--lg {
+  padding: 10px 18px;
+  font-size: 15px;
+}
+
+/* ثانوي */
+.btn--secondary {
+  background: #fff;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn--secondary:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* حذف */
+.btn--danger {
+  background: #ef4444;
+  color: #fff;
+  border-color: #ef4444;
+}
+
+.btn--danger:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+/* زر حفظ المسودة */
+.contract-save-buttons .btn {
+  background: #fff;
+  color: var(--accent);
+  border-color: var(--accent);
+  min-width: 160px;
+}
+
+.contract-save-buttons .btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* زر بالمسودات */
+.draft-button {
+  background: #fff;
+  border: 1px solid #093ba7;
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: #093ba7;
+}
+
+.draft-button:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* زر الرجوع/الإغلاق */
+.modal-back {
+  background: transparent;
+  border: none;
+  color: var(--text-dark);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.modal-back:hover {
+  color: var(--accent);
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #23395b;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-close:hover {
+  color: #2563eb;
+  transform: scale(1.1);
+}
+/* زر القالب */
+.template-button {
+  margin-top: auto; 
+  padding-top: 16px;
+  text-align: center;
+}
+
+.template-button .btn {
+  width: 100%; 
+  justify-content: center;
+}
+/*ERRORS   */
+/* ---------------------------------- */
+.general-error {
+  color: red;
+  margin-bottom: 8;
+}
+.field-error {
+  color: red;
+  margin-top: 4;
+  font-size: 14px;
+}
+
+/* CLAUSES INPUT STYLING  */
+/* ---------------------------------- */
+.clauses-field {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.clauses-numbers {
+  min-width: 36px;
+  text-align: center;
+  color: var(--muted);
+}
+.clauses-input {
+  flex: 1px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #e6eef9;
+}
+/* CARDS & PROJECT ITEMS   */
+/* ---------------------------------- */
+.project-card {
+  background-color: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(43, 76, 126, 0.08);
+  padding: 32px 24px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/*  ------ حركة البطاقات ----- */
+/* .project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.09);
+} */
+
+.project-card i {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    180deg,
+    rgba(37, 99, 235, 0.08),
+    rgba(37, 99, 235, 0.02)
+  );
+  font-size: 26px;
+  color: #2563eb;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.project-card:hover i {
+  color: #23395b;
+  transform: scale(1.2);
+  animation: floatSlow 1.2s ease-in-out 1;
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.project-card h3 {
+  font-family: "tajawal", sans-serif;
+  color: #2b4c7e;
+  margin: 0;
+  text-align: right;
+}
+
+.project-card p {
+  font-family: "tajawal", sans-serif;
+  font-size: 15px;
+  color: #6b7280;
+  margin: 0;
+  text-align: right;
+}
+
+
+
+.general-error {
+  background: #fff1f1;
+  color: #7b0f0f;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+
+
+header {
+  text-align: center;
+  color: #2b4c7e;
+}
+
+header p {
+  color: #3e485f;
+}
+
+body::-webkit-scrollbar {
+  width: 12px;
+}
+
+body::-webkit-scrollbar-track {
+  background: #eaf0fa;
+  border-radius: 6px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: #142751;
+  border-radius: 6px;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(180deg, #eaf0fa, #ffffff 60%);
+  font-family: "Almarai", "Tajawal", sans-serif;
+}
+
+.contract-list {
+  padding: 32px 24px;
+  gap: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 0px 0px;
+}
+
+.services-list {
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  gap: 32px;
+  padding: 36px 32px 20px;
+  justify-content: center;
+}
+
+
+.card-text {
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(90deg, #2059d5, #142751);
+  border-top-left-radius: 15px;
+  border-top-right-radius: 3px;
+  box-shadow: 0 -6px 30px rgba(15, 23, 42, 0.08);
+}
+
+footer p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px 28px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  direction: rtl;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-header h2 {
+  color: #2b4c7e;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding: 8px;
+}
+
+@media (max-width: 992px) {
+  .services-list {
+    grid-template-columns: repeat(2, 300px);
+    gap: 36px;
+    padding: 32px 16px;
+  }
+  .contract-list {
+    grid-template-columns: minmax(200px, 250px);
+    gap: 10px;
+    padding: 20px 90px;
+  }
+  .templates-grid {
+    grid-template-columns: minmax(200px, 350px);
+  }
+  .modal-content {
+    padding: 20px;
+    width: 400px;
+  }
+}
+
+.contract-form {
+  padding: 20px;
+}
+
+.contract-form-items {
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.form-row {
+  margin-bottom: 12px;
+}
+
+.form-row-two {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 12px;
+}
+
+.form-row-three {
+  display: grid;
+  grid-template-columns: 1fr 1fr 260px;
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-weight: 700;
+  color: var(--text-dark);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e6eef9;
+  background: #fbfdff;
+  color: var(--text-dark);
+  transition: box-shadow 0.12s ease, transform 0.08s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
+  border-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.contract-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-info {
+  display: flex;
+  gap: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f4fb;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.modal-content {
+  padding: 20px;
+  box-sizing: border-box;
+  max-height: calc(100vh - 80px);
+  overflow: auto;
+}
+
+@media (max-width: 600px) {
+  .services-list {
+    grid-template-columns: 300px;
+    gap: 20px;
+    padding: 24px 12px;
+    width: 100%;
+    justify-items: center;
+  }
+  .contract-list {
+    display: grid;
+    padding: 24px 16px;
+    width: 100%;
+  }
+  .templates-grid {
+    grid-template-columns: 1fr;
+  }
+  .modal-content {
+    padding: 20px;
+    width: 400px;
+  }
+  .contract-form-items {
+    padding: 16px;
+  }
+  .form-row-two,
+  .form-row-three {
+    grid-template-columns: 1fr;
+  }
+}
+
+.draft-items {
+  border-bottom: 1px solid #f0f4fb;
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+}
+
+.draft-date {
+  color: var(--muted);
+  font-size: 13px;
+}
