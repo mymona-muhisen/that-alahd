@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axiosClient from "../components/axiosClient";
+import { useNavigate } from "react-router-dom";
 
 export default function ContractEditor({
   template = null,
@@ -14,10 +15,11 @@ export default function ContractEditor({
     startDate: "",
     duration: "",
     cost: "",
-    currency: "SYP",
+    currency: "",
     createdAt: null,
     lastUpdated: null,
   });
+  const navigate = useNavigate();
   // مصفوفة البنود
   const [clauses, setClauses] = useState([]);
   // أخطاء الحقول
@@ -149,7 +151,7 @@ export default function ContractEditor({
     const newErrors = {};
     let hasErrors = false;
 
-    if (!form.title || !form.title.trim()) {
+    if (!form.title.trim()) {
       newErrors.title = "يجب إدخال عنوان العقد.";
       hasErrors = true;
     }
@@ -157,11 +159,11 @@ export default function ContractEditor({
       newErrors.category = "يجب اختيار فئة العقد.";
       hasErrors = true;
     }
-    if (!form.firstParticipent || !form.firstParticipent.trim()) {
+    if (!form.firstParticipent.trim()) {
       newErrors.firstParticipent = "يجب إدخال اسم طالب الخدمة.";
       hasErrors = true;
     }
-    if (!form.secondParticipent || !form.secondParticipent.trim()) {
+    if (!form.secondParticipent.trim()) {
       newErrors.secondParticipent = "يجب إدخال اسم الطرف الثاني.";
       hasErrors = true;
     }
@@ -185,6 +187,10 @@ export default function ContractEditor({
       hasErrors = true;
     }
 
+    if (!form.currency) {
+      newErrors.currency = "يجب اختيار العملة.";
+      hasErrors = true;
+    }
     const validateClauses = clauses.map((c) =>
       (c.clause_text || "").toString().trim()
     );
@@ -232,16 +238,29 @@ export default function ContractEditor({
       );
 
       if (mediumHigh.length > 0) {
-        await setTimeout(2000);
+        await new Promise((resolve) => setTimeout(resolve, 2000));
         const ok = confirm(
           `⚠️ يوجد ${mediumHigh.length} بند(بنود) متوسطة/عالية الخطورة. هل تريد المتابعة والتوقيع؟`
         );
         if (!ok) return;
       } else {
-        await setTimeout(2000);
+        await new Promise((resolve) => setTimeout(resolve, 1000));
       }
 
-      alert("تم التوقيع.");
+      navigate("/checkout", {
+        state: {
+          contract: {
+            id: null,
+            title: form.title,
+            value: form.cost,
+            currency: form.currency,
+            clausesCount: clauses.length,
+            firstParty: form.firstParticipent,
+            secondParty: form.secondParticipent,
+            fullContractData: contractPayload(),
+          },
+        },
+      });
     } catch (err) {
       console.error("مشكلة في التوقيع :", err);
     }
@@ -459,6 +478,7 @@ export default function ContractEditor({
                   value={form.currency}
                   onChange={(e) => updateField("currency", e.target.value)}
                 >
+                  <option value="">اختر عملة</option>
                   <option value="SYP">SYP</option>
                   <option value="USD">USD</option>
                   <option value="EUR">EUR</option>

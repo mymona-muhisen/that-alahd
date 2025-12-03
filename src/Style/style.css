@@ -19,6 +19,7 @@
   transition: all 0.2s ease;
   border: 2px solid;
   padding: 6px 10px;
+  margin: 2px;
 }
 
 /* حجم صغير */
@@ -34,20 +35,20 @@
 
 /* ثانوي */
 .btn--secondary {
-  background: #fff;
-  color: var(--accent);
-  border-color: var(--accent);
+  background: #ffffff;
+  color: #2563eb;
+  border-color: #2563eb;
 }
 
 .btn--secondary:hover {
-  background: var(--accent);
-  color: #fff;
+  background: #2563eb;
+  color: #ffffff;
 }
 
 /* حذف */
 .btn--danger {
   background: #ef4444;
-  color: #fff;
+  color: #ffffff;
   border-color: #ef4444;
 }
 
@@ -57,20 +58,20 @@
 }
 /* زر حفظ المسودة */
 .contract-save-buttons .btn {
-  background: #fff;
-  color: var(--accent);
-  border-color: var(--accent);
+  background: #ffffff;
+  color: #2563eb;
+  border-color: #2563eb;
   min-width: 160px;
 }
 
 .contract-save-buttons .btn:hover {
-  background: var(--accent);
-  color: #fff;
+  background: #2563eb;
+  color: #ffffff;
 }
 
 /* زر بالمسودات */
 .draft-button {
-  background: #fff;
+  background: #ffffff;
   border: 1px solid #093ba7;
   border-radius: 8px;
   padding: 6px 10px;
@@ -78,22 +79,22 @@
 }
 
 .draft-button:hover {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
 }
 
 /* زر الرجوع/الإغلاق */
 .modal-back {
   background: transparent;
   border: none;
-  color: var(--text-dark);
+  color: #23395b;
   font-size: 18px;
   cursor: pointer;
 }
 
 .modal-back:hover {
-  color: var(--accent);
+  color: #2563eb;
 }
 
 .modal-close {
@@ -111,24 +112,34 @@
 }
 /* زر القالب */
 .template-button {
-  margin-top: auto; 
+  margin-top: auto;
   padding-top: 16px;
   text-align: center;
 }
 
 .template-button .btn {
-  width: 100%; 
+  width: 100%;
   justify-content: center;
 }
+
 /*ERRORS   */
 /* ---------------------------------- */
 .general-error {
-  color: red;
+  color: #ff0000;
   margin-bottom: 8;
 }
 .field-error {
-  color: red;
+  color: #ff0000;
   margin-top: 4;
+  font-size: 14px;
+  margin-top: 0.5rem;
+}
+.general-error {
+  background: #fff1f1;
+  color: #7b0f0f;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
   font-size: 14px;
 }
 
@@ -144,7 +155,7 @@
 .clauses-numbers {
   min-width: 36px;
   text-align: center;
-  color: var(--muted);
+  color: #6b7280;
 }
 .clauses-input {
   flex: 1px;
@@ -158,18 +169,30 @@
   background-color: #ffffff;
   border-radius: 18px;
   box-shadow: 0 4px 12px rgba(43, 76, 126, 0.08);
-  padding: 32px 24px;
+  padding: 24px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  text-decoration: none;
 }
+
+.project-card:hover {
+  background: linear-gradient(135deg, #ffffff, #f8faff);
+  border-left: 4px solid #2059d5;
+}
+
 /*  ------ حركة البطاقات ----- */
 /* .project-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.09);
 } */
-
+.templates-modal .project-card:hover,
+.modal-content .project-card:hover {
+  border-left-color: #ddd !important;
+  border-left: 1px solid #ddd !important;
+  cursor: default;
+}
 .project-card i {
   width: 64px;
   height: 64px;
@@ -177,16 +200,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(
+  /* background: linear-gradient(
     180deg,
     rgba(37, 99, 235, 0.08),
     rgba(37, 99, 235, 0.02)
-  );
-  font-size: 26px;
+  ); */
+  font-size: 34px;
   color: #2563eb;
   transition: transform 0.3s ease, color 0.3s ease;
 }
-
+/* 
 .project-card:hover i {
   color: #23395b;
   transform: scale(1.2);
@@ -203,13 +226,13 @@
   100% {
     transform: translateY(0px);
   }
-}
+} */
 
 .project-card h3 {
   font-family: "tajawal", sans-serif;
   color: #2b4c7e;
   margin: 0;
-  text-align: right;
+  font-size: 1.05rem;
 }
 
 .project-card p {
@@ -217,31 +240,25 @@
   font-size: 15px;
   color: #6b7280;
   margin: 0;
-  text-align: right;
 }
 
+/* 
+.project-card{
+  background:var(--card-bg);
+  border-radius:18px;
+  box-shadow:0 4px 12px rgba(43,76,126,0.08);
+  padding:24px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  text-decoration:none;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  min-width:0;
+} */
 
-
-.general-error {
-  background: #fff1f1;
-  color: #7b0f0f;
-  padding: 10px;
-  border-radius: 6px;
-  margin-bottom: 12px;
-  font-size: 14px;
-}
-
-
-
-header {
-  text-align: center;
-  color: #2b4c7e;
-}
-
-header p {
-  color: #3e485f;
-}
-
+/* GLOBAL / BODY / SCROLLBAR   */
+/* ---------------------------------- */
 body::-webkit-scrollbar {
   width: 12px;
 }
@@ -258,11 +275,16 @@ body::-webkit-scrollbar-thumb {
 
 html,
 body {
+  font-family: "tajawal", sans-serif;
   height: 100%;
   margin: 0;
-  background: linear-gradient(180deg, #eaf0fa, #ffffff 60%);
+  background-color: #f6f9fc;
+  /* background: linear-gradient(180deg, #eaf0fa, #ffffff 60%); */
   font-family: "Almarai", "Tajawal", sans-serif;
 }
+
+/* CONTRACT LIST / SERVICES  */
+/* ---------------------------------- */
 
 .contract-list {
   padding: 32px 24px;
@@ -281,28 +303,92 @@ body {
   justify-content: center;
 }
 
+/* FORM / FORM ELEMENTS  */
+/* ---------------------------------- */
 
-.card-text {
-  color: #2563eb;
-  font-weight: 600;
-  cursor: pointer;
+.contract-form {
+  padding: 20px;
+}
+
+.contract-form-items {
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.form-row {
+  margin-bottom: 12px;
+}
+
+.form-row-two {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 12px;
+}
+
+.form-row-three {
+  display: grid;
+  grid-template-columns: 1fr 1fr 260px;
+  gap: 12px;
+}
+
+.form-field {
   display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
-footer {
-  text-align: center;
-  padding: 30px 20px;
-  background: linear-gradient(90deg, #2059d5, #142751);
-  border-top-left-radius: 15px;
-  border-top-right-radius: 3px;
-  box-shadow: 0 -6px 30px rgba(15, 23, 42, 0.08);
+label {
+  font-weight: 700;
+  color: #23395b;
+  font-size: 14px;
+  margin-bottom: 4px;
 }
 
-footer p {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.95);
+header {
+  text-align: center;
+  color: #2b4c7e;
 }
+
+header p {
+  color: #3e485f;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e6eef9;
+  background: #fbfdff;
+  color: #23395b;
+  transition: box-shadow 0.12s ease, transform 0.08s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
+  border-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.contract-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-info {
+  display: flex;
+  gap: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f4fb;
+  color: #6b7280;
+  font-size: 13px;
+  margin-top: 12px;
+}
+/*  MODAL    */
+/* ---------------------------------- */
 
 .modal-overlay {
   position: fixed;
@@ -338,13 +424,6 @@ footer p {
   margin: 0;
 }
 
-.templates-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  padding: 8px;
-}
-
 @media (max-width: 992px) {
   .services-list {
     grid-template-columns: repeat(2, 300px);
@@ -361,89 +440,33 @@ footer p {
   }
   .modal-content {
     padding: 20px;
-    width: 400px;
+    max-width: 500px;
+    margin: 20px auto;
   }
 }
-
-.contract-form {
-  padding: 20px;
-}
-
-.contract-form-items {
-  border-radius: 14px;
-  padding: 22px;
-}
-
-.form-row {
-  margin-bottom: 12px;
-}
-
-.form-row-two {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 12px;
-}
-
-.form-row-three {
-  display: grid;
-  grid-template-columns: 1fr 1fr 260px;
-  gap: 12px;
-}
-
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-label {
-  font-weight: 700;
-  color: var(--text-dark);
-  font-size: 14px;
-  margin-bottom: 4px;
-}
-
-input[type="text"],
-input[type="number"],
-input[type="date"],
-select {
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid #e6eef9;
-  background: #fbfdff;
-  color: var(--text-dark);
-  transition: box-shadow 0.12s ease, transform 0.08s ease;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
-  border-color: #2563eb;
-  transform: translateY(-1px);
-}
-
-.contract-buttons {
-  display: flex;
-  justify-content: space-between;
-}
-
-.form-info {
-  display: flex;
-  gap: 18px;
-  padding-top: 12px;
-  border-top: 1px solid #f0f4fb;
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 12px;
-}
-
 .modal-content {
   padding: 20px;
   box-sizing: border-box;
   max-height: calc(100vh - 80px);
   overflow: auto;
 }
+
+/* DRAFT ITEMS    */
+/* ---------------------------------- */
+
+.draft-items {
+  border-bottom: 1px solid #f0f4fb;
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+}
+
+.draft-date {
+  color: #6b7280;
+  font-size: 13px;
+}
+/* RESPONSIVE   */
+/* ---------------------------------- */
 
 @media (max-width: 600px) {
   .services-list {
@@ -472,16 +495,535 @@ select:focus {
   .form-row-three {
     grid-template-columns: 1fr;
   }
+  .modal-content {
+    padding: 20px;
+    width: 95%;
+    margin: 10px auto;
+  }
 }
 
-.draft-items {
-  border-bottom: 1px solid #f0f4fb;
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding: 8px;
+}
+
+.card-text {
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+}
+
+/*----payment-------*/
+/*-------------------*/
+/* CHECKOUT FORM STYLES */
+/* ---------------------------------- */
+
+/* الحاوية الرئيسية */
+.checkout-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* صندوق ملخص المبلغ */
+.amount-summary {
+  background: linear-gradient(135deg, var(--accent) 0%, #1e40af 100%);
+  padding: 1.5rem;
+  border-radius: 14px;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.15);
+  color: white;
+}
+
+.amount-title {
+  margin: 0 0 0.5rem 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.amount-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* صندوق معلومات البطاقة */
+.card-info-box {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.card-info-title {
+  margin-bottom: 1.5rem;
+  color: var(--text-dark);
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0px;
+}
+
+/* مجموعة الإدخال */
+.input-group {
+  margin-bottom: 1.5rem;
+  margin-left: 20px;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+.input-label.error {
+  color: #dc3545;
+}
+
+/* حقول الإدخال */
+.payment-input {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: "Tajawal", sans-serif;
+  transition: all 0.2s ease;
+  background: #f9fafb;
+}
+
+.payment-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.payment-input.error {
+  border-color: #dc3545;
+  background: #fff5f5;
+}
+
+.payment-input:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* حقول خاصة */
+.card-number-input {
+  font-family: "almarai", "tajwal";
+  letter-spacing: 1px;
+}
+
+.expiry-input,
+.cvc-input {
+  font-family: "almarai", "tajwal";
+  text-align: center;
+}
+
+/* صف الإدخال المزدوج */
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 1.5rem;
+  margin-left: 20px;
+}
+
+.error-message::before {
+  content: "⚠️";
+  font-size: 0.875rem;
+}
+/* التجاوب مع الشاشات الصغيرة */
+
+/* TEMPLATE PREVIEW STYLING */
+/* ---------------------------------- */
+.template-preview {
+  color: #4b5563;
+  padding: 10px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border-right: 3px solid #e5e7eb;
+}
+/* CHECKOUT PAGE STYLES */
+/* ---------------------------------- */
+
+.checkout-page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  direction: rtl;
+}
+
+.checkout-content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* ملخص العقد - الجانب الأيمن */
+
+.contract-summary-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(43, 76, 126, 0.08);
+}
+
+.summary-title {
+  color: var(--text-dark);
+  font-size: 1.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f0f4fb;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.summary-item {
   display: flex;
   justify-content: space-between;
-  padding: 6px 10px;
+  padding: 0.75rem;
+  border-radius: 8px;
 }
 
-.draft-date {
+.summary-item:hover {
+  background-color: #f9fafb;
+}
+
+.summary-item.highlight {
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.08),
+    rgba(37, 99, 235, 0.02)
+  );
+  border-right: 3px solid var(--accent);
+}
+
+.summary-label {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.status-pending {
+  color: #f59e0b;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.summary-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #e6eef9, transparent);
+  margin: 1.5rem 0;
+}
+/* 
+.contract-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.contract-actions .btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+} */
+/* 
+.summary-icon {
+  font-size: 1.1rem;
+} */
+
+/* دليل الدفع الآمن
+.payment-guide-card {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 18px;
+  padding: 1.75rem;
+  border: 1px solid #bae6fd;
+} */
+
+/* .guide-title {
+  color: #0369a1;
+  font-size: 1.2rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.guide-title::before {
+  content: "💡";
+  font-size: 1.5rem;
+} */
+
+/* .guide-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+} */
+
+/* .guide-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #0c4a6e;
+  font-size: 0.95rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.guide-item:hover {
+  transform: translateX(-5px);
+  background: rgba(255, 255, 255, 0.5);
+} */
+
+/* .guide-icon {
+  font-size: 1.2rem;
+  width: 2rem;
+  height: 2rem;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+} */
+
+/* قسم الدفع الرئيسي - الجانب الأيسر */
+
+.payment-info-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(43, 76, 126, 0.08);
+  border: 1px solid #e6eef9;
+}
+
+.payment-title {
+  color: var(--text-dark);
+  font-size: 1.4rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.payment-description {
   color: var(--muted);
-  font-size: 13px;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+/* .payment-security-info {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #f0f4fb;
+} */
+/* 
+.security-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-dark);
+  font-size: 0.9rem;
+} */
+
+/* .security-icon {
+  font-size: 1.2rem;
+} */
+
+/* .security-text {
+  font-weight: 500;
+} */
+
+/* البطاقات المدعومة */
+/* .supported-cards {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid #e6eef9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+} */
+/* 
+.supported-cards-title {
+  color: var(--text-dark);
+  font-weight: 600;
+  margin-bottom: 1rem;
+} */
+/* 
+  .cards-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    transition: transform 0.3s ease;
+  }
+
+  .card-icon:hover {
+    transform: scale(1.2);
+  } */
+
+/* تذييل صفحة الدفع */
+
+/* حالة الخطأ */
+.error-container {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 3rem;
+  text-align: center;
+  max-width: 500px;
+  margin: 3rem auto;
+  box-shadow: 0 4px 12px rgba(43, 76, 126, 0.08);
+}
+
+.error-container h3 {
+  color: #dc3545;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.error-container p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 992px) {
+  .checkout-content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .contract-summary-sidebar {
+    order: 2;
+  }
+
+  .payment-section-main {
+    order: 1;
+  }
+
+  .payment-security-info {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .contract-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .checkout-page-container {
+    padding: 1rem;
+  }
+
+  .checkout-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .contract-summary-card,
+  .payment-info-card,
+  .payment-guide-card,
+  .supported-cards {
+    padding: 1.5rem;
+  }
+
+  .summary-title,
+  .payment-title,
+  .guide-title {
+    font-size: 1.2rem;
+  }
+
+  .cards-icons {
+    gap: 1rem;
+  }
+
+  .card-icon {
+    font-size: 1.5rem;
+  }
+
+  .checkout-footer {
+    padding: 1.5rem;
+  }
+}
+
+/* footer   */
+/* ---------------------------------- */
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  /* background: linear-gradient(90deg, #2059d5, #142751); */
+  /* background-color: #2059d5; */
+  background: linear-gradient(
+    135deg,
+    var(--text-dark) 0%,
+    var(--text-dark) 25%,
+    #1e40af 50%,
+    var(--text-dark) 75%,
+    var(--text-dark) 100%
+  );
+
+  border-top-left-radius: 15px;
+  border-top-right-radius: 3px;
+  box-shadow: 0 -6px 30px rgba(15, 23, 42, 0.08);
+}
+
+footer p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+}
+.footer-text {
+  color: #f8fafc;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.footer-link {
+  color: #ecf4fe;
+  text-decoration: none;
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+.footer-link:hover {
+  color: #f59e0b;
 }

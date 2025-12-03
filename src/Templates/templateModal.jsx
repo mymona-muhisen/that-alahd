@@ -8,7 +8,7 @@ export default function TemplatesModal({
   mode = "list", // 'list' , 'new' , 'edit'
   selectedTemplate = null,
   onSelectTemplate,
-  onCloseToList, // to set list mode
+  onCloseToList,
 }) {
   if (!open) return null;
 
@@ -52,22 +52,20 @@ export default function TemplatesModal({
                   <ProjectCard
                     iconClass={t.iconClass}
                     title={t.title}
-                    desc={
-                      /*t.prefill ?*/ t.prefill.title /*|| t.title : t.title*/
-                    }
+                    desc={t.prefill?.title || t.title}
                     onClick={() => onSelectTemplate(t)}
                   >
-                    {t.prefill.term ? (
+                    {t.prefill?.clauses?.length > 0 ? (
                       <p className="template-preview">
-                        {t.prefill.term
-                          .split("\n")
-                          .slice(0, 2)
-                          .map((line, index) => (
-                            <span key={index}>
-                              {line}
-                              <br />
-                            </span>
-                          ))}
+                        {(() => {
+                          const firstClause =
+                            t.prefill.clauses[0]?.clause_text || "";
+                          // أخذ أول 8-9 كلمات من البند الأول
+                          const words = firstClause.split(" ").slice(0, 9);
+                          return (
+                            words.join(" ") + (words.length === 9 ? "..." : "")
+                          );
+                        })()}
                       </p>
                     ) : (
                       <p className="muted">لمحة عن القالب...</p>

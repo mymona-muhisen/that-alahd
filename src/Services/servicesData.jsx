@@ -3,7 +3,7 @@ export const ServicesData = [
     id: "file-contract",
     iconClass: "fa-solid fa-file-contract",
     title: "إنشاء و تحرير العقود",
-    path : "/contract",
+    path : "/createContract",
     desc: "تمكّنك المنصة من إنشاء عقود قانونية احترافية (عمل، إيجار، تجارية) بسهولة، مع إمكانية التعديل على البنود أو استخدام قوالب جاهزة مُعدّة من مختصين.",
   },
   {
@@ -31,7 +31,7 @@ export const ServicesData = [
     id: "credit-card",
     iconClass: "fa-solid fa-credit-card",
     title: "الدفع الإلكتروني والفوترة",
-    path : "/contract",
+    path : "/checkout",
     desc: "نظام دفع هجين يتيح وسائل متعددة تناسب الواقع السوري، مع توليد فواتير إلكترونية تلقائياً لكل عقد.",
   },
   {
