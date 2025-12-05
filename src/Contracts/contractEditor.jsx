@@ -20,41 +20,52 @@ export default function ContractEditor({
     lastUpdated: null,
   });
   const navigate = useNavigate();
-  // مصفوفة البنود
   const [clauses, setClauses] = useState([]);
-  // أخطاء الحقول
   const [errors, setErrors] = useState({});
   const [generalError, setGeneralError] = useState(null);
-  // تحليل البنود بال ai
   const [showAnalysis, setShowAnalysis] = useState(false);
-
-  // تاريخ  yyyy-mm-dd
   function dateToYYYYMMDD(d = new Date()) {
     return d.toLocaleDateString("en-CA");
   }
-  const today = dateToYYYYMMDD();
 
-  // اختيار قالب او انشاء من الصفر
   useEffect(() => {
+    const currentDate = dateToYYYYMMDD();
+
     if (!template) {
-      setForm(() => ({
-        createdAt: today,
-        lastUpdated: today,
-      }));
+      setForm({
+        title: "",
+        category: "",
+        firstParticipent: "",
+        secondParticipent: "",
+        startDate: "",
+        duration: "",
+        cost: "",
+        currency: "",
+        createdAt: currentDate,
+        lastUpdated: currentDate,
+      });
+      setClauses([]);
       return;
     }
 
     const p = template.prefill ?? template;
-    setForm({ ...p, createdAt: today, lastUpdated: today });
+
+    setForm({
+      ...p,
+      createdAt: p.createdAt || currentDate,
+      lastUpdated: currentDate,
+    });
+
     setClauses(p.clauses || []);
   }, [template]);
 
-  // تحديث حقل + إزالة خطأ الحقل عند التعديل
   function updateField(key, value) {
+    const currentDate = dateToYYYYMMDD(new Date());
+
     setForm((prev) => ({
       ...prev,
       [key]: value,
-      lastUpdated: dateToYYYYMMDD(new Date()),
+      lastUpdated: currentDate,
     }));
     setErrors((prev) => {
       const errs = { ...prev };
@@ -65,15 +76,21 @@ export default function ContractEditor({
   }
 
   // ----- إدارة البنود ---
-  // اضافة بند فاضي
   function addClause() {
-    updateClauses([...clauses, { clause_text: "", analysis: null }]);
+    const currentDate = dateToYYYYMMDD(new Date());
+
+    setClauses([...clauses, { clause_text: "", analysis: null }]);
+    setForm((prev) => ({
+      ...prev,
+      lastUpdated: currentDate,
+    }));
   }
-  // تعديل بند حسب key
+
   function updateClause(key, value) {
     const newClauses = clauses.map((clause, i) =>
       i === key ? { ...clause, clause_text: value } : clause
     );
+
     updateClauses(newClauses);
 
     setErrors((err) => {
@@ -84,18 +101,19 @@ export default function ContractEditor({
     });
   }
 
-  // استبدال قائمة البنود وتحديث lastUpdated
   function updateClauses(newClauses) {
+    const currentDate = dateToYYYYMMDD(new Date());
+
     setClauses(newClauses);
     setForm((prev) => ({
       ...prev,
-      lastUpdated: dateToYYYYMMDD(new Date()),
+      lastUpdated: currentDate,
     }));
   }
 
-  //حذف بند
   function removeClause(index) {
     const newClauses = clauses.filter((_, i) => i !== index);
+
     updateClauses(newClauses);
 
     setErrors((err) => {
@@ -105,7 +123,7 @@ export default function ContractEditor({
       return copy;
     });
   }
-  // تحليل البنود وربط النتيجة بالبند
+
   async function analyzeAllClauses() {
     try {
       const analysisClauses = clauses.map(async (clause, index) => {
@@ -146,80 +164,104 @@ export default function ContractEditor({
     }
   }
 
-  // تحقق من صحة العقد
   function validateForm() {
     const newErrors = {};
     let hasErrors = false;
-
-    if (!form.title.trim()) {
+    const title = form.title || "";
+    if (!title.trim()) {
       newErrors.title = "يجب إدخال عنوان العقد.";
       hasErrors = true;
     }
+
     if (!form.category) {
       newErrors.category = "يجب اختيار فئة العقد.";
       hasErrors = true;
     }
-    if (!form.firstParticipent.trim()) {
+
+    const firstParticipent = form.firstParticipent || "";
+    const secondParticipent = form.secondParticipent || "";
+
+    if (!firstParticipent.trim()) {
       newErrors.firstParticipent = "يجب إدخال اسم طالب الخدمة.";
       hasErrors = true;
     }
-    if (!form.secondParticipent.trim()) {
+
+    if (!secondParticipent.trim()) {
       newErrors.secondParticipent = "يجب إدخال اسم الطرف الثاني.";
       hasErrors = true;
     }
+
     if (!form.startDate) {
       newErrors.startDate = "يجب اختيار تاريخ البدء.";
       hasErrors = true;
     }
-    if (!form.duration) {
+
+    const duration = form.duration || "";
+    if (!duration.toString().trim()) {
       newErrors.duration = "يجب إدخال مدة العقد.";
       hasErrors = true;
-    } else if (form.duration <= 1) {
-      newErrors.duration = "مدة العقد يجب أن تكون شهراً على الأقل.";
-      hasErrors = true;
+    } else {
+      const durationNum = Number(duration);
+      if (isNaN(durationNum) || durationNum < 1) {
+        newErrors.duration = "مدة العقد يجب أن تكون شهراً على الأقل.";
+        hasErrors = true;
+      }
     }
 
-    if (!form.cost) {
+    const cost = form.cost || "";
+    if (!cost.toString().trim()) {
       newErrors.cost = "يجب إدخال قيمة العقد.";
       hasErrors = true;
-    } else if (form.duration <= 1) {
-      newErrors.duration = "قيمة العقد يجب أن تكون موجبة.";
-      hasErrors = true;
+    } else {
+      const costNum = Number(cost);
+      if (isNaN(costNum) || costNum <= 0) {
+        newErrors.cost = "قيمة العقد يجب أن تكون موجبة.";
+        hasErrors = true;
+      }
     }
 
     if (!form.currency) {
       newErrors.currency = "يجب اختيار العملة.";
       hasErrors = true;
     }
-    const validateClauses = clauses.map((c) =>
-      (c.clause_text || "").toString().trim()
-    );
-    if (!validateClauses.length) {
+
+    const hasClauses = clauses && clauses.length > 0;
+
+    if (!hasClauses) {
       newErrors.clauses = "يجب إضافة بند واحد على الأقل.";
       hasErrors = true;
     } else {
-      validateClauses.forEach((text, idx) => {
-        if (!text) {
-          newErrors[`clauses_${idx}`] = `البند رقم ${
-            idx + 1
+      clauses.forEach((clause, term) => {
+        const clauseText = (clause?.clause_text || "").toString().trim();
+        if (!clauseText) {
+          newErrors[`clauses_${term}`] = `البند رقم ${
+            term + 1
           } لا يمكن أن يكون فارغاً.`;
           hasErrors = true;
-        } else if (text.length < 10) {
-          newErrors[`clauses_${idx}`] = `البند رقم ${
-            idx + 1
+        } else if (clauseText.length < 10) {
+          newErrors[`clauses_${term}`] = `البند رقم ${
+            term + 1
           } قصير جداً، يجب أن لا يقل عن 10 أحرف.`;
           hasErrors = true;
         }
       });
     }
-
     setErrors(newErrors);
-    setGeneralError(
-      hasErrors ? "توجد أخطاء في النموذج، يرجى مراجعة الحقول المحددة." : null
-    );
+
+    if (hasErrors) {
+      const errorMessage =
+        Object.keys(newErrors).length === 0
+          ? "توجد أخطاء في النموذج."
+          : `توجد ${Object.keys(newErrors).length} أخطاء في النموذج.`;
+
+      setGeneralError(errorMessage);
+    } else {
+      setGeneralError(null);
+    }
 
     return !hasErrors;
   }
+
   // التوقيع
   async function handleSign() {
     if (!validateForm()) {
@@ -277,6 +319,7 @@ export default function ContractEditor({
       contract_value: Number(form.cost) || 0,
     };
   }
+
   // حفظ العقد على السيرفر
   async function saveContractToBackend() {
     if (!validateForm()) {
@@ -314,12 +357,14 @@ export default function ContractEditor({
 
   // ----- المسودة --------
   function createDraftObject() {
+    const currentDate = dateToYYYYMMDD(new Date()); // ⏰ تاريخ اليوم الحقيقي
+
     return {
       id: Date.now().toString(),
       ...form,
       clauses: clauses.map((c) => ({ ...c })), // المصفوفة الموحدة محفوظة هنا
-      lastUpdated: dateToYYYYMMDD(new Date()),
-      savedAt: today,
+      lastUpdated: currentDate, // ⏰ تحديث تاريخ التعديل
+      savedAt: currentDate, // ⏰ تاريخ الحفظ الحقيقي
       signed: false,
     };
   }
@@ -357,7 +402,7 @@ export default function ContractEditor({
     <div className="contract-form">
       <div className="contract-form-items">
         <form>
-          {generalError && <div className="general-error">{generalError}</div>}
+          {generalError && <div className="general-error"><i className="fas fa-exclamation-circle"></i> {generalError}</div>}
 
           {/* عنوان + فئة */}
           <div className="form-row form-row-two">
@@ -440,7 +485,7 @@ export default function ContractEditor({
               <input
                 id="startDate"
                 type="date"
-                min={today}
+                min={dateToYYYYMMDD(new Date())} // ⏰ اليوم الحقيقي
                 value={form.startDate}
                 onChange={(e) => updateField("startDate", e.target.value)}
               />
@@ -530,8 +575,18 @@ export default function ContractEditor({
                       >
                         <div className="alert-content">
                           <span className="alert-icon">
-                            {clause.analysis.risk_level === "high" && "⚠️"}
-                            {clause.analysis.risk_level === "medium" && "⚠️"}
+                            {clause.analysis.risk_level === "high" && (
+                              <i
+                                className="fa-solid fa-triangle-exclamation"
+                                style={{ fontSize: "20px", color: "red" }}
+                              ></i>
+                            )}
+                            {clause.analysis.risk_level === "medium" && (
+                              <i
+                                className="fa-solid fa-triangle-exclamation"
+                                style={{ fontSize: "20px", color: "red" }}
+                              ></i>
+                            )}
                           </span>
                           <div className="alert-text">
                             <strong>
@@ -587,7 +642,7 @@ export default function ContractEditor({
               <button
                 type="button"
                 className="btn btn--lg"
-                onClick={() => saveContractToBackend()}
+                onClick={saveContractToBackend}
               >
                 حفظ العقد على الخادم
               </button>
@@ -595,7 +650,7 @@ export default function ContractEditor({
                 <button
                   type="button"
                   className="btn btn--lg"
-                  onClick={() => handleSaveDraft()}
+                  onClick={handleSaveDraft}
                 >
                   حفظ كمسودة
                 </button>
