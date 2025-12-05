@@ -1027,3 +1027,485 @@ footer p {
 .footer-link:hover {
   color: #f59e0b;
 }
+
+/* LOGIN PAGE STYLES */
+.login-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 992px) {
+  .login-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.login-card {
+  background: var(--card-bg);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(43, 76, 126, 0.15);
+  padding: 50px;
+  margin: 10px 40px;
+}
+
+.login-header {
+  text-align: center;
+}
+
+.login-header h2 {
+  color: var(--text-dark);
+  font-size: 28px;
+  margin: 20px 0 10px;
+}
+
+.login-header p {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 20px ;
+}
+
+.login-input {
+  width: 100%;
+  padding: 10px 10px;
+  border: 2px solid #e6eef9;
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: "almarai", "Tajawal";
+  background: #fbfdff;
+}
+
+.login-input:focus {
+  outline:none;
+}
+/* تنسيق خيارات نوع المستخدم */
+.user-type-selection {
+  margin: 15px 0;
+}
+
+.user-type-options {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.radio-label input[type="radio"] {
+  display: none;
+}
+
+.radio-custom {
+  flex: 1;
+  padding: 12px 15px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  background: white;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom {
+  border-color: #2059d5;
+  background-color: rgba(32, 89, 213, 0.05);
+  box-shadow: 0 2px 6px rgba(32, 89, 213, 0.1);
+}
+
+.radio-custom i {
+  font-size: 18px;
+  color: #2059d5;
+  flex-shrink: 0;
+}
+
+.radio-custom span {
+  font-weight: 600;
+  font-size: 16px;
+  color: #333;
+}
+
+/* إزالة الوصف كما طلبت */
+.radio-description {
+  display: none;
+}
+
+/* تأثير hover بسيط */
+.radio-label:hover .radio-custom {
+  border-color: #2059d5;
+  background-color: rgba(32, 89, 213, 0.02);
+}
+
+/* تصميم متجاوب */
+@media (max-width: 768px) {
+  .radio-custom {
+    padding: 10px 12px;
+  }
+  
+  .radio-custom span {
+    font-size: 15px;
+  }
+  
+  .radio-custom i {
+    font-size: 16px;
+  }
+}
+
+.forgot-password {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.forgot-password:hover {
+  color: #f5880b;
+  text-decoration: none;
+}
+
+.login-footer {
+  margin-top: 10px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.login-footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.login-footer a:hover {
+  color: #f5880b;
+  text-decoration: none;
+}
+
+.social-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #e6eef9;
+  background: white;
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--text-dark);
+}
+
+.social-btn:hover {
+  border-color: var(--accent);
+}
+
+.login-features {
+  background: linear-gradient(135deg, var(--accent) 0%, #061546 100%);
+  color: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-features h3 {
+  font-size: 28px;
+  margin-bottom: 40px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.feature-item {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.feature-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.feature-item i {
+  font-size: 40px;
+  margin-bottom: 20px;
+  color: #93c5fd;
+}
+
+.feature-item h4 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.feature-item p {
+  font-size: 14px;
+  opacity: 0.8;
+  line-height: 1.6;
+}
+/* Navbar.css - نسخة محسنة */
+
+.navbar {
+  background: linear-gradient(135deg, #1a365d 0%, #2059d5 100%);
+  padding: 0.8rem 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* الشعار - حجم أكبر */
+.nav-brand {
+  display: flex;
+  align-items: center;
+}
+
+.nav-brand a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.nav-brand a:hover {
+  opacity: 0.9;
+}
+
+/* حجم اللوغو أكبر */
+.brand-logo {
+  width: 50px; /* زودنا الحجم */
+  height: 50px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.brand-name {
+  font-family: 'Almarai', sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem; /* أكبر قليلاً */
+  color: white;
+  line-height: 1;
+  margin: 0;
+}
+
+/* الروابط - بدون دوائر، تسميات واضحة */
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 0.5rem;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* إزالة الدوائر عند hover */
+.nav-links a:hover {
+  color: white;
+  transform: translateY(-2px);
+}
+
+.nav-links a.active {
+  color: white;
+}
+
+/* تسميات واضحة تحت الأيقونات */
+.nav-links .link-text {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 4px;
+  font-family: 'Almarai', sans-serif;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* إخفاء النص على الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .nav-links .link-text {
+    display: none;
+  }
+}
+
+/* قسم المستخدم */
+.nav-user {
+  display: flex;
+  align-items: center;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.user-info:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* أيقونة المستخدم */
+.user-info i {
+  font-size: 1.8rem;
+  color: white;
+}
+
+/* Dropdown */
+.user-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  min-width: 180px;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.user-info:hover .user-dropdown {
+  display: block;
+}
+
+.user-dropdown a,
+.user-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: #333;
+  text-decoration: none;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: right;
+  font-family: 'Almarai', sans-serif;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.user-dropdown a:hover,
+.user-dropdown button:hover {
+  background: #f5f5f5;
+}
+
+.user-dropdown i {
+  color: #666;
+  width: 16px;
+}
+
+.logout-btn {
+  color: #e74c3c !important;
+  border-top: 1px solid #eee;
+}
+
+.logout-btn i {
+  color: #e74c3c;
+}
+
+/* زر تسجيل الدخول */
+.nav-user .btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.nav-user .btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* التجاوبية */
+@media (max-width: 1024px) {
+  .nav-links {
+    gap: 2rem;
+  }
+  
+  .brand-logo {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .brand-name {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.6rem 1rem;
+  }
+  
+  .brand-name {
+    display: none;
+  }
+  
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .nav-links {
+    gap: 1.5rem;
+  }
+  
+  .nav-links a {
+    font-size: 1rem;
+  }
+  
+  .nav-user .btn span {
+    display: none;
+  }
+  
+  .nav-user .btn {
+    padding: 8px;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+  }
+}
