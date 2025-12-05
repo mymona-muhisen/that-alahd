@@ -1,169 +1,52 @@
-/* ROOT VARIABLES    */
+/* ROOT VARIABLES */
 /* ---------------------------------- */
 :root {
-  --accent: #2563eb;
-  --accent-2: #10b981;
-  --text-dark: #23395b;
-  --bg-soft: #f6f8fb;
-  --card-bg: #ffffff;
-  --muted: #6b7280;
   direction: rtl;
 }
 
-/* BUTTONS    */
+/* GLOBAL / BODY / SCROLLBAR */
 /* ---------------------------------- */
-.btn {
-  border-radius: 10px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  border: 2px solid;
-  padding: 6px 10px;
-  margin: 2px;
+html,
+body {
+  font-family: "Almarai", "Tajawal", sans-serif;
+  height: 100%;
+  margin: 0;
+  background-color: #f6f9fc;
 }
 
-/* حجم صغير */
-.btn--sm {
-  padding: 6px 10px;
-  font-size: 14px;
-}
-/* حجم كبير */
-.btn--lg {
-  padding: 10px 18px;
-  font-size: 15px;
+body::-webkit-scrollbar {
+  width: 12px;
 }
 
-/* ثانوي */
-.btn--secondary {
-  background: #ffffff;
-  color: #2563eb;
-  border-color: #2563eb;
-}
-
-.btn--secondary:hover {
-  background: #2563eb;
-  color: #ffffff;
-}
-
-/* حذف */
-.btn--danger {
-  background: #ef4444;
-  color: #ffffff;
-  border-color: #ef4444;
-}
-
-.btn--danger:hover {
-  background: #b91c1c;
-  border-color: #b91c1c;
-}
-/* زر حفظ المسودة */
-.contract-save-buttons .btn {
-  background: #ffffff;
-  color: #2563eb;
-  border-color: #2563eb;
-  min-width: 160px;
-}
-
-.contract-save-buttons .btn:hover {
-  background: #2563eb;
-  color: #ffffff;
-}
-
-/* زر بالمسودات */
-.draft-button {
-  background: #ffffff;
-  border: 1px solid #093ba7;
-  border-radius: 8px;
-  padding: 6px 10px;
-  color: #093ba7;
-}
-
-.draft-button:hover {
-  background: #2563eb;
-  color: #ffffff;
-  border-color: #2563eb;
-}
-
-/* زر الرجوع/الإغلاق */
-.modal-back {
-  background: transparent;
-  border: none;
-  color: #23395b;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.modal-back:hover {
-  color: #2563eb;
-}
-
-.modal-close {
-  background: transparent;
-  border: none;
-  font-size: 28px;
-  cursor: pointer;
-  color: #23395b;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.modal-close:hover {
-  color: #2563eb;
-  transform: scale(1.1);
-}
-/* زر القالب */
-.template-button {
-  margin-top: auto;
-  padding-top: 16px;
-  text-align: center;
-}
-
-.template-button .btn {
-  width: 100%;
-  justify-content: center;
-}
-
-/*ERRORS   */
-/* ---------------------------------- */
-.general-error {
-  color: #ff0000;
-  margin-bottom: 8;
-}
-.field-error {
-  color: #ff0000;
-  margin-top: 4;
-  font-size: 14px;
-  margin-top: 0.5rem;
-}
-.general-error {
-  background: #fff1f1;
-  color: #7b0f0f;
-  padding: 10px;
+body::-webkit-scrollbar-track {
+  background: #eaf0ff;
   border-radius: 6px;
-  margin-bottom: 12px;
-  font-size: 14px;
 }
 
-/* CLAUSES INPUT STYLING  */
+body::-webkit-scrollbar-thumb {
+  background: #113366;
+  border-radius: 6px;
+}
+
+/* CONTRACT LIST / SERVICES */
 /* ---------------------------------- */
-.clauses-field {
+.contract-list {
+  padding: 100px 0px 0px;
+  gap: 30px;
   display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
+  justify-content: center;
   align-items: center;
 }
 
-.clauses-numbers {
-  min-width: 36px;
-  text-align: center;
-  color: #6b7280;
+.services-list {
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  gap: 32px;
+  padding: 36px 32px 20px;
+  justify-content: center;
 }
-.clauses-input {
-  flex: 1px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid #e6eef9;
-}
-/* CARDS & PROJECT ITEMS   */
+
+/* CARDS & PROJECT ITEMS */
 /* ---------------------------------- */
 .project-card {
   background-color: #ffffff;
@@ -179,20 +62,9 @@
 
 .project-card:hover {
   background: linear-gradient(135deg, #ffffff, #f8faff);
-  border-left: 4px solid #2059d5;
+  border-left: 4px solid #2255cc;
 }
 
-/*  ------ حركة البطاقات ----- */
-/* .project-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.09);
-} */
-.templates-modal .project-card:hover,
-.modal-content .project-card:hover {
-  border-left-color: #ddd !important;
-  border-left: 1px solid #ddd !important;
-  cursor: default;
-}
 .project-card i {
   width: 64px;
   height: 64px;
@@ -200,33 +72,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* background: linear-gradient(
-    180deg,
-    rgba(37, 99, 235, 0.08),
-    rgba(37, 99, 235, 0.02)
-  ); */
   font-size: 34px;
-  color: #2563eb;
+  color: #3366ff;
   transition: transform 0.3s ease, color 0.3s ease;
 }
-/* 
-.project-card:hover i {
-  color: #23395b;
-  transform: scale(1.2);
-  animation: floatSlow 1.2s ease-in-out 1;
-}
-
-@keyframes floatSlow {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-} */
 
 .project-card h3 {
   font-family: "tajawal", sans-serif;
@@ -238,74 +87,26 @@
 .project-card p {
   font-family: "tajawal", sans-serif;
   font-size: 15px;
-  color: #6b7280;
+  color: #666d80;
   margin: 0;
 }
 
-/* 
-.project-card{
-  background:var(--card-bg);
-  border-radius:18px;
-  box-shadow:0 4px 12px rgba(43,76,126,0.08);
-  padding:24px;
-  cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  text-decoration:none;
-  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
-  min-width:0;
-} */
-
-/* GLOBAL / BODY / SCROLLBAR   */
-/* ---------------------------------- */
-body::-webkit-scrollbar {
-  width: 12px;
+.templates-modal .project-card:hover,
+.modal-content .project-card:hover {
+  border-left-color: #dddddd !important;
+  border-left: 1px solid #dddddd !important;
+  cursor: default;
 }
 
-body::-webkit-scrollbar-track {
-  background: #eaf0fa;
-  border-radius: 6px;
-}
-
-body::-webkit-scrollbar-thumb {
-  background: #142751;
-  border-radius: 6px;
-}
-
-html,
-body {
-  font-family: "tajawal", sans-serif;
-  height: 100%;
-  margin: 0;
-  background-color: #f6f9fc;
-  /* background: linear-gradient(180deg, #eaf0fa, #ffffff 60%); */
-  font-family: "Almarai", "Tajawal", sans-serif;
-}
-
-/* CONTRACT LIST / SERVICES  */
-/* ---------------------------------- */
-
-.contract-list {
-  padding: 32px 24px;
-  gap: 30px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 100px 0px 0px;
-}
-
-.services-list {
+.templates-grid {
   display: grid;
-  grid-template-columns: repeat(3, 300px);
-  gap: 32px;
-  padding: 36px 32px 20px;
-  justify-content: center;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding: 8px;
 }
 
-/* FORM / FORM ELEMENTS  */
+/* FORM / FORM ELEMENTS */
 /* ---------------------------------- */
-
 .contract-form {
   padding: 20px;
 }
@@ -339,7 +140,7 @@ body {
 
 label {
   font-weight: 700;
-  color: #23395b;
+  color: #1a3a5f;
   font-size: 14px;
   margin-bottom: 4px;
 }
@@ -359,17 +160,17 @@ input[type="date"],
 select {
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid #e6eef9;
+  border: 1px solid #e0e9ff;
   background: #fbfdff;
-  color: #23395b;
+  color: #1a3a5f;
   transition: box-shadow 0.12s ease, transform 0.08s ease;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
-  border-color: #2563eb;
+  box-shadow: 0 6px 18px rgba(51, 102, 255, 0.06);
+  border-color: #3366ff;
   transform: translateY(-1px);
 }
 
@@ -382,14 +183,188 @@ select:focus {
   display: flex;
   gap: 18px;
   padding-top: 12px;
-  border-top: 1px solid #f0f4fb;
-  color: #6b7280;
+  border-top: 1px solid #f0f4ff;
+  color: #666d80;
   font-size: 13px;
   margin-top: 12px;
 }
-/*  MODAL    */
-/* ---------------------------------- */
 
+/* CLAUSES INPUT STYLING */
+/* ---------------------------------- */
+.clauses-field {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.clauses-numbers {
+  min-width: 36px;
+  text-align: center;
+  color: #666d80;
+}
+
+.clauses-input {
+  flex: 1px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #e0e9ff;
+}
+
+/* BUTTONS */
+/* ---------------------------------- */
+.btn {
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid;
+  padding: 6px 10px;
+  margin: 2px;
+}
+
+.btn--sm {
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+.btn--lg {
+  padding: 10px 18px;
+  font-size: 15px;
+}
+
+.btn--secondary {
+  background: #ffffff;
+  color: #3366ff;
+  border-color: #3366ff;
+}
+
+.btn--secondary:hover {
+  background: #3366ff;
+  color: #ffffff;
+}
+
+.btn--danger {
+  background: #ff4444;
+  color: #ffffff;
+  border-color: #ff4444;
+}
+
+.btn--danger:hover {
+  background: #cc3333;
+  border-color: #cc3333;
+}
+
+.contract-save-buttons .btn {
+  background: #ffffff;
+  color: #3366ff;
+  border-color: #3366ff;
+  min-width: 160px;
+}
+
+.contract-save-buttons .btn:hover {
+  background: #3366ff;
+  color: #ffffff;
+}
+
+.draft-button {
+  background: #ffffff;
+  border: 1px solid #003399;
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: #003399;
+}
+
+.draft-button:hover {
+  background: #3366ff;
+  color: #ffffff;
+  border-color: #3366ff;
+}
+
+.modal-back {
+  background: transparent;
+  border: none;
+  color: #1a3a5f;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.modal-back:hover {
+  color: #3366ff;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #1a3a5f;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-close:hover {
+  color: #3366ff;
+  transform: scale(1.1);
+}
+
+.template-button {
+  margin-top: auto;
+  padding-top: 16px;
+  text-align: center;
+}
+
+.template-button .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* DRAFT ITEMS */
+/* ---------------------------------- */
+.draft-items {
+  border-bottom: 1px solid #f0f4ff;
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+}
+
+.draft-date {
+  color: #666d80;
+  font-size: 13px;
+}
+
+.card-text {
+  color: #3366ff;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+}
+
+/* ERRORS */
+/* ---------------------------------- */
+.general-error {
+  color: #ff0000;
+  margin-bottom: 8;
+}
+
+.field-error {
+  color: #ff0000;
+  margin-top: 4;
+  font-size: 14px;
+  margin-top: 0.5rem;
+}
+
+.general-error {
+  background: #ffeeee;
+  color: #990000;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+/* MODAL */
+/* ---------------------------------- */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -408,6 +383,10 @@ select:focus {
   padding: 24px 28px;
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
   direction: rtl;
+  padding: 20px;
+  box-sizing: border-box;
+  max-height: calc(100vh - 80px);
+  overflow: auto;
 }
 
 .modal-header {
@@ -424,118 +403,42 @@ select:focus {
   margin: 0;
 }
 
-@media (max-width: 992px) {
-  .services-list {
-    grid-template-columns: repeat(2, 300px);
-    gap: 36px;
-    padding: 32px 16px;
-  }
-  .contract-list {
-    grid-template-columns: minmax(200px, 250px);
-    gap: 10px;
-    padding: 20px 90px;
-  }
-  .templates-grid {
-    grid-template-columns: minmax(200px, 350px);
-  }
-  .modal-content {
-    padding: 20px;
-    max-width: 500px;
-    margin: 20px auto;
-  }
-}
-.modal-content {
-  padding: 20px;
-  box-sizing: border-box;
-  max-height: calc(100vh - 80px);
-  overflow: auto;
+.template-preview {
+  color: #4b5563;
+  padding: 10px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border-right: 3px solid #e5e7eb;
 }
 
-/* DRAFT ITEMS    */
+/* CHECKOUT PAGE STYLES */
 /* ---------------------------------- */
-
-.draft-items {
-  border-bottom: 1px solid #f0f4fb;
-  display: flex;
-  justify-content: space-between;
-  padding: 6px 10px;
+.checkout-page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  direction: rtl;
 }
 
-.draft-date {
-  color: #6b7280;
-  font-size: 13px;
-}
-/* RESPONSIVE   */
-/* ---------------------------------- */
-
-@media (max-width: 600px) {
-  .services-list {
-    grid-template-columns: 300px;
-    gap: 20px;
-    padding: 24px 12px;
-    width: 100%;
-    justify-items: center;
-  }
-  .contract-list {
-    display: grid;
-    padding: 24px 16px;
-    width: 100%;
-  }
-  .templates-grid {
-    grid-template-columns: 1fr;
-  }
-  .modal-content {
-    padding: 20px;
-    width: 400px;
-  }
-  .contract-form-items {
-    padding: 16px;
-  }
-  .form-row-two,
-  .form-row-three {
-    grid-template-columns: 1fr;
-  }
-  .modal-content {
-    padding: 20px;
-    width: 95%;
-    margin: 10px auto;
-  }
-}
-
-.templates-grid {
+.checkout-content-wrapper {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  padding: 8px;
+  grid-template-columns: 1fr 400px;
+  gap: 2rem;
+  margin-bottom: 2rem;
 }
 
-.card-text {
-  color: #2563eb;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  gap: 8px;
-}
-
-/*----payment-------*/
-/*-------------------*/
-/* CHECKOUT FORM STYLES */
-/* ---------------------------------- */
-
-/* الحاوية الرئيسية */
 .checkout-container {
   max-width: 600px;
   margin: 0 auto;
 }
 
-/* صندوق ملخص المبلغ */
 .amount-summary {
-  background: linear-gradient(135deg, var(--accent) 0%, #1e40af 100%);
+  background: linear-gradient(135deg, #3366ff 0%, #1a40cc 100%);
   padding: 1.5rem;
   border-radius: 14px;
   margin-bottom: 2rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 8px 32px rgba(51, 102, 255, 0.15);
   color: white;
 }
 
@@ -553,9 +456,10 @@ select:focus {
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* صندوق معلومات البطاقة */
+/* CHECKOUT FORM STYLES */
+/* ---------------------------------- */
 .card-info-box {
-  background: var(--card-bg);
+  background: #ffffff;
   padding: 2rem;
   border-radius: 16px;
   margin-bottom: 2rem;
@@ -565,7 +469,7 @@ select:focus {
 
 .card-info-title {
   margin-bottom: 1.5rem;
-  color: var(--text-dark);
+  color: #1a3a5f;
   font-size: 1.25rem;
   font-weight: 700;
   display: flex;
@@ -574,7 +478,6 @@ select:focus {
   margin-top: 0px;
 }
 
-/* مجموعة الإدخال */
 .input-group {
   margin-bottom: 1.5rem;
   margin-left: 20px;
@@ -584,15 +487,14 @@ select:focus {
   display: block;
   margin-bottom: 0.75rem;
   font-weight: 600;
-  color: var(--text-dark);
+  color: #1a3a5f;
   font-size: 0.95rem;
 }
 
 .input-label.error {
-  color: #dc3545;
+  color: #cc3344;
 }
 
-/* حقول الإدخال */
 .payment-input {
   width: 100%;
   padding: 1rem;
@@ -606,13 +508,13 @@ select:focus {
 
 .payment-input:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: #3366ff;
   background: white;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(51, 102, 255, 0.1);
 }
 
 .payment-input.error {
-  border-color: #dc3545;
+  border-color: #cc3344;
   background: #fff5f5;
 }
 
@@ -622,7 +524,6 @@ select:focus {
   opacity: 0.7;
 }
 
-/* حقول خاصة */
 .card-number-input {
   font-family: "almarai", "tajwal";
   letter-spacing: 1px;
@@ -634,7 +535,6 @@ select:focus {
   text-align: center;
 }
 
-/* صف الإدخال المزدوج */
 .input-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -647,48 +547,21 @@ select:focus {
   content: "⚠️";
   font-size: 0.875rem;
 }
-/* التجاوب مع الشاشات الصغيرة */
 
-/* TEMPLATE PREVIEW STYLING */
+/* CONTRACT SUMMARY SIDEBAR */
 /* ---------------------------------- */
-.template-preview {
-  color: #4b5563;
-  padding: 10px;
-  background: #f9fafb;
-  border-radius: 8px;
-  border-right: 3px solid #e5e7eb;
-}
-/* CHECKOUT PAGE STYLES */
-/* ---------------------------------- */
-
-.checkout-page-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
-  direction: rtl;
-}
-
-.checkout-content-wrapper {
-  display: grid;
-  grid-template-columns: 1fr 400px;
-  gap: 2rem;
-  margin-bottom: 2rem;
-}
-
-/* ملخص العقد - الجانب الأيمن */
-
 .contract-summary-card {
-  background: var(--card-bg);
+  background: #ffffff;
   border-radius: 18px;
   padding: 2rem;
   box-shadow: 0 4px 12px rgba(43, 76, 126, 0.08);
 }
 
 .summary-title {
-  color: var(--text-dark);
+  color: #1a3a5f;
   font-size: 1.4rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid #f0f4fb;
+  border-bottom: 2px solid #f0f4ff;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -714,21 +587,21 @@ select:focus {
 .summary-item.highlight {
   background: linear-gradient(
     135deg,
-    rgba(37, 99, 235, 0.08),
-    rgba(37, 99, 235, 0.02)
+    rgba(51, 102, 255, 0.08),
+    rgba(51, 102, 255, 0.02)
   );
-  border-right: 3px solid var(--accent);
+  border-right: 3px solid #3366ff;
 }
 
 .summary-label {
   font-weight: 600;
-  color: var(--text-dark);
+  color: #1a3a5f;
 }
 
 .status-pending {
-  color: #f59e0b;
+  color: #cc8800;
   font-weight: 700;
-  background: rgba(245, 158, 11, 0.1);
+  background: rgba(204, 136, 0, 0.1);
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
   font-size: 0.85rem;
@@ -736,100 +609,22 @@ select:focus {
 
 .summary-divider {
   height: 1px;
-  background: linear-gradient(to right, transparent, #e6eef9, transparent);
+  background: linear-gradient(to right, transparent, #e0e9ff, transparent);
   margin: 1.5rem 0;
 }
-/* 
-.contract-actions {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-}
 
-.contract-actions .btn {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-} */
-/* 
-.summary-icon {
-  font-size: 1.1rem;
-} */
-
-/* دليل الدفع الآمن
-.payment-guide-card {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-  border-radius: 18px;
-  padding: 1.75rem;
-  border: 1px solid #bae6fd;
-} */
-
-/* .guide-title {
-  color: #0369a1;
-  font-size: 1.2rem;
-  margin-bottom: 1.25rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.guide-title::before {
-  content: "💡";
-  font-size: 1.5rem;
-} */
-
-/* .guide-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-} */
-
-/* .guide-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: #0c4a6e;
-  font-size: 0.95rem;
-  padding: 0.5rem;
-  border-radius: 8px;
-  transition: transform 0.2s ease;
-}
-
-.guide-item:hover {
-  transform: translateX(-5px);
-  background: rgba(255, 255, 255, 0.5);
-} */
-
-/* .guide-icon {
-  font-size: 1.2rem;
-  width: 2rem;
-  height: 2rem;
-  background: white;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-} */
-
-/* قسم الدفع الرئيسي - الجانب الأيسر */
-
+/* PAYMENT INFO CARD */
+/* ---------------------------------- */
 .payment-info-card {
-  background: var(--card-bg);
+  background: #ffffff;
   border-radius: 18px;
   padding: 2rem;
   box-shadow: 0 4px 12px rgba(43, 76, 126, 0.08);
-  border: 1px solid #e6eef9;
+  border: 1px solid #e0e9ff;
 }
 
 .payment-title {
-  color: var(--text-dark);
+  color: #1a3a5f;
   font-size: 1.4rem;
   margin: 0;
   display: flex;
@@ -838,70 +633,13 @@ select:focus {
 }
 
 .payment-description {
-  color: var(--muted);
+  color: #666d80;
   margin-bottom: 2rem;
   line-height: 1.6;
 }
-/* .payment-security-info {
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #f0f4fb;
-} */
-/* 
-.security-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text-dark);
-  font-size: 0.9rem;
-} */
 
-/* .security-icon {
-  font-size: 1.2rem;
-} */
-
-/* .security-text {
-  font-weight: 500;
-} */
-
-/* البطاقات المدعومة */
-/* .supported-cards {
-  background: var(--card-bg);
-  border-radius: 18px;
-  padding: 1.5rem;
-  text-align: center;
-  border: 1px solid #e6eef9;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-} */
-/* 
-.supported-cards-title {
-  color: var(--text-dark);
-  font-weight: 600;
-  margin-bottom: 1rem;
-} */
-/* 
-  .cards-icons {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-  }
-
-  .card-icon {
-    font-size: 2rem;
-    transition: transform 0.3s ease;
-  }
-
-  .card-icon:hover {
-    transform: scale(1.2);
-  } */
-
-/* تذييل صفحة الدفع */
-
-/* حالة الخطأ */
 .error-container {
-  background: var(--card-bg);
+  background: #ffffff;
   border-radius: 18px;
   padding: 3rem;
   text-align: center;
@@ -911,7 +649,7 @@ select:focus {
 }
 
 .error-container h3 {
-  color: #dc3545;
+  color: #cc3344;
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
@@ -920,128 +658,19 @@ select:focus {
 }
 
 .error-container p {
-  color: var(--muted);
+  color: #666d80;
   line-height: 1.6;
 }
 
-/* التجاوب مع الشاشات الصغيرة */
-@media (max-width: 992px) {
-  .checkout-content-wrapper {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .contract-summary-sidebar {
-    order: 2;
-  }
-
-  .payment-section-main {
-    order: 1;
-  }
-
-  .payment-security-info {
-    flex-direction: column;
-    gap: 1rem;
-    align-items: center;
-  }
-
-  .contract-actions {
-    flex-direction: column;
-  }
-}
-
-@media (max-width: 600px) {
-  .checkout-page-container {
-    padding: 1rem;
-  }
-
-  .checkout-header h2 {
-    font-size: 1.5rem;
-  }
-
-  .contract-summary-card,
-  .payment-info-card,
-  .payment-guide-card,
-  .supported-cards {
-    padding: 1.5rem;
-  }
-
-  .summary-title,
-  .payment-title,
-  .guide-title {
-    font-size: 1.2rem;
-  }
-
-  .cards-icons {
-    gap: 1rem;
-  }
-
-  .card-icon {
-    font-size: 1.5rem;
-  }
-
-  .checkout-footer {
-    padding: 1.5rem;
-  }
-}
-
-/* footer   */
-/* ---------------------------------- */
-
-footer {
-  text-align: center;
-  padding: 30px 20px;
-  /* background: linear-gradient(90deg, #2059d5, #142751); */
-  /* background-color: #2059d5; */
-  background: linear-gradient(
-    135deg,
-    var(--text-dark) 0%,
-    var(--text-dark) 25%,
-    #1e40af 50%,
-    var(--text-dark) 75%,
-    var(--text-dark) 100%
-  );
-
-  border-top-left-radius: 15px;
-  border-top-right-radius: 3px;
-  box-shadow: 0 -6px 30px rgba(15, 23, 42, 0.08);
-}
-
-footer p {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.95);
-}
-.footer-text {
-  color: #f8fafc;
-  margin-bottom: 1rem;
-  font-size: 1rem;
-}
-
-.footer-link {
-  color: #ecf4fe;
-  text-decoration: none;
-  font-weight: 600;
-  margin-right: 0.5rem;
-}
-
-.footer-link:hover {
-  color: #f59e0b;
-}
-
 /* LOGIN PAGE STYLES */
+/* ---------------------------------- */
 .login-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
 
-@media (max-width: 992px) {
-  .login-container {
-    grid-template-columns: 1fr;
-  }
-}
-
 .login-card {
-  background: var(--card-bg);
+  background: #ffffff;
   border-radius: 24px;
   box-shadow: 0 20px 60px rgba(43, 76, 126, 0.15);
   padding: 50px;
@@ -1053,13 +682,13 @@ footer p {
 }
 
 .login-header h2 {
-  color: var(--text-dark);
+  color: #1a3a5f;
   font-size: 28px;
   margin: 20px 0 10px;
 }
 
 .login-header p {
-  color: var(--muted);
+  color: #666d80;
   font-size: 16px;
 }
 
@@ -1067,13 +696,13 @@ footer p {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 0 20px ;
+  margin: 0 20px;
 }
 
 .login-input {
   width: 100%;
   padding: 10px 10px;
-  border: 2px solid #e6eef9;
+  border: 2px solid #e0e9ff;
   border-radius: 12px;
   font-size: 16px;
   font-family: "almarai", "Tajawal";
@@ -1081,9 +710,9 @@ footer p {
 }
 
 .login-input:focus {
-  outline:none;
+  outline: none;
 }
-/* تنسيق خيارات نوع المستخدم */
+
 .user-type-selection {
   margin: 15px 0;
 }
@@ -1119,73 +748,57 @@ footer p {
 }
 
 .radio-label input[type="radio"]:checked + .radio-custom {
-  border-color: #2059d5;
-  background-color: rgba(32, 89, 213, 0.05);
-  box-shadow: 0 2px 6px rgba(32, 89, 213, 0.1);
+  border-color: #2255cc;
+  background-color: rgba(34, 85, 204, 0.05);
+  box-shadow: 0 2px 6px rgba(34, 85, 204, 0.1);
 }
 
 .radio-custom i {
   font-size: 18px;
-  color: #2059d5;
+  color: #2255cc;
   flex-shrink: 0;
 }
 
 .radio-custom span {
   font-weight: 600;
   font-size: 16px;
-  color: #333;
+  color: #333333;
 }
 
-/* إزالة الوصف كما طلبت */
 .radio-description {
   display: none;
 }
 
-/* تأثير hover بسيط */
 .radio-label:hover .radio-custom {
-  border-color: #2059d5;
-  background-color: rgba(32, 89, 213, 0.02);
-}
-
-/* تصميم متجاوب */
-@media (max-width: 768px) {
-  .radio-custom {
-    padding: 10px 12px;
-  }
-  
-  .radio-custom span {
-    font-size: 15px;
-  }
-  
-  .radio-custom i {
-    font-size: 16px;
-  }
+  border-color: #2255cc;
+  background-color: rgba(34, 85, 204, 0.02);
 }
 
 .forgot-password {
-  color: var(--accent);
+  color: #3366ff;
   text-decoration: none;
   font-weight: 600;
 }
 
 .forgot-password:hover {
-  color: #f5880b;
+  color: #cc7700;
   text-decoration: none;
 }
 
 .login-footer {
   margin-top: 10px;
   text-align: center;
-  color: var(--muted);
+  color: #666d80;
 }
 
 .login-footer a {
-  color: var(--accent);
+  color: #3366ff;
   text-decoration: none;
   font-weight: 600;
 }
+
 .login-footer a:hover {
-  color: #f5880b;
+  color: #cc7700;
   text-decoration: none;
 }
 
@@ -1193,19 +806,19 @@ footer p {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  border: 2px solid #e6eef9;
+  border: 2px solid #e0e9ff;
   background: white;
   cursor: pointer;
   font-size: 20px;
-  color: var(--text-dark);
+  color: #1a3a5f;
 }
 
 .social-btn:hover {
-  border-color: var(--accent);
+  border-color: #3366ff;
 }
 
 .login-features {
-  background: linear-gradient(135deg, var(--accent) 0%, #061546 100%);
+  background: linear-gradient(135deg, #3366ff 0%, #061546 100%);
   color: white;
   padding: 40px;
   display: flex;
@@ -1243,7 +856,7 @@ footer p {
 .feature-item i {
   font-size: 40px;
   margin-bottom: 20px;
-  color: #93c5fd;
+  color: #93c5ff;
 }
 
 .feature-item h4 {
@@ -1257,10 +870,11 @@ footer p {
   opacity: 0.8;
   line-height: 1.6;
 }
-/* Navbar.css - نسخة محسنة */
 
+/* NAVBAR */
+/* ---------------------------------- */
 .navbar {
-  background: linear-gradient(135deg, #1a365d 0%, #2059d5 100%);
+  background: linear-gradient(135deg, #1a365d 0%, #2255cc 100%);
   padding: 0.8rem 2rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   position: sticky;
@@ -1276,7 +890,6 @@ footer p {
   margin: 0 auto;
 }
 
-/* الشعار - حجم أكبر */
 .nav-brand {
   display: flex;
   align-items: center;
@@ -1294,24 +907,22 @@ footer p {
   opacity: 0.9;
 }
 
-/* حجم اللوغو أكبر */
 .brand-logo {
-  width: 50px; /* زودنا الحجم */
+  width: 50px;
   height: 50px;
   object-fit: contain;
   filter: brightness(0) invert(1);
 }
 
 .brand-name {
-  font-family: 'Almarai', sans-serif;
+  font-family: "Almarai", sans-serif;
   font-weight: 800;
-  font-size: 1.6rem; /* أكبر قليلاً */
+  font-size: 1.6rem;
   color: white;
   line-height: 1;
   margin: 0;
 }
 
-/* الروابط - بدون دوائر، تسميات واضحة */
 .nav-links {
   display: flex;
   gap: 2.5rem;
@@ -1331,7 +942,6 @@ footer p {
   position: relative;
 }
 
-/* إزالة الدوائر عند hover */
 .nav-links a:hover {
   color: white;
   transform: translateY(-2px);
@@ -1341,24 +951,15 @@ footer p {
   color: white;
 }
 
-/* تسميات واضحة تحت الأيقونات */
 .nav-links .link-text {
   display: block;
   font-size: 0.8rem;
   margin-top: 4px;
-  font-family: 'Almarai', sans-serif;
+  font-family: "Almarai", sans-serif;
   font-weight: 500;
   opacity: 0.9;
 }
 
-/* إخفاء النص على الشاشات الصغيرة */
-@media (max-width: 768px) {
-  .nav-links .link-text {
-    display: none;
-  }
-}
-
-/* قسم المستخدم */
 .nav-user {
   display: flex;
   align-items: center;
@@ -1379,13 +980,11 @@ footer p {
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* أيقونة المستخدم */
 .user-info i {
   font-size: 1.8rem;
   color: white;
 }
 
-/* Dropdown */
 .user-dropdown {
   display: none;
   position: absolute;
@@ -1409,13 +1008,13 @@ footer p {
   align-items: center;
   gap: 10px;
   padding: 12px 16px;
-  color: #333;
+  color: #333333;
   text-decoration: none;
   background: none;
   border: none;
   width: 100%;
   text-align: right;
-  font-family: 'Almarai', sans-serif;
+  font-family: "Almarai", sans-serif;
   cursor: pointer;
   transition: background 0.3s;
 }
@@ -1426,20 +1025,26 @@ footer p {
 }
 
 .user-dropdown i {
-  color: #666;
+  color: #666666;
   width: 16px;
 }
 
 .logout-btn {
-  color: #e74c3c !important;
-  border-top: 1px solid #eee;
+  color: #cc4433 !important;
+  border-top: 1px solid #eeeeee;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid;
+  padding: 6px 10px;
+  margin: 2px;
 }
 
 .logout-btn i {
-  color: #e74c3c;
+  color: #cc4433;
 }
 
-/* زر تسجيل الدخول */
 .nav-user .btn {
   display: flex;
   align-items: center;
@@ -1459,53 +1064,232 @@ footer p {
   transform: translateY(-2px);
 }
 
-/* التجاوبية */
-@media (max-width: 1024px) {
+/* FOOTER */
+/* ---------------------------------- */
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(
+    135deg,
+    #1a3a5f 0%,
+    #1a3a5f 25%,
+    #1a40cc 50%,
+    #1a3a5f 75%,
+    #1a3a5f 100%
+  );
+  border-top-left-radius: 15px;
+  border-top-right-radius: 3px;
+  box-shadow: 0 -6px 30px rgba(15, 23, 42, 0.08);
+}
+
+footer p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.footer-text {
+  color: #f8fafc;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.footer-link {
+  color: #ecf4ff;
+  text-decoration: none;
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+.footer-link:hover {
+  color: #cc8800;
+}
+
+/* RESPONSIVE */
+/* ---------------------------------- */
+@media (max-width: 992px) {
+  .services-list {
+    grid-template-columns: repeat(2, 300px);
+    gap: 36px;
+    padding: 32px 16px;
+  }
+
+  .contract-list {
+    grid-template-columns: minmax(200px, 250px);
+    gap: 10px;
+    padding: 20px 90px;
+  }
+
+  .templates-grid {
+    grid-template-columns: minmax(200px, 350px);
+  }
+
+  .modal-content {
+    padding: 20px;
+    max-width: 500px;
+    margin: 20px auto;
+  }
+
+  .login-container {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .contract-summary-sidebar {
+    order: 2;
+  }
+
+  .payment-section-main {
+    order: 1;
+  }
+
+  .payment-security-info {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .contract-actions {
+    flex-direction: column;
+  }
+
   .nav-links {
     gap: 2rem;
   }
-  
+
   .brand-logo {
     width: 45px;
     height: 45px;
   }
-  
+
   .brand-name {
     font-size: 1.4rem;
   }
 }
 
 @media (max-width: 768px) {
+  .nav-links .link-text {
+    display: none;
+  }
+
   .navbar {
     padding: 0.6rem 1rem;
   }
-  
+
   .brand-name {
     display: none;
   }
-  
+
   .brand-logo {
     width: 40px;
     height: 40px;
   }
-  
+
   .nav-links {
     gap: 1.5rem;
   }
-  
+
   .nav-links a {
     font-size: 1rem;
   }
-  
+
   .nav-user .btn span {
     display: none;
   }
-  
+
   .nav-user .btn {
     padding: 8px;
     border-radius: 50%;
     width: 36px;
     height: 36px;
     justify-content: center;
+  }
+
+  .radio-custom {
+    padding: 10px 12px;
+  }
+
+  .radio-custom span {
+    font-size: 15px;
+  }
+
+  .radio-custom i {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .services-list {
+    grid-template-columns: 300px;
+    gap: 20px;
+    padding: 24px 12px;
+    width: 100%;
+    justify-items: center;
+  }
+
+  .contract-list {
+    display: grid;
+    padding: 24px 16px;
+    width: 100%;
+  }
+
+  .templates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-content {
+    padding: 20px;
+    width: 400px;
+  }
+
+  .contract-form-items {
+    padding: 16px;
+  }
+
+  .form-row-two,
+  .form-row-three {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-content {
+    padding: 20px;
+    width: 95%;
+    margin: 10px auto;
+  }
+
+  .checkout-page-container {
+    padding: 1rem;
+  }
+
+  .checkout-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .contract-summary-card,
+  .payment-info-card,
+  .payment-guide-card,
+  .supported-cards {
+    padding: 1.5rem;
+  }
+
+  .summary-title,
+  .payment-title,
+  .guide-title {
+    font-size: 1.2rem;
+  }
+
+  .cards-icons {
+    gap: 1rem;
+  }
+
+  .card-icon {
+    font-size: 1.5rem;
+  }
+
+  .checkout-footer {
+    padding: 1.5rem;
   }
 }

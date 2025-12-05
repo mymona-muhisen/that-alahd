@@ -85,7 +85,7 @@ const handleLogout = () => {
 
           )}
                       <button onClick={handleLogout} className="logout-btn">
-          <i className="fas fa-sign-out-alt"></i> تسجيل الخروج
+          <i className="fas fa-sign-out-alt"></i> 
         </button>
         </div>
       </div>
