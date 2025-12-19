@@ -33,7 +33,6 @@ export default function CheckoutForm({ contract, onSuccess }) {
     return Object.keys(newErrors).length === 0;
   };
 
-  // تنسيق رقم البطاقة
   const formatCardNumber = (value) => value.replace(/\D/g, "").slice(0, 16);
 
   const handleCardNumberChange = (e) => {
@@ -42,7 +41,6 @@ export default function CheckoutForm({ contract, onSuccess }) {
     if (errors.cardNumber) setErrors((prev) => ({ ...prev, cardNumber: null }));
   };
 
-  // تنسيق التاريخ
   const formatExpiry = (value) => {
     const clean = value.replace(/\D/g, "").slice(0, 4);
     if (clean.length >= 2) return clean.slice(0, 2) + "/" + clean.slice(2);
@@ -71,7 +69,7 @@ export default function CheckoutForm({ contract, onSuccess }) {
       cardLast4: cardNumber.slice(-4),
     };
 
-    console.log("✅ الدفع ناجح:", paymentResult);
+    console.log(" الدفع ناجح:", paymentResult);
     onSuccess?.(paymentResult);
   };
 

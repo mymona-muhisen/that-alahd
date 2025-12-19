@@ -60,7 +60,6 @@ export default function TemplatesModal({
                         {(() => {
                           const firstClause =
                             t.prefill.clauses[0]?.clause_text || "";
-                          // أخذ أول 8-9 كلمات من البند الأول
                           const words = firstClause.split(" ").slice(0, 9);
                           return (
                             words.join(" ") + (words.length === 9 ? "..." : "")

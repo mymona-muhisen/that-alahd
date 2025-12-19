@@ -19,7 +19,6 @@ export default function CheckoutPage() {
   return (
     <div className="checkout-page-container">
       <div className="checkout-content-wrapper">
-        {/* ملخص العقد على اليمين */}
         <div className="contract-summary-sidebar">
           <div className="contract-summary-card">
             <h3 className="summary-title">
@@ -63,37 +62,9 @@ export default function CheckoutPage() {
             </div>
 
             <div className="summary-divider"></div>
-            {/* عرض العقد و مشاركته للطرف الآخر للتوقيع -بعد المناقشة- */}
-            {/* <div className="contract-actions">
-              <button className="btn btn--secondary btn--sm">
-                <i className="summary-icon">📄</i> عرض العقد
-              </button>
-              <button className="btn btn--secondary btn--sm">
-                <i className="summary-icon">📧</i> مشاركة
-              </button>
-            </div> */}
           </div>
-          {/* تعليمات الدفع  */}
-          {/* <div className="payment-guide-card">
-            <h4 className="guide-title">دليل الدفع الآمن</h4>
-            <ul className="guide-list">
-              <li className="guide-item">
-                <span className="guide-icon">🔒</span>
-                بياناتك مشفرة وآمنة
-              </li>
-              <li className="guide-item">
-                <span className="guide-icon">✅</span>
-                ضمان استرداد الأموال لمدة 14 يوم
-              </li>
-              <li className="guide-item">
-                <span className="guide-icon">🔄</span>
-                يمكنك إلغاء الطلب قبل التوقيع
-              </li>
-            </ul>
-          </div> */}
         </div>
 
-        {/* معلومات الدفع على اليسار */}
         <div className="payment-section-main">
           <div className="payment-info-card">
             <div className="payment-header">
@@ -114,33 +85,12 @@ export default function CheckoutPage() {
               <CheckoutForm
                 contract={contract}
                 onSuccess={(paymentResult) => {
-                  console.log("✅ تم الدفع بنجاح!", paymentResult);
+                  console.log(" تم الدفع بنجاح!", paymentResult);
                   alert(`تم دفع ${contract.value} ${contract.currency} بنجاح!`);
                 }}
               />
             </div>
-            {/* معلومات عن طريقة الدفع مصغرة */}
-            {/* <div className="payment-security-info">
-              <div className="security-item">
-                <span className="security-icon">🔐</span>
-                <span className="security-text">SSL مشفر 256-bit</span>
-              </div>
-              <div className="security-item">
-                <span className="security-icon">🏦</span>
-                <span className="security-text">مدفوعات متوافقة مع PCI</span>
-              </div>
-            </div> */}
           </div>
-          {/* طرق الدفع  */}
-          {/* <div className="supported-cards">
-            <p className="supported-cards-title">البطاقات المدعومة:</p>
-            <div className="cards-icons">
-              <span className="card-icon">visa</span>
-              <span className="card-icon">stripe</span>
-              <span className="card-icon">paypal</span>
-              <span className="card-icon">🟡</span>
-            </div>
-          </div> */}
         </div>
       </div>
 
