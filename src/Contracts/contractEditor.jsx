@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axiosClient from "../components/axiosClient";
+import axios from "../components/axios";
 import { useNavigate } from "react-router-dom";
 
 export default function ContractEditor({
@@ -132,7 +132,7 @@ export default function ContractEditor({
         }
 
         try {
-          const response = await axiosClient.post("/api/analyze-clause/", {
+          const response = await axios.post("/api/analyze-clause/", {
             clause_text: clause.clause_text,
           });
 
@@ -328,14 +328,12 @@ export default function ContractEditor({
 
     try {
       const results = await analyzeAllClauses();
-      // طباعة البنود عالية و متوسطة الخطر
       const dangerousResults = results.filter(
         (r) =>
           r.analysis &&
           (r.analysis.risk_level === "high" ||
             r.analysis.risk_level === "medium")
       );
-      // ثانيتين حتى ياخد فكرة عن التحذيرات
       if (dangerousResults.length > 0) {
         await new Promise((res) => setTimeout(res, 2000));
         const ok = confirm(
@@ -343,9 +341,8 @@ export default function ContractEditor({
         );
         if (!ok) return;
       }
-      // 4. احفظ
       const payload = contractPayload();
-      const response = await axiosClient.post("/api/create/", payload);
+      const response = await axios.post("/api/create/", payload);
       alert("تم الحفظ بنجاح!");
       console.log("تم إنشاء العقد بنجاح:", response.data);
     } catch (error) {
@@ -357,14 +354,14 @@ export default function ContractEditor({
 
   // ----- المسودة --------
   function createDraftObject() {
-    const currentDate = dateToYYYYMMDD(new Date()); // ⏰ تاريخ اليوم الحقيقي
+    const currentDate = dateToYYYYMMDD(new Date()); 
 
     return {
       id: Date.now().toString(),
       ...form,
-      clauses: clauses.map((c) => ({ ...c })), // المصفوفة الموحدة محفوظة هنا
-      lastUpdated: currentDate, // ⏰ تحديث تاريخ التعديل
-      savedAt: currentDate, // ⏰ تاريخ الحفظ الحقيقي
+      clauses: clauses.map((c) => ({ ...c })), 
+      lastUpdated: currentDate, 
+      savedAt: currentDate, 
       signed: false,
     };
   }
@@ -404,7 +401,6 @@ export default function ContractEditor({
         <form>
           {generalError && <div className="general-error"><i className="fas fa-exclamation-circle"></i> {generalError}</div>}
 
-          {/* عنوان + فئة */}
           <div className="form-row form-row-two">
             <div className="form-field">
               <label htmlFor="title">عنوان العقد *</label>
@@ -439,7 +435,6 @@ export default function ContractEditor({
             </div>
           </div>
 
-          {/* الأطراف */}
           <div className="form-row form-row-two">
             <div className="form-field">
               <label htmlFor="firstParticipent">
@@ -478,14 +473,13 @@ export default function ContractEditor({
             </div>
           </div>
 
-          {/* التاريخ والمدة والقيمة */}
           <div className="form-row form-row-three">
             <div className="form-field">
               <label htmlFor="startDate">تاريخ البدء *</label>
               <input
                 id="startDate"
                 type="date"
-                min={dateToYYYYMMDD(new Date())} // ⏰ اليوم الحقيقي
+                min={dateToYYYYMMDD(new Date())} 
                 value={form.startDate}
                 onChange={(e) => updateField("startDate", e.target.value)}
               />
@@ -612,7 +606,6 @@ export default function ContractEditor({
                 </div>
               ))}
 
-              {/* رسائل أخطاء البنود */}
               {errors.clauses && (
                 <div className="field-error">{errors.clauses}</div>
               )}
@@ -636,7 +629,6 @@ export default function ContractEditor({
             </div>
           </div>
 
-          {/* الأزرار الرئيسية */}
           <div className="contract-buttons">
             <div className="contract-save-buttons">
               <button
@@ -667,7 +659,6 @@ export default function ContractEditor({
             </div>
           </div>
 
-          {/* معلومات أسفل الكرت */}
           <div className="form-info">
             <div>
               تاريخ الإنشاء: <span>{form.createdAt}</span>

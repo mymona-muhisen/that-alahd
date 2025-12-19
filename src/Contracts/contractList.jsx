@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ContractsData } from "../Contracts/contractsData";
+import { createContractData } from "../Contracts/createContractData";
 import ProjectCard from "../components/projectCard";
 import { TemplatesData } from "../Templates/templatesData";
 import ModalController from "../Modals/modalController";
@@ -41,7 +41,7 @@ export default function ContractList() {
       </div>
 
       <div className="contract-list">
-        {ContractsData.map((item) => (
+        {createContractData.map((item) => (
           <ProjectCard
             key={item.id}
             className={`contract-${item.id}`}
