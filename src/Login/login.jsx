@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom"; 
 
-const LoginPage = ({ setIsAuthenticated }) => {
+const LoginPage = ({ onLogin }) => {  
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -13,7 +13,7 @@ const LoginPage = ({ setIsAuthenticated }) => {
   const [generalError, setGeneralError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   
-  const navigate = useNavigate();
+  const navigate = useNavigate(); // ⭐ لا يوجد useLocation
   const logo = "favIcon.png";
 
   const updateField = (key, value) => {
@@ -70,14 +70,14 @@ const LoginPage = ({ setIsAuthenticated }) => {
     setIsLoading(true);
 
     setTimeout(() => {
-      localStorage.setItem("isAuthenticated", "true");
-      localStorage.setItem("userEmail", form.email);
-      localStorage.setItem("userName", form.userName);
-      localStorage.setItem("userType", form.userType);
+      onLogin({
+        email: form.email,
+        userName: form.userName,
+        userType: form.userType
+      });
       
-      setIsAuthenticated(true);
+      navigate("/", { replace: true });
       
-      navigate("/");
       setIsLoading(false);
     }, 1000);
   };
@@ -108,7 +108,7 @@ const LoginPage = ({ setIsAuthenticated }) => {
             <i className="fas fa-exclamation-circle"></i> {generalError}
           </div>
         )}
-
+                
         <form onSubmit={handleSubmit} className="login-form">
           <div className="form-field">
             <label htmlFor="userName">
@@ -217,26 +217,18 @@ const LoginPage = ({ setIsAuthenticated }) => {
 
         <div className="login-footer">
           <p>
-             لديك حساب؟ <a href="#">تسجيل الدخول</a>
+            ليس لديك حساب؟ <a href="/signup">إنشاء حساب جديد</a>
           </p>
-          <div className="social-login">
-            <p>أو سجل الدخول باستخدام:</p>
-            <div className="social-icons">
-              <button className="social-btn">
-                <i className="fab fa-google"></i>
-              </button>
-            </div>
-          </div>
         </div>
       </div>
 
       {/* قسم ميزات النظام */}
       <div className="login-features">
-        <h3> ميزات ذات العهد</h3>
+        <h3>ميزات ذات العهد</h3>
         <div className="features-grid">
           <div className="feature-item">
             <i className="fas fa-file-contract"></i>
-            <h4>إنشاء عقود </h4>
+            <h4>إنشاء عقود ذكية</h4>
             <p>أنشئ عقودًا قانونية بخطوات بسيطة</p>
           </div>
           <div className="feature-item">
