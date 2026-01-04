@@ -1,69 +1,76 @@
+import { useEffect } from "react";
+import {
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+  useLocation,
+} from "react-router-dom";
+
 import "./Style/style.css";
-import { useState } from "react";
-import { Route, Routes, Navigate, useLocation } from "react-router-dom";import Navbar from "./Header/navbar";
+import Navbar from "./Header/navbar";
 import Header from "./Header/header";
 import ServicesList from "./Services/servicesList";
 import ContractList from "./Contracts/contractList";
 import CheckoutPage from "./paymentPage/checkoutPage";
 import LoginPage from "./Login/login";
-import SignUp from "./Login/signUp"
+import SignUpPage from "./Login/signUp";
+import ProfilePage from "./components/profilePage";
 
+import { useAuth } from "./Login/AuthStatus";
 
+// ================= Routes Guards =================
+const ProtectedRoute = ({ children }) => {
+  const { authState } = useAuth();
+  if (!authState.isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+  return children;
+};
 
-function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return localStorage.getItem("isAuthenticated") === "true";
-  });
+const AuthRoute = ({ children }) => {
+  const { authState } = useAuth();
+  if (authState.isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+  return children;
+};
 
+// ================= App =================
+export default function App() {
+  const { authState, logout } = useAuth();
+  const navigate = useNavigate();
   const location = useLocation();
 
-  // ✅ ServiceGuard للصفحات المحمية
-  const ServiceGuard = ({ children }) => {
-    if (!isAuthenticated) {
-      return <Navigate to="/login" replace state={{ from: location.pathname }} />;
-    }
-    return children;
-  };
+  const authPaths = ["/login", "/signup", "/forgot-password", "/reset-password"];
+  const isAuthPage = authPaths.includes(location.pathname);
 
-  // ✅ PublicRoute للصفحات العامة فقط
-  const PublicRoute = ({ children }) => {
-    if (isAuthenticated) {
-      return <Navigate to="/" replace />;
+  useEffect(() => {
+    if (!authState.isAuthenticated) {
+      const protectedPaths = ["/createContract", "/checkout", "/profile"];
+      if (protectedPaths.includes(location.pathname)) {
+        navigate("/login", { replace: true });
+      }
     }
-    return children;
-  };
+  }, [authState.isAuthenticated, location.pathname, navigate]);
 
-  const handleLogin = (userData) => {
-    setIsAuthenticated(true);
-    localStorage.setItem("isAuthenticated", "true");
-    
-    if (userData) {
-      localStorage.setItem("userEmail", userData.email || "");
-      localStorage.setItem("userName", userData.userName || "");
-      localStorage.setItem("userType", userData.userType || "client");
-    }
-  };
-
-  const handleLogout = () => {
-    setIsAuthenticated(false);
-    localStorage.removeItem("isAuthenticated");
-    localStorage.removeItem("userEmail");
-    localStorage.removeItem("userName");
-    localStorage.removeItem("userType");
-  };
+  if (authState.loading) {
+    return (
+      <div style={{ padding: 40, textAlign: "center" }}>
+        ⏳ جارٍ تحميل التطبيق...
+      </div>
+    );
+  }
 
   return (
     <div className="App">
-          {isAuthenticated && (
-        <Navbar
-          isAuthenticated={isAuthenticated}
-          setIsAuthenticated={setIsAuthenticated}
-          onLogout={handleLogout}
-        />
+      {/* Navbar */}
+      {!isAuthPage && authState.isAuthenticated && (
+        <Navbar user={authState.user} onLogout={logout} />
       )}
+
       <Routes>
-        {/* ⭐ الصفحة الرئيسية - عامة للجميع */}
+        {/* الرئيسية */}
         <Route
           path="/"
           element={
@@ -72,7 +79,7 @@ function App() {
                 title="خدماتنا"
                 subtitle="نقدم مجموعة شاملة من الخدمات القانونية الرقمية لتلبية جميع احتياجاتك."
               />
-              <ServicesList isAuthenticated={isAuthenticated} />
+              <ServicesList />
               <footer>
                 <p>هل لديك مشروع؟ تواصل معنا!</p>
               </footer>
@@ -80,31 +87,31 @@ function App() {
           }
         />
 
-        {/* ⭐ تسجيل الدخول - عامة للغير مسجلين فقط */}
+        {/* تسجيل الدخول */}
         <Route
           path="/login"
           element={
-            <PublicRoute>
-              <LoginPage onLogin={handleLogin} />
-            </PublicRoute>
+            <AuthRoute>
+              <LoginPage />
+            </AuthRoute>
           }
         />
 
-        {/* ⭐ التسجيل - عامة للغير مسجلين فقط */}
+        {/* التسجيل */}
         <Route
           path="/signup"
           element={
-            <PublicRoute>
-              <SignUp onSignup={handleLogin} />
-            </PublicRoute>
+            <AuthRoute>
+              <SignUpPage />
+            </AuthRoute>
           }
         />
 
-        {/* ⭐ إنشاء العقد - محمية */}
+        {/* إنشاء عقد */}
         <Route
           path="/createContract"
           element={
-            <ServiceGuard>
+            <ProtectedRoute>
               <>
                 <Header
                   title="إنشاء العقد"
@@ -112,41 +119,42 @@ function App() {
                 />
                 <ContractList />
               </>
-            </ServiceGuard>
+            </ProtectedRoute>
           }
         />
 
-        {/* ⭐ الدفع - محمية */}
+        {/* الدفع */}
         <Route
           path="/checkout"
           element={
-            <ServiceGuard>
+            <ProtectedRoute>
               <>
                 <Header
                   title="الدفع والتوقيع الإلكتروني"
                   subtitle="أكمل عملية الدفع لتوقيع العقد."
                 />
                 <CheckoutPage />
-                <footer>
-                  <p className="footer-text">
-                    لديك أسئلة حول الدفع؟
-                    <a href="#" className="footer-link">
-                      اتصل بدعمنا
-                    </a>
-                  </p>
-                </footer>
               </>
-            </ServiceGuard>
+            </ProtectedRoute>
           }
         />
 
-        {/* ⭐ صفحة 404 */}
+        {/* الملف الشخصي */}
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* 404 */}
         <Route
           path="*"
           element={
-            <div style={{ padding: "40px", textAlign: "center" }}>
+            <div style={{ padding: 40, textAlign: "center" }}>
               <h2>404 - الصفحة غير موجودة</h2>
-              <p>الصفحة التي تبحث عنها غير موجودة.</p>
               <Navigate to="/" replace />
             </div>
           }
@@ -155,5 +163,3 @@ function App() {
     </div>
   );
 }
-
-export default App;

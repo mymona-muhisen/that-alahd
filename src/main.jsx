@@ -1,12 +1,15 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './assets/all.min.css'
-import App from './App.jsx'
-import {BrowserRouter} from "react-router-dom";
-createRoot(document.getElementById('root')).render(
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./assets/all.min.css";
+import { AuthProvider } from "./Login/AuthStatus.jsx";
+import App from "./App.jsx";
+import { BrowserRouter } from "react-router-dom";
+createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-    <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </BrowserRouter>
-  </StrictMode>,
-)
+  </StrictMode>
+);
