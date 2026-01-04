@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { getStoredAuth, clearAuthStorage } from "../Services/apiRequests";
+import { getStoredAuth, clearAuthStorage } from "../api/apiRequests";
 import { setAuthToken } from "../api/axios";
-import { logoutRequest } from "../Services/apiRequests";
+import { logoutRequest } from "../api/apiRequests";
 
 export const AuthContext = createContext(null);
 
@@ -43,21 +43,20 @@ export function AuthProvider({ children }) {
     });
   };
 
-const logout = async () => {
-  try {
-    await logoutRequest(); 
-  } finally {
-    clearAuthStorage();
-    setAuthToken(null);
+  const logout = async () => {
+    try {
+      await logoutRequest();
+    } finally {
+      clearAuthStorage();
+      setAuthToken(null);
 
-    setAuthState({
-      isAuthenticated: false,
-      user: null,
-      loading: false,
-    });
-  }
-};
-
+      setAuthState({
+        isAuthenticated: false,
+        user: null,
+        loading: false,
+      });
+    }
+  };
 
   return (
     <AuthContext.Provider value={{ authState, login, logout }}>

@@ -1,11 +1,8 @@
 // src/Login/signUp.jsx
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  register as authRegister,
-  getUserTypes,
-} from "../Services/authService";
-import { useAuth } from "../Login/AuthContext";
+import { register as authRegister, getUserTypes } from "../api/apiRequests";
+import { useAuth } from "../Login/AuthStatus";
 
 export default function SignUpPage() {
   const [form, setForm] = useState({
@@ -23,7 +20,7 @@ export default function SignUpPage() {
   const [userTypes, setUserTypes] = useState([]);
 
   const navigate = useNavigate();
-  const { login } = useAuth(); 
+  const { login } = useAuth();
   const emailInputRef = useRef(null);
 
   useEffect(() => {
@@ -121,64 +118,64 @@ export default function SignUpPage() {
     return !hasErrors;
   };
 
- const handleSubmit = async (e) => {
-  e.preventDefault();
-  setGeneralError("");
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setGeneralError("");
 
-  if (!validateForm()) {
-    setGeneralError("توجد أخطاء في النموذج");
-    return;
-  }
+    if (!validateForm()) {
+      setGeneralError("توجد أخطاء في النموذج");
+      return;
+    }
 
-  setLoading(true);
+    setLoading(true);
 
-  try {
-    const result = await authRegister({
-      fullName: form.fullName,
-      email: form.email,
-      phone: form.phone.replace(/\s|-/g, ""),
-      password: form.password,
-      confirmPassword: form.confirmPassword,
-      userType: form.userType,
-    });
+    try {
+      const result = await authRegister({
+        fullName: form.fullName,
+        email: form.email,
+        phone: form.phone.replace(/\s|-/g, ""),
+        password: form.password,
+        confirmPassword: form.confirmPassword,
+        userType: form.userType,
+      });
 
-    if (result.success) {
-      login(result.data.user);
-      navigate("/", { replace: true });
-    } else {
-      // إذا الباك أرسل رسائل حقول
-      if (result.fieldErrors) {
-        setErrors(result.fieldErrors);
-      } else if (result.error) {
-        setGeneralError(result.error);
+      if (result.success) {
+        login(result.data.user);
+        navigate("/", { replace: true });
+      } else {
+        // إذا الباك أرسل رسائل حقول
+        if (result.fieldErrors) {
+          setErrors(result.fieldErrors);
+        } else if (result.error) {
+          setGeneralError(result.error);
+        } else {
+          setGeneralError("حدث خطأ أثناء إنشاء الحساب");
+        }
+      }
+    } catch (err) {
+      if (err.response?.data) {
+        const data = err.response.data;
+
+        const fieldErrors = {};
+        for (let key in data) {
+          if (Array.isArray(data[key])) {
+            fieldErrors[key] = data[key].join(" ");
+          } else {
+            fieldErrors[key] = data[key];
+          }
+        }
+        setErrors(fieldErrors);
+
+        if (data.detail) setGeneralError(data.detail);
+        else if (!Object.keys(fieldErrors).length)
+          setGeneralError("حدث خطأ أثناء إنشاء الحساب");
       } else {
         setGeneralError("حدث خطأ أثناء إنشاء الحساب");
       }
+    } finally {
+      setLoading(false);
     }
-  } catch (err) {
-    if (err.response?.data) {
-      const data = err.response.data;
-
-      const fieldErrors = {};
-      for (let key in data) {
-        if (Array.isArray(data[key])) {
-          fieldErrors[key] = data[key].join(" "); 
-        } else {
-          fieldErrors[key] = data[key];
-        }
-      }
-      setErrors(fieldErrors);
-
-      if (data.detail) setGeneralError(data.detail);
-      else if (!Object.keys(fieldErrors).length) setGeneralError("حدث خطأ أثناء إنشاء الحساب");
-    } else {
-      setGeneralError("حدث خطأ أثناء إنشاء الحساب");
-    }
-  } finally {
-    setLoading(false);
-  }
-};
-
+  };
 
   const formatPhone = (value) => {
     const numbers = value.replace(/\D/g, "").substring(0, 10);

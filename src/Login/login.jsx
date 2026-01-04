@@ -1,85 +1,84 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom"; 
+import { useState, useEffect, useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { loginRequest } from "../api/apiRequests";
+import { useAuth } from "./AuthStatus";
 
-const LoginPage = ({ onLogin }) => {  
-  const [form, setForm] = useState({
-    email: "",
-    password: "",
-    userName: "",
-    userType: "client"
-  });
-  
+export default function LoginPage() {
+  const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [generalError, setGeneralError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  
-  const navigate = useNavigate(); // ⭐ لا يوجد useLocation
+  const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
+  const emailInputRef = useRef(null);
   const logo = "favIcon.png";
 
+  useEffect(() => {
+    emailInputRef.current?.focus();
+  }, []);
+
   const updateField = (key, value) => {
-    setForm(prev => ({ ...prev, [key]: value }));
-    setErrors(prev => {
-      const newErrors = { ...prev };
-      delete newErrors[key];
-      return newErrors;
+    setForm((prev) => ({ ...prev, [key]: value }));
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
     });
     setGeneralError("");
   };
 
   const validateForm = () => {
-    const newErrors = {};
-    let hasErrors = false;
-
-    if (!form.userName.trim()) {
-      newErrors.userName = "يجب إدخال اسم المستخدم";
-      hasErrors = true;
-    } else if (form.userName.length < 3) {
-      newErrors.userName = "اسم المستخدم قصير جداً";
-      hasErrors = true;
-    }
+    const nextErrors = {};
 
     if (!form.email.trim()) {
-      newErrors.email = "يجب إدخال البريد الإلكتروني";
-      hasErrors = true;
+      nextErrors.email = "يجب إدخال البريد الإلكتروني";
     } else if (!/\S+@\S+\.\S+/.test(form.email)) {
-      newErrors.email = "صيغة البريد الإلكتروني غير صحيحة";
-      hasErrors = true;
+      nextErrors.email = "صيغة البريد الإلكتروني غير صحيحة";
     }
 
     if (!form.password.trim()) {
-      newErrors.password = "يجب إدخال كلمة المرور";
-      hasErrors = true;
-    } else if (form.password.length < 6) {
-      newErrors.password = "كلمة المرور يجب أن تكون 6 أحرف على الأقل";
-      hasErrors = true;
+      nextErrors.password = "يجب إدخال كلمة المرور";
+    } else if (form.password.length < 8) {
+      nextErrors.password = "كلمة المرور يجب أن تكون 8 أحرف على الأقل";
     }
 
-    setErrors(newErrors);
-    return !hasErrors;
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setGeneralError("");
-    
+
     if (!validateForm()) {
       setGeneralError("توجد أخطاء في النموذج");
       return;
     }
 
-    setIsLoading(true);
+    setLoading(true);
 
-    setTimeout(() => {
-      onLogin({
-        email: form.email,
-        userName: form.userName,
-        userType: form.userType
+    try {
+      const result = await loginRequest(form.email, form.password);
+
+      if (!result?.success) {
+        throw {
+          error: result?.error || "فشل تسجيل الدخول",
+        };
+      }
+
+      login({
+        user: result.data.user,
+        token: result.data.tokens.access,
+        refreshToken: result.data.tokens.refresh,
       });
-      
+
       navigate("/", { replace: true });
-      
-      setIsLoading(false);
-    }, 1000);
+    } catch (error) {
+      setGeneralError(error?.error || "فشل تسجيل الدخول");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -90,126 +89,90 @@ const LoginPage = ({ onLogin }) => {
             <img
               src={logo}
               alt="ذات العهد"
-              style={{
-                width: "90px",
-                height: "90px",
-                objectFit: "contain",
-              }}
+              style={{ width: 90, height: 90, objectFit: "contain" }}
             />
           </div>
+
           <h2>
-            مرحباً بك في <span style={{ color: "#2059d5" }}>ذات العهد</span>{" "}
+            مرحباً بعودتك إلى{" "}
+            <span style={{ color: "#2059d5" }}>ذات العهد</span>
           </h2>
-          <p>سجل الدخول للوصول إلى جميع خدماتنا القانونية</p>
+
+          <p>سجل الدخول للاستمرار في استخدام خدماتنا القانونية</p>
         </div>
 
         {generalError && (
-          <div className="general-error" style={{ marginBottom: "20px" }}>
-            <i className="fas fa-exclamation-circle"></i> {generalError}
+          <div className="general-error">
+            <i className="fas fa-exclamation-circle" /> {generalError}
           </div>
         )}
-                
+
         <form onSubmit={handleSubmit} className="login-form">
           <div className="form-field">
-            <label htmlFor="userName">
-              <i className="fas fa-user"></i> اسم المستخدم
-            </label>
-            <input
-              type="text"
-              id="userName"
-              value={form.userName}
-              onChange={(e) => updateField("userName", e.target.value)}
-              placeholder="ادخل اسم المستخدم"
-              className="login-input"
-            />
-            {errors.userName && (
-              <div className="field-error">{errors.userName}</div>
-            )}
-          </div>
-
-          <div className="form-field">
             <label htmlFor="email">
-              <i className="fas fa-envelope"></i> البريد الإلكتروني
+              <i className="fas fa-envelope" /> البريد الإلكتروني *
             </label>
+
             <input
-              type="email"
+              ref={emailInputRef}
               id="email"
+              type="email"
               value={form.email}
               onChange={(e) => updateField("email", e.target.value)}
+              className={`login-input ${errors.email ? "input-error" : ""}`}
               placeholder="example@gmail.com"
-              className="login-input"
+              autoComplete="email"
+              disabled={loading}
             />
+
             {errors.email && (
-              <div className="field-error">{errors.email}</div>
+              <div className="field-error">
+                <i className="fas fa-exclamation-circle" /> {errors.email}
+              </div>
             )}
           </div>
 
           <div className="form-field">
             <label htmlFor="password">
-              <i className="fas fa-lock"></i> كلمة المرور
+              <i className="fas fa-lock" /> كلمة المرور *
             </label>
+
             <input
-              type="password"
               id="password"
+              type="password"
               value={form.password}
               onChange={(e) => updateField("password", e.target.value)}
-              placeholder="اختر كلمة مرور"
-              className="login-input"
+              className={`login-input ${errors.password ? "input-error" : ""}`}
+              placeholder="أدخل كلمة المرور"
+              autoComplete="current-password"
+              disabled={loading}
             />
+
             {errors.password && (
-              <div className="field-error">{errors.password}</div>
+              <div className="field-error">
+                <i className="fas fa-exclamation-circle" /> {errors.password}
+              </div>
             )}
           </div>
 
-          <div className="form-field user-type-selection">
-            <label style={{ display: "block", marginBottom: "10px" }}>
-              اختر نوع المستخدم:
-            </label>
-
-            <div className="user-type-options">
-              <label className="radio-label">
-                <input
-                  type="radio"
-                  name="userType"
-                  value="client"
-                  checked={form.userType === "client"}
-                  onChange={(e) => updateField("userType", e.target.value)}
-                />
-                <div className="radio-custom">
-                  <i className="fas fa-user-tie"></i>
-                  <span>طالب خدمة</span>
-                </div>
-              </label>
-
-              <label className="radio-label">
-                <input
-                  type="radio"
-                  name="userType"
-                  value="provider"
-                  checked={form.userType === "provider"}
-                  onChange={(e) => updateField("userType", e.target.value)}
-                />
-                <div className="radio-custom">
-                  <i className="fas fa-briefcase"></i>
-                  <span>مقدم خدمة</span>
-                </div>
-              </label>
-            </div>
+          <div className="login-links">
+            <Link to="/forgot-password">
+              <i className="fas fa-key" /> نسيت كلمة المرور؟
+            </Link>
           </div>
 
           <button
             type="submit"
             className="btn btn--lg btn--secondary"
-            disabled={isLoading}
-            style={{ width: "100%" }}
+            disabled={loading}
           >
-            {isLoading ? (
+            {loading ? (
               <>
-                <i className="fas fa-spinner fa-spin"></i> جاري تسجيل الدخول...
+                <i className="fas fa-spinner fa-spin" /> جاري تسجيل الدخول...
               </>
             ) : (
               <>
-                <i className="fas fa-sign-in-alt"></i> تسجيل الدخول
+                <i className="fas fa-sign-in-alt" /> تسجيل الدخول
               </>
             )}
           </button>
@@ -217,34 +180,34 @@ const LoginPage = ({ onLogin }) => {
 
         <div className="login-footer">
           <p>
-            ليس لديك حساب؟ <a href="/signup">إنشاء حساب جديد</a>
+            ليس لديك حساب؟ <Link to="/signup">إنشاء حساب جديد</Link>
           </p>
         </div>
       </div>
 
-      {/* قسم ميزات النظام */}
       <div className="login-features">
-        <h3>ميزات ذات العهد</h3>
+        <h3>مزايا نظامنا</h3>
+
         <div className="features-grid">
           <div className="feature-item">
-            <i className="fas fa-file-contract"></i>
-            <h4>إنشاء عقود ذكية</h4>
-            <p>أنشئ عقودًا قانونية بخطوات بسيطة</p>
+            <i className="fas fa-shield-alt" />
+            <h4>حماية متقدمة</h4>
+            <p>جميع بياناتك محمية بتقنيات تشفير متقدمة</p>
           </div>
+
           <div className="feature-item">
-            <i className="fa-solid fa-triangle-exclamation"></i>
-            <h4>تنبيهات ذكية</h4>
-            <p>تنبيهات ذكية للبنود للتحذير من مشاكل قضائية مستقبلية</p>
+            <i className="fas fa-file-contract" />
+            <h4>عقود ذكية</h4>
+            <p>أنشئ ووقّع العقود بسهولة وأمان</p>
           </div>
+
           <div className="feature-item">
-            <i className="fas fa-lock"></i>
-            <h4>توقيع إلكتروني آمن</h4>
-            <p>يعتمد على التحقق عبر البريد الإلكتروني لضمان هوية الأطراف</p>
+            <i className="fas fa-headset" />
+            <h4>دعم فني</h4>
+            <p>فريق دعم فني متاح على مدار الساعة</p>
           </div>
         </div>
       </div>
     </div>
   );
-};
-
-export default LoginPage;
+}
