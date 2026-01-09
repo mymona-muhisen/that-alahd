@@ -1,0 +1,280 @@
+/* ============================================
+   VARIABLES - مستخرج بالكامل من الملف الأصلي
+   ============================================ */
+
+:root {
+  direction: rtl;
+  
+  /* ========== 🎨 ألوان أساسية - Blue ========== */
+  --color-blue-1: #3366ff;
+  --color-blue-2: #1a40cc;
+  --color-blue-3: #2059d5;
+  --color-blue-4: #113366;
+  --color-blue-5: #2255cc;
+  --color-blue-6: #003399;
+  --color-blue-7: #4a90e2;
+  --color-blue-8: #2c5aa0;
+  --color-blue-9: #635bff;
+  --color-blue-10: #061546;
+  
+  /* ========== 🌫️ ألوان محايدة - Gray ========== */
+  --color-gray-1: #1a3a5f;
+  --color-gray-2: #2b4c7e;
+  --color-gray-3: #666d80;
+  --color-gray-4: #f6f9fc;
+  --color-gray-5: #f8f9fa;
+  --color-gray-6: #e9ecef;
+  --color-gray-7: #dee2e6;
+  --color-gray-8: #e5e7eb;
+  --color-gray-9: #e0e9ff;
+  --color-gray-10: #f0f4ff;
+  --color-gray-11: #f3f4f6;
+  --color-gray-12: #e1e5e9;
+  --color-gray-13: #3e485f;
+  --color-gray-14: #4b5563;
+  --color-gray-15: #555;
+  --color-gray-16: #666;
+  --color-gray-17: #777;
+  --color-gray-18: #888;
+  --color-gray-19: #999;
+  --color-gray-20: #a0aec0;
+  --color-gray-21: #c9c9c9;
+  --color-gray-22: #d1d1d1;
+  --color-gray-23: #dddddd;
+  --color-gray-24: #eaeaea;
+  --color-gray-25: #f2f2f2;
+  --color-gray-26: #f5f5f5;
+  --color-gray-27: #f9fafb;
+  --color-gray-28: #fbfdff;
+  --color-gray-29: #fcfcfc;
+  --color-gray-30: #fefefe;
+  
+  /* ========== ⚪ ألوان بيضاء ========== */
+  --color-white: #ffffff;
+  --color-white-transparent-1: rgba(255, 255, 255, 0.1);
+  --color-white-transparent-2: rgba(255, 255, 255, 0.2);
+  --color-white-transparent-3: rgba(255, 255, 255, 0.3);
+  --color-white-transparent-9: rgba(255, 255, 255, 0.9);
+  --color-white-transparent-95: rgba(255, 255, 255, 0.95);
+  
+  /* ========== ⚫ ألوان سوداء ========== */
+  --color-black: #000000;
+  --color-black-transparent-1: rgba(0, 0, 0, 0.1);
+  --color-black-transparent-5: rgba(0, 0, 0, 0.05);
+  --color-black-transparent-8: rgba(0, 0, 0, 0.08);
+  --color-black-transparent-15: rgba(0, 0, 0, 0.15);
+  --color-black-transparent-25: rgba(15, 23, 42, 0.25);
+  --color-black-transparent-55: rgba(15, 23, 42, 0.55);
+  
+  /* ========== ✅ ألوان الحالة - Success ========== */
+  --color-success: #28a745;
+  --color-success-light: #d4edda;
+  --color-success-dark: #155724;
+  --color-success-1e7e34: #1e7e34;
+  
+  /* ========== ⚠️ ألوان الحالة - Warning ========== */
+  --color-warning: #ffc107;
+  --color-warning-light: #fff3cd;
+  --color-warning-dark: #856404;
+  --color-warning-2: #cc8800;
+  --color-warning-cc7700: #cc7700;
+  
+  /* ========== ❌ ألوان الحالة - Danger ========== */
+  --color-danger: #dc3545;
+  --color-danger-light: #ffeeee;
+  --color-danger-dark: #990000;
+  --color-danger-2: #ff4444;
+  --color-danger-3: #cc3333;
+  --color-danger-4: #bd2130;
+  --color-danger-5: #cc3344;
+  --color-danger-6: #721c24;
+  
+  /* ========== ℹ️ ألوان الحالة - Info ========== */
+  --color-info: #17a2b8;
+  --color-info-2: #93c5ff;
+  
+  /* ========== 🟠 ألوان إضافية ========== */
+  --color-orange: #ff9900;
+  --color-orange-2: #cc7700;
+  --color-orange-3: #cc8800;
+  --color-purple: #6f42c1;
+  --color-pink: #e83e8c;
+  --color-teal: #20c997;
+  --color-cyan: #93c5ff;
+  --color-indigo: #6610f2;
+  
+  /* ========== 🎨 ألوان النص ========== */
+  --text-dark: #333333;
+  --text-light: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.95);
+  --text-383d41: #383d41;
+  
+  /* ========== 🌈 تدرجات - Gradients ========== */
+  --gradient-blue: linear-gradient(135deg, #3366ff 0%, #1a40cc 100%);
+  --gradient-blue-light: linear-gradient(135deg, #ffffff, #f8faff);
+  --gradient-dark: linear-gradient(135deg, #3366ff 0%, #061546 100%);
+  --gradient-gray-blue: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  --gradient-blue-transparent: linear-gradient(
+    135deg,
+    rgba(51, 102, 255, 0.08),
+    rgba(51, 102, 255, 0.02)
+  );
+  --gradient-footer: linear-gradient(
+    135deg,
+    #1a3a5f 0%,
+    #1a3a5f 25%,
+    #1a40cc 50%,
+    #1a3a5f 75%,
+    #1a3a5f 100%
+  );
+  --gradient-scrollbar: linear-gradient(to right, transparent, #e0e9ff, transparent);
+  
+  /* ========== 🌑 ظلال - Shadows ========== */
+  --shadow-card: 0 4px 12px rgba(43, 76, 126, 0.08);
+  --shadow-card-hover: 0 5px 15px rgba(0, 0, 0, 0.2);
+  --shadow-modal: 0 20px 50px rgba(15, 23, 42, 0.25);
+  --shadow-button: 0 8px 32px rgba(51, 102, 255, 0.15);
+  --shadow-input: 0 6px 18px rgba(51, 102, 255, 0.06);
+  --shadow-input-focus: 0 0 0 3px rgba(51, 102, 255, 0.1);
+  --shadow-navbar: 0 2px 2px rgba(0, 0, 0, 0.1);
+  --shadow-footer: 0 -6px 30px rgba(15, 23, 42, 0.08);
+  --shadow-box: 0 4px 20px rgba(0, 0, 0, 0.05);
+  
+  /* ========== 🔵 ظلال زرقاء ========== */
+  --shadow-blue-1: rgba(51, 102, 255, 0.1);
+  --shadow-blue-2: rgba(51, 102, 255, 0.15);
+  --shadow-blue-3: rgba(51, 102, 255, 0.25);
+  --shadow-blue-4: rgba(51, 102, 255, 0.06);
+  
+  /* ========== ⭕ أنصاف أقطار - Border Radius ========== */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-3xl: 16px;
+  --radius-4xl: 18px;
+  --radius-5xl: 20px;
+  --radius-6xl: 24px;
+  --radius-7xl: 30px;
+  --radius-full: 50%;
+  --radius-circle: 9999px;
+  --radius-20: 20px;
+  
+  /* ========== 📐 أحجام حدود - Border Width ========== */
+  --border-1: 1px;
+  --border-2: 2px;
+  --border-3: 3px;
+  --border-4: 4px;
+  
+  /* ========== 🔤 خطوط - Fonts ========== */
+  --font-primary: "Almarai", "Tajawal", sans-serif;
+  --font-secondary: "Tajawal", sans-serif;
+  --font-monospace: monospace;
+  
+  /* ========== 🔢 أحجام خطوط - Font Sizes ========== */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 20px;
+  --text-3xl: 24px;
+  --text-4xl: 28px;
+  --text-5xl: 34px;
+  --text-6xl: 40px;
+  --text-7xl: 48px;
+  
+  /* ========== 📏 مسافات - Spacing ========== */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 10px;
+  --space-6: 12px;
+  --space-7: 14px;
+  --space-8: 16px;
+  --space-9: 18px;
+  --space-10: 20px;
+  --space-12: 24px;
+  --space-14: 28px;
+  --space-16: 32px;
+  --space-18: 36px;
+  --space-20: 40px;
+  --space-22: 44px;
+  --space-24: 48px;
+  --space-28: 56px;
+  --space-32: 64px;
+  --space-36: 72px;
+  --space-40: 80px;
+  --space-48: 96px;
+  --space-56: 112px;
+  --space-64: 128px;
+  
+  /* ========== 📐 أبعاد - Dimensions ========== */
+  --navbar-height: 70px;
+  --sidebar-width: 350px;
+  --container-width: 1200px;
+  --modal-z-index: 1000000;
+  --scrollbar-width: 12px;
+  --avatar-sm: 35px;
+  --avatar-md: 40px;
+  --avatar-lg: 50px;
+  --avatar-xl: 64px;
+  --avatar-2xl: 120px;
+  --icon-sm: 20px;
+  --icon-md: 24px;
+  --icon-lg: 34px;
+  --icon-xl: 40px;
+  --icon-2xl: 48px;
+  --icon-3xl: 64px;
+  
+  /* ========== ⚡ مؤثرات انتقال - Transitions ========== */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* ========== 🎭 شفافية - Opacity ========== */
+  --opacity-10: 0.1;
+  --opacity-15: 0.15;
+  --opacity-20: 0.2;
+  --opacity-25: 0.25;
+  --opacity-30: 0.3;
+  --opacity-50: 0.5;
+  --opacity-70: 0.7;
+  --opacity-80: 0.8;
+  --opacity-90: 0.9;
+  --opacity-95: 0.95;
+  
+  /* ========== 📊 أوزان خطوط - Font Weights ========== */
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  
+  /* ========== 🖼️ أحجام صور - Image Sizes ========== */
+  --logo-sm: 35px;
+  --logo-md: 50px;
+  --logo-lg: 64px;
+  
+  /* ========== 📱 نقاط التوقف - Breakpoints ========== */
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  
+  /* ========== 🎯 مؤشرات - Z-Index ========== */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-modal-overlay: 999999;
+}

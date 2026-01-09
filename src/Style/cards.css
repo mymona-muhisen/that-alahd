@@ -1,0 +1,498 @@
+/* ============================================
+   CARDS - مستخرج بالكامل من الملف الأصلي
+   ============================================ */
+
+/* ========== 🎴 بطاقات المشاريع ========== */
+.project-card {
+  background-color: var(--color-white); /* #ffffff */
+  border-radius: var(--radius-4xl); /* 18px */
+  box-shadow: var(--shadow-card); /* 0 4px 12px rgba(43, 76, 126, 0.08) */
+  padding: var(--space-12); /* 24px */
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6); /* 12px */
+  text-decoration: none;
+}
+
+.project-card:hover {
+  background: var(--gradient-blue-light); /* linear-gradient(135deg, #ffffff, #f8faff) */
+  border-left: var(--border-4) solid var(--color-blue-5); /* 4px solid #2255cc */
+}
+
+.project-card i {
+  width: var(--avatar-xl); /* 64px */
+  height: var(--avatar-xl); /* 64px */
+  border-radius: var(--radius-xl); /* 12px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-5xl); /* 34px */
+  color: var(--color-blue-1); /* #3366ff */
+  transition: transform var(--transition-base), color var(--transition-base); /* 0.3s ease */
+}
+
+.project-card h3 {
+  font-family: var(--font-secondary); /* "tajawal", sans-serif */
+  color: var(--color-gray-2); /* #2b4c7e */
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.project-card p {
+  font-family: var(--font-secondary); /* "tajawal", sans-serif */
+  font-size: var(--text-md); /* 15px */
+  color: var(--color-gray-3); /* #666d80 */
+  margin: 0;
+}
+
+/* ========== 🎴 بطاقات المودال والقوالب ========== */
+.templates-modal .project-card:hover,
+.modal-content .project-card:hover {
+  border-left-color: var(--color-gray-23) !important; /* #dddddd */
+  border-left: var(--border-1) solid var(--color-gray-23) !important; /* 1px solid #dddddd */
+  cursor: default;
+}
+
+/* ========== 📊 بطاقات الإحصائيات ========== */
+.stat-card {
+  background: var(--color-white); /* white */
+  border-radius: var(--radius-xl); /* 12px */
+  padding: var(--space-10); /* 20px */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8); /* 15px */
+  transition: transform var(--transition-base); /* 0.3s */
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-icon {
+  background: var(--color-blue-3); /* #2059d5 */
+  color: var(--color-white); /* white */
+  width: var(--avatar-lg); /* 50px */
+  height: var(--avatar-lg); /* 50px */
+  border-radius: var(--radius-full); /* 50% */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-3xl); /* 24px */
+}
+
+.stat-content h3 {
+  margin: 0;
+  font-size: var(--text-3xl); /* 28px */
+  color: var(--color-blue-3); /* #2059d5 */
+}
+
+.stat-content p {
+  margin: var(--space-2) 0 0; /* 5px 0 0 */
+  color: var(--color-gray-16); /* #666 */
+}
+
+/* ========== 📑 بطاقات العقود ========== */
+.contract-card {
+  background: var(--color-white); /* white */
+  border-radius: var(--radius-xl); /* 12px */
+  padding: var(--space-10); /* 20px */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: all var(--transition-base); /* 0.3s */
+  border-left: var(--border-4) solid var(--color-blue-3); /* 4px solid #2059d5 */
+}
+
+.contract-card.signed {
+  border-left-color: var(--color-success); /* #28a745 */
+}
+
+.contract-card.unsigned {
+  border-left-color: var(--color-warning); /* #ffc107 */
+}
+
+.contract-card.draft {
+  border-left-color: var(--color-gray-6); /* #6c757d */
+}
+
+.contract-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover); /* 0 5px 15px rgba(0,0,0,0.2) */
+}
+
+.contract-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-8); /* 15px */
+}
+
+.contract-header h3 {
+  margin: 0;
+  color: var(--color-gray-15); /* #333 */
+  font-size: var(--text-xl); /* 18px */
+}
+
+/* ========== 🏷️ شارات الحالة ========== */
+.status-badge {
+  padding: var(--space-2) var(--space-5); /* 5px 10px */
+  border-radius: var(--radius-7xl); /* 15px */
+  font-size: var(--text-xs); /* 12px */
+  font-weight: var(--font-bold); /* bold */
+}
+
+.status-badge.signed {
+  background: var(--color-success-light); /* #d4edda */
+  color: var(--color-success-dark); /* #155724 */
+}
+
+.status-badge.pending {
+  background: var(--color-warning-light); /* #fff3cd */
+  color: var(--color-warning-dark); /* #856404 */
+}
+
+.status-badge.draft {
+  background: var(--color-gray-11); /* #e2e3e5 */
+  color: var(--color-gray-15); /* #383d41 */
+}
+
+.contract-details p {
+  margin: var(--space-4) 0; /* 8px 0 */
+  color: var(--color-gray-16); /* #666 */
+  display: flex;
+  align-items: center;
+  gap: var(--space-4); /* 8px */
+}
+
+.contract-actions {
+  display: flex;
+  gap: var(--space-5); /* 10px */
+  margin-top: var(--space-10); /* 20px */
+}
+
+/* ========== 💳 بطاقات الدفع ========== */
+.payment-info-card {
+  background: var(--color-white); /* #ffffff */
+  border-radius: var(--radius-4xl); /* 18px */
+  padding: var(--space-8); /* 2rem */
+  box-shadow: var(--shadow-card); /* 0 4px 12px rgba(43, 76, 126, 0.08) */
+  border: var(--border-1) solid var(--color-gray-9); /* 1px solid #e0e9ff */
+}
+
+.payment-title {
+  color: var(--color-gray-1); /* #1a3a5f */
+  font-size: var(--text-4xl); /* 1.4rem */
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4); /* 0.75rem */
+}
+
+.payment-description {
+  color: var(--color-gray-3); /* #666d80 */
+  margin-bottom: var(--space-8); /* 2rem */
+  line-height: 1.6;
+}
+
+/* ========== 📦 بطاقات معلومات الدفع ========== */
+.card-info-box {
+  background: var(--color-white); /* #ffffff */
+  padding: var(--space-8); /* 2rem */
+  border-radius: var(--radius-3xl); /* 16px */
+  margin-bottom: var(--space-8); /* 2rem */
+  border: var(--border-1) solid var(--color-gray-8); /* 1px solid #e5e7eb */
+  box-shadow: var(--shadow-box); /* 0 4px 20px rgba(0, 0, 0, 0.05) */
+}
+
+.card-info-title {
+  margin-bottom: var(--space-8); /* 1.5rem */
+  color: var(--color-gray-1); /* #1a3a5f */
+  font-size: var(--text-3xl); /* 1.25rem */
+  font-weight: var(--font-bold); /* 700 */
+  display: flex;
+  align-items: center;
+  gap: var(--space-4); /* 0.75rem */
+  margin-top: 0px;
+}
+
+/* ========== 📊 بطاقة ملخص العقد ========== */
+.contract-summary-card {
+  background: var(--color-white); /* #ffffff */
+  border-radius: var(--radius-4xl); /* 18px */
+  padding: var(--space-8); /* 2rem */
+  box-shadow: var(--shadow-card); /* 0 4px 12px rgba(43, 76, 126, 0.08) */
+}
+
+.summary-title {
+  color: var(--color-gray-1); /* #1a3a5f */
+  font-size: var(--text-4xl); /* 1.4rem */
+  padding-bottom: var(--space-5); /* 1rem */
+  border-bottom: var(--border-2) solid var(--color-gray-10); /* 2px solid #f0f4ff */
+  display: flex;
+  align-items: center;
+  gap: var(--space-4); /* 0.75rem */
+}
+
+.summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6); /* 1.25rem */
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-4); /* 0.75rem */
+  border-radius: var(--radius-md); /* 8px */
+}
+
+.summary-item:hover {
+  background-color: var(--color-gray-27); /* #f9fafb */
+}
+
+.summary-item.highlight {
+  background: var(--gradient-blue-transparent); /* linear-gradient(135deg, rgba(51, 102, 255, 0.08), rgba(51, 102, 255, 0.02)) */
+  border-right: var(--border-3) solid var(--color-blue-1); /* 3px solid #3366ff */
+}
+
+.summary-label {
+  font-weight: var(--font-semibold); /* 600 */
+  color: var(--color-gray-1); /* #1a3a5f */
+}
+
+.summary-divider {
+  height: var(--border-1); /* 1px */
+  background: var(--gradient-scrollbar); /* linear-gradient(to right, transparent, #e0e9ff, transparent) */
+  margin: var(--space-8) 0; /* 1.5rem 0 */
+}
+
+/* ========== 🎴 بطاقة الملف الشخصي ========== */
+.profile-card {
+  background: var(--color-white); /* white */
+  border-radius: var(--radius-7xl); /* 15px */
+  padding: var(--space-16); /* 30px */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  gap: var(--space-16); /* 30px */
+  align-items: flex-start;
+}
+
+.profile-avatar {
+  width: var(--avatar-2xl); /* 120px */
+  height: var(--avatar-2xl); /* 120px */
+  background: var(--color-blue-3); /* #2059d5 */
+  color: var(--color-white); /* white */
+  border-radius: var(--radius-full); /* 50% */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-3xl); /* 48px */
+  font-weight: var(--font-bold); /* bold */
+}
+
+.user-type-badge {
+  background: #e8f4ff; /* خاص - ليس له متغير */
+  color: var(--color-blue-3); /* #2059d5 */
+  padding: var(--space-2) var(--space-8); /* 5px 15px */
+  border-radius: var(--radius-20); /* 20px */
+  display: inline-block;
+  margin: var(--space-5) 0; /* 10px 0 */
+  font-weight: var(--font-bold); /* bold */
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-10); /* 20px */
+  margin: var(--space-16) 0; /* 30px 0 */
+}
+
+.info-item {
+  display: flex;
+  gap: var(--space-8); /* 15px */
+  align-items: center;
+}
+
+.info-item i {
+  color: var(--color-blue-3); /* #2059d5 */
+  font-size: var(--text-2xl); /* 20px */
+  width: 30px;
+}
+
+.info-item label {
+  display: block;
+  color: var(--color-gray-16); /* #666 */
+  font-size: var(--text-base); /* 14px */
+  margin-bottom: var(--space-2); /* 5px */
+}
+
+.info-item p {
+  margin: 0;
+  font-weight: var(--font-bold); /* bold */
+  color: var(--color-gray-15); /* #333 */
+}
+
+.profile-actions {
+  display: flex;
+  gap: var(--space-8); /* 15px */
+  margin-top: var(--space-16); /* 30px */
+}
+
+/* ========== ⚠️ بطاقة الخطأ ========== */
+.error-container {
+  background: var(--color-white); /* #ffffff */
+  border-radius: var(--radius-4xl); /* 18px */
+  padding: var(--space-16); /* 3rem */
+  text-align: center;
+  max-width: 500px;
+  margin: var(--space-16) auto; /* 3rem auto */
+  box-shadow: var(--shadow-card); /* 0 4px 12px rgba(43, 76, 126, 0.08) */
+}
+
+.error-container h3 {
+  color: var(--color-danger-5); /* #cc3344 */
+  margin-bottom: var(--space-5); /* 1rem */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4); /* 0.75rem */
+}
+
+.error-container p {
+  color: var(--color-gray-3); /* #666d80 */
+  line-height: 1.6;
+}
+
+/* ========== 🆘 بطاقة المساعدة ========== */
+.help-section {
+  background-color: var(--color-white); /* #fff */
+  border-radius: var(--radius-xl); /* 12px */
+  box-shadow: var(--shadow-card); /* 0 4px 12px rgba(0, 0, 0, 0.08) */
+  padding: var(--space-8); /* 1.5rem */
+  display: flex;
+  align-items: center;
+  gap: var(--space-5); /* 1rem */
+  border: var(--border-1) solid var(--color-gray-7); /* 1px solid #dee2e6 */
+}
+
+.help-icon {
+  background-color: #e7f1ff; /* خاص - ليس له متغير */
+  border-radius: var(--radius-full); /* 50% */
+  width: var(--avatar-lg); /* 50px */
+  height: var(--color-gray-6); /* 50px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.help-icon i {
+  color: var(--color-blue-3); /* #2059d5 */
+  font-size: var(--text-4xl); /* 1.5rem */
+}
+
+.help-content h5 {
+  margin: 0 0 var(--space-1) 0; /* 0 0 0.25rem 0 */
+  font-weight: var(--font-semibold); /* 600 */
+  color: var(--color-gray-15); /* #333 */
+}
+
+.help-content p {
+  margin: 0;
+  color: var(--color-gray-16); /* #666 */
+  font-size: var(--text-sm); /* 0.95rem */
+}
+
+/* ========== 🔒 بطاقة معلومات الأمان ========== */
+.security-info {
+  background-color: var(--color-gray-5); /* #f8f9fa */
+  padding: var(--space-5); /* 1rem */
+  border-radius: var(--radius-md); /* 8px */
+  margin-top: var(--space-5); /* 1rem */
+  border: var(--border-1) solid var(--color-gray-6); /* 1px solid #e9ecef */
+}
+
+.security-info i {
+  color: var(--color-success); /* #28a745 */
+  margin-left: var(--space-4); /* 8px */
+  font-size: var(--text-lg); /* 1.1rem */
+}
+
+.security-info h5 {
+  font-weight: var(--font-semibold); /* 600 */
+  font-size: var(--text-sm); /* 0.95rem */
+  margin: 0 0 var(--space-2) 0; /* 0 0 5px 0 */
+}
+
+.security-info p {
+  font-size: var(--text-xs); /* 0.85rem */
+  color: var(--color-gray-16); /* #666 */
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ========== 📋 بطاقة الدفع البديل ========== */
+.alternative-payment-content {
+  font-size: var(--text-sm); /* 0.9rem */
+  color: var(--color-gray-17); /* #777 */
+  background-color: var(--color-gray-5); /* #f8f9fa */
+  padding: var(--space-5); /* 1rem */
+  border-radius: var(--radius); /* 6px */
+  border: var(--border-1) solid var(--color-gray-7); /* 1px solid #dee2e6 */
+}
+
+.alternative-payment-content p {
+  margin-bottom: var(--space-2); /* 0.5rem */
+}
+
+.alternative-payment-content code {
+  background-color: var(--color-gray-6); /* #e9ecef */
+  padding: var(--space-1) var(--space-3); /* 2px 6px */
+  border-radius: var(--radius-sm); /* 4px */
+  font-family: var(--font-monospace); /* monospace */
+  font-size: 0.85em;
+  color: var(--color-gray-15); /* #333 */
+}
+
+/* ========== 📱 تصميم متجاوب للبطاقات ========== */
+@media (max-width: 768px) {
+  .profile-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .profile-avatar {
+    margin: 0 auto;
+  }
+  
+  .contracts-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .payment-info-card,
+  .contract-summary-card {
+    padding: var(--space-6); /* 1.25rem */
+  }
+}
+
+@media (max-width: 600px) {
+  .project-card {
+    padding: var(--space-6); /* 16px */
+  }
+  
+  .stat-card {
+    padding: var(--space-6); /* 16px */
+  }
+  
+  .contract-card {
+    padding: var(--space-6); /* 16px */
+  }
+  
+  .error-container {
+    padding: var(--space-8); /* 1.5rem */
+  }
+}

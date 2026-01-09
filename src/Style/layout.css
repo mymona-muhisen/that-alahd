@@ -1,0 +1,383 @@
+/* ============================================
+   LAYOUT - مستخرج بالكامل من الملف الأصلي
+   ============================================ */
+
+/* ========== 📐 الحاويات الرئيسية ========== */
+.contract-list {
+  padding: 100px 0px 0px;
+  gap: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.services-list {
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  gap: 32px;
+  padding: 36px 32px 20px;
+  justify-content: center;
+}
+
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding: 8px;
+}
+
+.contracts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+/* ========== 🏗️ تخطيط النموذج ========== */
+.form-row-two {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 12px;
+}
+
+.form-row-three {
+  display: grid;
+  grid-template-columns: 1fr 1fr 260px;
+  gap: 12px;
+}
+
+.contract-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-info {
+  display: flex;
+  gap: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f4ff;
+  color: #666d80;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.clauses-field {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+/* ========== 🎨 تخطيط تسجيل الدخول ========== */
+.login-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.login-features {
+  background: linear-gradient(135deg, #3366ff 0%, #061546 100%);
+  color: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.feature-item {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.user-type-options {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+}
+
+/* ========== 🏪 تخطيط صفحة الدفع ========== */
+.checkout-page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  direction: rtl;
+}
+
+.checkout-content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.checkout-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contract-summary-sidebar {
+  flex: 0 0 350px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.payment-section-main {
+  flex: 1;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 1.5rem;
+  margin-left: 20px;
+}
+
+/* ========== 📊 تخطيط الملف الشخصي ========== */
+.profile-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.profile-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+/* ========== 🧩 تخطيط البطاقات والعناصر ========== */
+.contract-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.contract-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.contract-details p {
+  margin: 8px 0;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.draft-items {
+  border-bottom: 1px solid #f0f4ff;
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+}
+
+.summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+/* ========== 🎭 تخطيط المودال ========== */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.template-button {
+  margin-top: auto;
+  padding-top: 16px;
+  text-align: center;
+}
+
+/* ========== ❗ تخطيط الأخطاء ========== */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+/* ========== 📱 التصميم المتجاوب ========== */
+@media (max-width: 992px) {
+  .services-list {
+    grid-template-columns: repeat(2, 300px);
+    gap: 36px;
+    padding: 32px 16px;
+  }
+
+  .contract-list {
+    grid-template-columns: minmax(200px, 250px);
+    gap: 10px;
+    padding: 20px 90px;
+  }
+
+  .templates-grid {
+    grid-template-columns: minmax(200px, 350px);
+  }
+
+  .login-container {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .contract-summary-sidebar {
+    order: 2;
+  }
+
+  .payment-section-main {
+    order: 1;
+  }
+
+  .contract-actions {
+    flex-direction: column;
+  }
+
+  .profile-stats {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .form-row-two,
+  .form-row-three {
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+  }
+
+  .contracts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .help-section {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .contract-summary-sidebar {
+    flex: none;
+    width: 100%;
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .services-list {
+    grid-template-columns: 300px;
+    gap: 20px;
+    padding: 24px 12px;
+    width: 100%;
+    justify-items: center;
+  }
+
+  .contract-list {
+    display: grid;
+    padding: 24px 16px;
+    width: 100%;
+  }
+
+  .templates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-page-container {
+    padding: 1rem;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-left: 0;
+  }
+
+  .summary-item {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .profile-tabs {
+    justify-content: center;
+  }
+
+  .modal-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .form-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contract-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

@@ -1,0 +1,345 @@
+/* ============================================
+   FORMS - مستخرج بالكامل من الملف الأصلي
+   ============================================ */
+
+/* ========== 🏗️ هيكل النموذج الأساسي ========== */
+.contract-form {
+  padding: var(--space-10); /* 20px */
+}
+
+.contract-form-items {
+  border-radius: var(--radius-2xl); /* 14px */
+  padding: var(--space-11); /* 22px */
+}
+
+.form-row {
+  margin-bottom: var(--space-6); /* 12px */
+}
+
+.form-row-two {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-6); /* 12px */
+}
+
+.form-row-three {
+  display: grid;
+  grid-template-columns: 1fr 1fr 260px;
+  gap: var(--space-6); /* 12px */
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4); /* 8px */
+}
+
+/* ========== 🏷️ تسميات النماذج ========== */
+label {
+  font-weight: var(--font-bold); /* 700 */
+  color: var(--color-gray-1); /* #1a3a5f */
+  font-size: var(--text-base); /* 14px */
+  margin-bottom: var(--space-2); /* 4px */
+}
+
+.input-label {
+  display: block;
+  margin-bottom: var(--space-4); /* 0.75rem */
+  font-weight: var(--font-semibold); /* 600 */
+  color: var(--color-gray-1); /* #1a3a5f */
+  font-size: var(--text-sm); /* 0.95rem */
+}
+
+.input-label.error {
+  color: var(--color-danger-5); /* #cc3344 */
+}
+
+/* ========== ✍️ حقول الإدخال الأساسية ========== */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+select,
+textarea {
+  padding: var(--space-5) var(--space-6); /* 10px 12px */
+  border-radius: var(--radius-lg); /* 10px */
+  border: var(--border-1) solid var(--color-gray-9); /* 1px solid #e0e9ff */
+  background: var(--color-gray-28); /* #fbfdff */
+  color: var(--color-gray-1); /* #1a3a5f */
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast); /* 0.12s ease, 0.08s ease */
+  font-family: var(--font-primary); /* "Almarai", "Tajawal", sans-serif */
+  font-size: var(--text-base); /* 14px */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ========== 🎯 حالة التركيز ========== */
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: var(--shadow-input); /* 0 6px 18px rgba(51, 102, 255, 0.06) */
+  border-color: var(--color-blue-1); /* #3366ff */
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* ========== 🔐 حقول تسجيل الدخول ========== */
+.login-input {
+  width: 100%;
+  padding: var(--space-5) var(--space-5); /* 10px 10px */
+  border: var(--border-2) solid var(--color-gray-9); /* 2px solid #e0e9ff */
+  border-radius: var(--radius-xl); /* 12px */
+  font-size: var(--text-lg); /* 16px */
+  font-family: var(--font-primary); /* "almarai", "Tajawal" */
+  background: var(--color-gray-28); /* #fbfdff */
+}
+
+.login-input:focus {
+  outline: none;
+}
+
+/* ========== 💳 حقول الدفع ========== */
+.payment-input {
+  width: 100%;
+  padding: var(--space-5); /* 1rem */
+  border: var(--border-2) solid var(--color-gray-8); /* 2px solid #e5e7eb */
+  border-radius: var(--radius-lg); /* 10px */
+  font-size: var(--text-lg); /* 1rem */
+  font-family: var(--font-secondary); /* "Tajawal", sans-serif */
+  transition: all var(--transition-fast); /* 0.2s ease */
+  background: var(--color-gray-27); /* #f9fafb */
+}
+
+.payment-input:focus {
+  outline: none;
+  border-color: var(--color-blue-1); /* #3366ff */
+  background: var(--color-white); /* white */
+  box-shadow: var(--shadow-input-focus); /* 0 0 0 3px rgba(51, 102, 255, 0.1) */
+}
+
+.payment-input.error {
+  border-color: var(--color-danger-5); /* #cc3344 */
+  background: #fff5f5; /* خاص - ليس له متغير */
+}
+
+.payment-input:disabled {
+  background: var(--color-gray-11); /* #f3f4f6 */
+  cursor: not-allowed;
+  opacity: var(--opacity-70); /* 0.7 */
+}
+
+/* ========== 💳 حقول البطاقة الخاصة ========== */
+.card-number-input {
+  font-family: "almarai", "tajwal";
+  letter-spacing: var(--space-1); /* 1px */
+}
+
+.expiry-input,
+.cvc-input {
+  font-family: "almarai", "tajwal";
+  text-align: center;
+}
+
+/* ========== 📋 حقول البنود ========== */
+.clauses-field {
+  display: flex;
+  gap: var(--space-4); /* 8px */
+  margin-bottom: var(--space-4); /* 8px */
+  align-items: center;
+}
+
+.clauses-numbers {
+  min-width: 36px;
+  text-align: center;
+  color: var(--color-gray-3); /* #666d80 */
+}
+
+.clauses-input {
+  flex: 1px;
+  padding: var(--space-4) var(--space-5); /* 8px 10px */
+  border-radius: var(--radius-md); /* 8px */
+  border: var(--border-1) solid var(--color-gray-9); /* 1px solid #e0e9ff */
+}
+
+/* ========== 🎚️ خيارات نوع المستخدم ========== */
+.user-type-selection {
+  margin: var(--space-8) 0; /* 15px 0 */
+}
+
+.user-type-options {
+  display: flex;
+  gap: var(--space-5); /* 10px */
+  flex-direction: column;
+}
+
+/* ========== 🔘 أزرار الراديو المخصصة ========== */
+.radio-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: var(--space-4); /* 8px */
+}
+
+.radio-label input[type="radio"] {
+  display: none;
+}
+
+.radio-custom {
+  flex: 1;
+  padding: var(--space-6) var(--space-8); /* 12px 15px */
+  border: var(--border-2) solid #e1e5e9; /* خاص - ليس له متغير */
+  border-radius: var(--radius-md); /* 8px */
+  transition: all var(--transition-fast); /* 0.2s ease */
+  background: var(--color-white); /* white */
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5); /* 10px */
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom {
+  border-color: var(--color-blue-5); /* #2255cc */
+  background-color: rgba(34, 85, 204, 0.05);
+  box-shadow: 0 2px 6px rgba(34, 85, 204, 0.1);
+}
+
+.radio-custom i {
+  font-size: var(--text-xl); /* 18px */
+  color: var(--color-blue-5); /* #2255cc */
+  flex-shrink: 0;
+}
+
+.radio-custom span {
+  font-weight: var(--font-semibold); /* 600 */
+  font-size: var(--text-lg); /* 16px */
+  color: var(--color-gray-15); /* #333333 */
+}
+
+.radio-description {
+  display: none;
+}
+
+.radio-label:hover .radio-custom {
+  border-color: var(--color-blue-5); /* #2255cc */
+  background-color: rgba(34, 85, 204, 0.02);
+}
+
+/* ========== 🔧 مجموعات الإدخال ========== */
+.input-group {
+  margin-bottom: var(--space-8); /* 1.5rem */
+  margin-left: var(--space-10); /* 20px */
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16); /* 30px */
+  margin-bottom: var(--space-8); /* 1.5rem */
+  margin-left: var(--space-10); /* 20px */
+}
+
+/* ========== ❌ رسائل الأخطاء ========== */
+.error-message::before {
+  content: "⚠️";
+  font-size: var(--text-sm); /* 0.875rem */
+}
+
+.field-error {
+  color: var(--color-danger-2); /* #ff0000 */
+  margin-top: var(--space-2); /* 4 */
+  font-size: var(--text-base); /* 14px */
+  margin-top: 0.5rem;
+}
+
+.general-error {
+  background: var(--color-danger-light); /* #ffeeee */
+  color: var(--color-danger-dark); /* #990000 */
+  padding: var(--space-5); /* 10px */
+  border-radius: var(--radius); /* 6px */
+  margin-bottom: var(--space-6); /* 12px */
+  font-size: var(--text-base); /* 14px */
+}
+
+/* ========== ℹ️ معلومات النموذج ========== */
+.form-info {
+  display: flex;
+  gap: var(--space-9); /* 18px */
+  padding-top: var(--space-6); /* 12px */
+  border-top: var(--border-1) solid var(--color-gray-10); /* 1px solid #f0f4ff */
+  color: var(--color-gray-3); /* #666d80 */
+  font-size: var(--text-sm); /* 13px */
+  margin-top: var(--space-6); /* 12px */
+}
+
+/* ========== 📋 معاينة القالب ========== */
+.template-preview {
+  color: var(--color-gray-14); /* #4b5563 */
+  padding: var(--space-5); /* 10px */
+  background: var(--color-gray-27); /* #f9fafb */
+  border-radius: var(--radius-md); /* 8px */
+  border-right: var(--border-3) solid var(--color-gray-8); /* 3px solid #e5e7eb */
+}
+
+/* ========== 🔗 روابط النماذج ========== */
+.forgot-password {
+  color: var(--color-blue-1); /* #3366ff */
+  text-decoration: none;
+  font-weight: var(--font-semibold); /* 600 */
+}
+
+.forgot-password:hover {
+  color: var(--color-orange-2); /* #cc7700 */
+  text-decoration: none;
+}
+
+/* ========== 📱 تصميم متجاوب للنماذج ========== */
+@media (max-width: 600px) {
+  .form-row-two,
+  .form-row-three {
+    grid-template-columns: 1fr;
+  }
+  
+  .input-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-6); /* 12px */
+    margin-left: 0;
+  }
+  
+  .input-group {
+    margin-left: 0;
+  }
+  
+  .login-input,
+  .payment-input {
+    padding: var(--space-4); /* 0.75rem */
+    font-size: var(--text-base); /* 14px */
+  }
+  
+  .radio-custom {
+    padding: var(--space-4) var(--space-6); /* 10px 12px */
+  }
+  
+  .clauses-field {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .clauses-numbers {
+    text-align: right;
+    margin-bottom: var(--space-2); /* 4px */
+  }
+}
+
+@media (max-width: 768px) {
+  .contract-form {
+    padding: var(--space-6); /* 15px */
+  }
+  
+  .contract-form-items {
+    padding: var(--space-6); /* 16px */
+  }
+  
+  .user-type-options {
+    gap: var(--space-3); /* 6px */
+  }
+}
