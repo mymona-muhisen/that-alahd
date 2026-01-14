@@ -496,3 +496,84 @@
     padding: var(--space-8); /* 1.5rem */
   }
 }
+/* ========== بطاقات حالة الدفع ========== */
+.payment-success-card,
+.payment-error-card {
+  background: var(--color-white);
+  border-radius: var(--radius-4xl);
+  padding: var(--space-12);
+  margin: var(--space-8) 0;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  border-left: 4px solid;
+}
+
+.payment-success-card {
+  border-left-color: var(--color-success-4);
+  background: linear-gradient(to right, rgba(40, 167, 69, 0.05), transparent);
+}
+
+.payment-error-card {
+  border-left-color: var(--color-danger-5);
+  background: linear-gradient(to right, rgba(220, 53, 69, 0.05), transparent);
+}
+
+.success-icon,
+.error-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.success-icon {
+  background: var(--color-success-1);
+  color: var(--color-success-5);
+}
+
+.error-icon {
+  background: var(--color-danger-1);
+  color: var(--color-danger-5);
+}
+
+.success-content,
+.error-content {
+  flex: 1;
+}
+
+.success-content h5,
+.error-content h5 {
+  color: var(--color-gray-6);
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.success-content p {
+  color: var(--color-success-5);
+  font-size: 14px;
+}
+
+.error-content p {
+  color: var(--color-danger-5);
+  font-size: 14px;
+}
+
+/* زر العودة للعقد */
+.back-to-contract {
+  text-align: center;
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-gray-1);
+}
+
+/* حالة الدفع النشطة */
+.payment-status-active .payment-description,
+.payment-status-active .help-section {
+  opacity: 0.6;
+  pointer-events: none;
+}

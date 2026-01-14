@@ -1,4 +1,4 @@
-import { ServicesData } from "./servicesData";
+import { ServicesData } from "../Services/servicesData";
 import ProjectCard from "../components/projectCard";
 export default function ServicesList() {
   return (
