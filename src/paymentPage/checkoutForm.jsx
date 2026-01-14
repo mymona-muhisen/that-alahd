@@ -1,189 +1,180 @@
-import React, { useState } from "react";
+// // src/components/CheckoutForm.jsx
+// import { useState } from "react";
+// import { useStripe } from "@stripe/react-stripe-js";
+// import { initiatePayment } from "../api/apiRequests";
 
-export default function CheckoutForm({ contract, onSuccess }) {
-  const [cardNumber, setCardNumber] = useState("");
-  const [expiry, setExpiry] = useState("");
-  const [cvc, setCvc] = useState("");
-  const [cardholderName, setCardholderName] = useState("");
-  const [errors, setErrors] = useState({});
+// export default function CheckoutForm({ contract }) {
+//   const stripe = useStripe();
+//   const [loading, setLoading] = useState(false);
+//   const [error, setError] = useState(null);
 
-  const validateForm = () => {
-    const newErrors = {};
+//   const handleSubmit = async (e) => {
+//     e.preventDefault();
+//     setLoading(true);
+//     setError(null);
 
-    if (!cardholderName.trim())
-      newErrors.cardholderName = "اسم حامل البطاقة مطلوب";
+//     try {
+//       if (!stripe) {
+//         throw new Error("Stripe غير جاهز بعد");
+//       }
 
-    const cleanCard = cardNumber.replace(/\D/g, "");
-    if (cleanCard.length !== 16)
-      newErrors.cardNumber = "رقم البطاقة يجب أن يكون 16 رقماً";
+//       if (!contract?.id) {
+//         throw new Error("بيانات العقد غير مكتملة");
+//       }
 
-    const cleanExpiry = expiry.replace(/\D/g, "");
-    if (cleanExpiry.length !== 4) {
-      newErrors.expiry = "التاريخ يجب أن يكون 4 أرقام (مثل: 1225)";
-    } else {
-      const month = parseInt(cleanExpiry.slice(0, 2));
-      if (month < 1 || month > 12)
-        newErrors.expiry = "الشهر يجب أن يكون بين 01 و 12";
-    }
+//       console.log("📦 Contract:", contract);
 
-    if (!/^\d{3,4}$/.test(cvc))
-      newErrors.cvc = "رمز الأمان يجب أن يكون 3 أو 4 أرقام";
+//       const res = await initiatePayment(contract.id);
 
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+//       if (!res.success) {
+//         throw new Error(res.error?.message || "فشل إنشاء جلسة الدفع");
+//       }
 
-  const formatCardNumber = (value) => value.replace(/\D/g, "").slice(0, 16);
+//       const sessionId =
+//         res.data?.session_id || res.data?.stripe_session_id;
 
-  const handleCardNumberChange = (e) => {
-    const clean = formatCardNumber(e.target.value);
-    setCardNumber(clean);
-    if (errors.cardNumber) setErrors((prev) => ({ ...prev, cardNumber: null }));
-  };
+//       if (!sessionId) {
+//         throw new Error("لم يتم استلام session_id من الخادم");
+//       }
 
-  const formatExpiry = (value) => {
-    const clean = value.replace(/\D/g, "").slice(0, 4);
-    if (clean.length >= 2) return clean.slice(0, 2) + "/" + clean.slice(2);
-    return clean;
-  };
+//       const { error: stripeError } =
+//         await stripe.redirectToCheckout({ sessionId });
 
-  const handleExpiryChange = (e) => {
-    const formatted = formatExpiry(e.target.value);
-    setExpiry(formatted);
-    if (errors.expiry) setErrors((prev) => ({ ...prev, expiry: null }));
-  };
+//       if (stripeError) {
+//         throw stripeError;
+//       }
+//     } catch (err) {
+//       console.error("❌ Payment error:", err);
+//       setError(err.message || "حدث خطأ أثناء الدفع");
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
 
-  // معالجة الدفع
-  const handleSubmit = (e) => {
+//   return (
+//     <form onSubmit={handleSubmit}>
+//       {error && (
+//         <div className="error-message">
+//           <i className="fa-solid fa-circle-exclamation"></i> {error}
+//         </div>
+//       )}
+
+//       <button
+//         type="submit"
+//         disabled={loading || !stripe}
+//         className="btn btn--lg btn--secondary"
+//       >
+//         {loading ? "جاري التوجيه..." : `ادفع ${contract.amount} $`}
+//       </button>
+//     </form>
+//   );
+// }import { useState } from "react";import { useState } from "react";
+import { useStripe } from "@stripe/react-stripe-js";
+import { useState } from "react";
+import { initiatePayment } from "../api/apiRequests";
+
+export default function CheckoutForm({
+  contract,
+  invoice,
+  onPaymentError,
+}) {
+  const stripe = useStripe();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validateForm()) {
-      return;
+
+    setLoading(true);
+    setError(null);
+
+    try {
+      if (!stripe) {
+        throw new Error("Stripe غير جاهز بعد");
+      }
+
+      if (!contract?.id) {
+        throw new Error("بيانات العقد غير مكتملة");
+      }
+
+      // طلب إنشاء Stripe Session من الباك
+      const res = await initiatePayment(invoice?.id || contract.id);
+
+      if (!res.success) {
+        throw new Error(
+          res.error?.message ||
+          res.error?.detail ||
+          "فشل إنشاء جلسة الدفع"
+        );
+      }
+
+      const sessionId =
+        res.data?.session_id || res.data?.stripe_session_id;
+
+      if (!sessionId) {
+        throw new Error("لم يتم استلام session_id من الخادم");
+      }
+
+      // تحويل المستخدم إلى Stripe
+      const { error: stripeError } =
+        await stripe.redirectToCheckout({ sessionId });
+
+      if (stripeError) {
+        throw stripeError;
+      }
+
+    } catch (err) {
+      console.error("❌ CheckoutForm error:", err);
+
+      const serverMessage =
+        err?.response?.data?.message ||
+        err?.response?.data?.detail ||
+        err?.message ||
+        "حدث خطأ غير متوقع";
+
+      setError(serverMessage);
+
+      // تمرير رسالة السيرفر كما هي
+      if (onPaymentError) {
+        onPaymentError(serverMessage);
+      }
+    } finally {
+      setLoading(false);
     }
-
-    const paymentResult = {
-      id: "pay_" + Date.now(),
-      amount: contract.value,
-      currency: contract.currency,
-      status: "succeeded",
-      contractId: contract.id || "temp_" + Date.now(),
-      cardLast4: cardNumber.slice(-4),
-    };
-
-    console.log(" الدفع ناجح:", paymentResult);
-    onSuccess?.(paymentResult);
   };
 
   return (
-    <div className="checkout-container">
-      <form onSubmit={handleSubmit}>
-        <div className="amount-summary">
-          <h3 className="amount-title">المبلغ الإجمالي</h3>
-          <div className="amount-value">
-            {contract.value} {contract.currency}
-          </div>
+    <form onSubmit={handleSubmit} className="single-payment-form">
+
+      {/* رسالة الخطأ – كما هي من السيرفر */}
+      {error && (
+        <div className="error-message">
+          <i className="fa-solid fa-circle-exclamation"></i>
+          <span>{error}</span>
         </div>
+      )}
 
-        <div className="card-info-box">
-          <h4 className="card-info-title">معلومات البطاقة</h4>
-
-          <div className="input-group">
-            <label
-              className={`input-label ${errors.cardholderName ? "error" : ""}`}
-            >
-              اسم حامل البطاقة
-            </label>
-            <input
-              type="text"
-              placeholder="الاسم كما هو على البطاقة"
-              value={cardholderName}
-              onChange={(e) => {
-                setCardholderName(e.target.value);
-                if (errors.cardholderName)
-                  setErrors((prev) => ({ ...prev, cardholderName: null }));
-              }}
-              className={`payment-input ${
-                errors.cardholderName ? "error" : ""
-              }`}
-            />
-            {errors.cardholderName && (
-              <div className="field-error">{errors.cardholderName}</div>
-            )}
-          </div>
-
-          <div className="input-group">
-            <label
-              className={`input-label ${errors.cardNumber ? "error" : ""}`}
-            >
-              رقم البطاقة
-            </label>
-            <input
-              type="text"
-              placeholder="1234567890123456"
-              value={cardNumber}
-              onChange={handleCardNumberChange}
-              maxLength={16}
-              className={`payment-input card-number-input ${
-                errors.cardNumber ? "error" : ""
-              }`}
-            />
-            {errors.cardNumber && (
-              <div className="field-error">{errors.cardNumber}</div>
-            )}
-          </div>
-
-          <div className="input-row">
-            <div>
-              <label className={`input-label ${errors.expiry ? "error" : ""}`}>
-                تاريخ الانتهاء
-              </label>
-              <input
-                type="text"
-                placeholder="MMYY"
-                value={expiry}
-                onChange={handleExpiryChange}
-                maxLength={5}
-                className={`payment-input expiry-input ${
-                  errors.expiry ? "error" : ""
-                }`}
-              />
-              {errors.expiry && (
-                <div className="field-error">{errors.expiry}</div>
-              )}
-            </div>
-
-            <div>
-              <label className={`input-label ${errors.cvc ? "error" : ""}`}>
-                رمز الأمان (CVC)
-              </label>
-              <input
-                type="text"
-                placeholder="123"
-                value={cvc}
-                onChange={(e) => {
-                  setCvc(e.target.value.replace(/\D/g, "").slice(0, 4));
-                  if (errors.cvc) setErrors((prev) => ({ ...prev, cvc: null }));
-                }}
-                maxLength={4}
-                className={`payment-input cvc-input ${
-                  errors.cvc ? "error" : ""
-                }`}
-              />
-              {errors.cvc && <div className="field-error">{errors.cvc}</div>}
-            </div>
-          </div>
-        </div>
-
+      <div className="stripe-payment-option">
         <button
           type="submit"
-          className="btn btn--secondary btn--lg"
-          style={{ width: "100%", marginTop: "20px" }}
+          disabled={loading || !stripe}
+          className="btn btn--lg btn--secondary payment-button"
         >
-          <>
-            <span className="payment-button-icon"></span>
-            ادفع {contract.value} {contract.currency}
-          </>
+          {loading ? (
+            <>
+              <i className="fa-solid fa-spinner fa-spin"></i>
+              <span> جاري التوجيه...</span>
+            </>
+          ) : (
+            <>
+              <i className="fa-solid fa-credit-card"></i>
+              <span>
+                ادفع {invoice?.amount || contract?.amount || 10.0} $
+              </span>
+            </>
+          )}
         </button>
-      </form>
-    </div>
+      </div>
+    </form>
   );
 }

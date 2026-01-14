@@ -1,17 +1,78 @@
-import { useLocation } from "react-router-dom";
-import CheckoutForm from "./checkoutForm";
+import { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Elements } from "@stripe/react-stripe-js";
+import CheckoutForm from "./CheckoutForm";
+import { stripePromise } from "../paymentPage/stripe";
+
 export default function CheckoutPage() {
   const location = useLocation();
-  const contract = location.state?.contract;
+  const navigate = useNavigate();
 
-  if (!contract) {
+  const { invoice: receivedInvoice, contract } = location.state || {};
+
+  const [currentInvoice, setCurrentInvoice] = useState(receivedInvoice || null);
+  const [paymentStatus, setPaymentStatus] = useState(null); // null | failed
+  const [paymentError, setPaymentError] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  // تهيئة الفاتورة
+  useEffect(() => {
+    if (contract && receivedInvoice) {
+      setCurrentInvoice(receivedInvoice);
+      return;
+    }
+
+    if (contract && !receivedInvoice) {
+      setCurrentInvoice({
+        id: `temp-${Date.now()}`,
+        contract_id: contract.id,
+        amount: contract.amount || 10.0,
+        status: "pending",
+        is_temp: true,
+      });
+    }
+  }, [contract, receivedInvoice]);
+
+  // في حال عدم وجود بيانات
+  useEffect(() => {
+    if (!contract && !currentInvoice && !isLoading) {
+      const timer = setTimeout(() => navigate("/"), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [contract, currentInvoice, isLoading, navigate]);
+
+  // استقبال رسالة السيرفر كما هي
+  const handlePaymentError = (serverMessage) => {
+    setPaymentStatus("failed");
+    setPaymentError(serverMessage);
+  };
+
+  // حالة التحميل
+  if (isLoading) {
     return (
-      <div
-        className="error-container"
-        style={{ padding: "2rem", textAlign: "center" }}
-      >
-        <h3><i class="fa-solid fa-triangle-exclamation" style={{fontSize:"30px"}}></i> لم يتم العثور على بيانات العقد</h3>
-        <p>يرجى العودة إلى صفحة إنشاء العقد ومحاولة التوقيع مرة أخرى.</p>
+      <div className="checkout-page-container">
+        <div className="loading-overlay">
+          <i className="fa-solid fa-spinner fa-spin fa-2x"></i>
+          <p>جاري تحضير بيانات الدفع...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // عدم وجود بيانات
+  if (!currentInvoice && !contract) {
+    return (
+      <div className="checkout-page-container">
+        <div className="error-container">
+          <h3>
+            <i className="fa-solid fa-triangle-exclamation"></i>
+            لم يتم العثور على بيانات الدفع
+          </h3>
+          <p>يرجى العودة وإنشاء العقد من جديد.</p>
+          <button className="btn btn--secondary" onClick={() => navigate(-1)}>
+            العودة للخلف
+          </button>
+        </div>
       </div>
     );
   }
@@ -19,88 +80,124 @@ export default function CheckoutPage() {
   return (
     <div className="checkout-page-container">
       <div className="checkout-content-wrapper">
-        <div className="contract-summary-sidebar">
+
+        {/* ===== ملخص الفاتورة ===== */}
+        <aside className="contract-summary-sidebar">
           <div className="contract-summary-card">
             <h3 className="summary-title">
               <i
-                className="fa-solid fa-clipboard-list"
-                style={{ color: "#2059d5" }}
+                className="fa-solid fa-file-invoice-dollar"
+                style={{ color: "#635bff" }}
               />
-              ملخص العقد
+              ملخص الفاتورة
             </h3>
+
             <div className="summary-details">
               <div className="summary-item">
-                <span className="summary-label">العنوان:</span>
-                <span className="summary-value">{contract.title}</span>
+                <span className="summary-label">رقم الفاتورة:</span>
+                <span className="summary-value">
+                  #{currentInvoice?.id || "جديد"}
+                </span>
+              </div>
+
+              <div className="summary-item">
+                <span className="summary-label">رقم العقد:</span>
+                <span className="summary-value">#{contract?.id}</span>
+              </div>
+
+              <div className="summary-item">
+                <span className="summary-label">عنوان العقد:</span>
+                <span className="summary-value">{contract?.title}</span>
               </div>
 
               <div className="summary-item highlight">
-                <span className="summary-label">القيمة:</span>
-                <span className="summary-value">
-                  {contract.value} {contract.currency}
+                <span className="summary-label">المبلغ:</span>
+                <span className="summary-value payment-amount">
+                  {currentInvoice?.amount || contract?.amount || 10.0} USD
                 </span>
               </div>
 
               <div className="summary-item">
-                <span className="summary-label">الأطراف:</span>
-                <span className="summary-value">
-                  {contract.firstParty} و {contract.secondParty}
-                </span>
-              </div>
-
-              <div className="summary-item">
-                <span className="summary-label">عدد البنود:</span>
-                <span className="summary-value">{contract.clausesCount}</span>
-              </div>
-
-              <div className="summary-item">
-                <span className="summary-label">حالة الدفع:</span>
+                <span className="summary-label">الحالة:</span>
                 <span className="summary-value status-pending">
                   قيد الانتظار
                 </span>
               </div>
             </div>
-
-            <div className="summary-divider"></div>
           </div>
-        </div>
+        </aside>
 
-        <div className="payment-section-main">
+        {/* ===== الدفع ===== */}
+        <main className="payment-section-main">
           <div className="payment-info-card">
-            <div className="payment-header">
-              <h4 className="payment-title">
-                <i
-                  class="fa-solid fa-credit-card"
-                  style={{ color: "#2059d5" }}
-                ></i>
-                خدمة دفع Stripe
-              </h4>
-            </div>
 
-            <p className="payment-description">
-              أدخل معلومات بطاقتك لإكمال عملية الدفع والتوقيع النهائي على العقد
-            </p>
-
-            <div className="payment-form-wrapper">
-              <CheckoutForm
-                contract={contract}
-                onSuccess={(paymentResult) => {
-                  console.log(" تم الدفع بنجاح!", paymentResult);
-                  alert(`تم دفع ${contract.value} ${contract.currency} بنجاح!`);
-                }}
-              />
-            </div>
-          </div>
+        <div className="stripe-header">
+          <h4>
+            طريقة الدفع:
+            <i
+              className="fab fa-stripe stripe-icon"
+              style={{ color: "#635bff", fontSize: "34px", marginLeft: "8px" }}
+            />
+          </h4>
         </div>
+
+            {/* رسالة الخطأ من السيرفر */}
+            {paymentStatus === "failed" && paymentError && (
+              <div className="error-message-container">
+                <div className="error-message-box">
+                  <i className="fa-solid fa-exclamation-circle"></i>
+                  <p>{paymentError}</p>
+                  <button
+                    className="btn btn--secondary btn--sm"
+                    onClick={() => {
+                      setPaymentStatus(null);
+                      setPaymentError(null);
+                    }}
+                  >
+                    حاول مرة أخرى
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* وصف الدفع */}
+            {!paymentStatus && (
+              <div className="payment-description">
+                <p>
+                  سيتم تحويلك إلى بوابة Stripe الآمنة لإتمام عملية الدفع.
+                </p>
+              </div>
+            )}
+
+            {/* نموذج الدفع */}
+            {!paymentStatus && (
+              <Elements stripe={stripePromise}>
+                <CheckoutForm
+                  contract={contract}
+                  invoice={currentInvoice}
+                  onPaymentError={handlePaymentError}
+                />
+              </Elements>
+            )}
+          </div>
+        </main>
       </div>
 
+ {/* تذييل الصفحة */}
       <div className="checkout-footer">
         <p className="footer-text">
-          لديك أسئلة حول الدفع؟
+          <i className="fa-solid fa-lock"></i>
+          جميع عمليات الدفع مشفرة وآمنة.
           <a href="#" className="footer-link">
-            {" "}
-            اتصل بدعمنا
+            شروط الاستخدام 
+          </a> و 
+          <a href="#" className="footer-link">
+            سياسة الخصوصية
           </a>
+        </p>
+        <p className="footer-copyright">
+          © {new Date().getFullYear()} نظام العقود الإلكترونية. جميع الحقوق
+          محفوظة.
         </p>
       </div>
     </div>
