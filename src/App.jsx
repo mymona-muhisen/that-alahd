@@ -6,43 +6,36 @@ import {
   useNavigate,
   useLocation,
 } from "react-router-dom";
-
+import "./Style/buttons.css";
+import "./Style/cards.css";
+import "./Style/layout.css";
+import "./Style/forms.css";
+import "./Style/variables.css";
+import ChangePassword from "./Login/ChangePassword";
 import "./Style/style.css";
 import Navbar from "./Header/navbar";
 import Header from "./Header/header";
-import ServicesList from "./Services/servicesList";
 import ContractList from "./Contracts/contractList";
 import CheckoutPage from "./paymentPage/checkoutPage";
 import LoginPage from "./Login/login";
 import SignUpPage from "./Login/signUp";
-import ProfilePage from "./components/profilePage";
-
-import { useAuth } from "./Login/AuthStatus";
-
-// ================= Routes Guards =================
-const ProtectedRoute = ({ children }) => {
-  const { authState } = useAuth();
-  if (!authState.isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
-  return children;
-};
-
-const AuthRoute = ({ children }) => {
-  const { authState } = useAuth();
-  if (authState.isAuthenticated) {
-    return <Navigate to="/" replace />;
-  }
-  return children;
-};
-
-// ================= App =================
+import ProfilePage from "./userProfile/profilePage";
+import { useAuth } from "./api/AuthStatus";
+import AdminDashboard from "./admin/AdminDashboard"
+import Gother from "./homePage/gother";
+import { ProtectedRoute, AuthRoute, AdminRoute } from "./routeGuards";
+// App 
 export default function App() {
-  const { authState, logout } = useAuth();
+  const { authState } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const authPaths = ["/login", "/signup", "/forgot-password", "/reset-password"];
+  const authPaths = [
+    "/login",
+    "/signup",
+    "/forgot-password",
+    "/reset-password",
+  ];
   const isAuthPage = authPaths.includes(location.pathname);
 
   useEffect(() => {
@@ -57,29 +50,23 @@ export default function App() {
   if (authState.loading) {
     return (
       <div style={{ padding: 40, textAlign: "center" }}>
-        ⏳ جارٍ تحميل التطبيق...
+        جارٍ تحميل التطبيق...
       </div>
     );
   }
 
   return (
     <div className="App">
-      {/* Navbar */}
       {!isAuthPage && authState.isAuthenticated && (
-        <Navbar user={authState.user} onLogout={logout} />
+        <Navbar />
       )}
 
       <Routes>
-        {/* الرئيسية */}
         <Route
           path="/"
           element={
             <>
-              <Header
-                title="خدماتنا"
-                subtitle="نقدم مجموعة شاملة من الخدمات القانونية الرقمية لتلبية جميع احتياجاتك."
-              />
-              <ServicesList />
+              <Gother />
               <footer>
                 <p>هل لديك مشروع؟ تواصل معنا!</p>
               </footer>
@@ -87,7 +74,6 @@ export default function App() {
           }
         />
 
-        {/* تسجيل الدخول */}
         <Route
           path="/login"
           element={
@@ -97,7 +83,6 @@ export default function App() {
           }
         />
 
-        {/* التسجيل */}
         <Route
           path="/signup"
           element={
@@ -107,7 +92,6 @@ export default function App() {
           }
         />
 
-        {/* إنشاء عقد */}
         <Route
           path="/createContract"
           element={
@@ -123,7 +107,6 @@ export default function App() {
           }
         />
 
-        {/* الدفع */}
         <Route
           path="/checkout"
           element={
@@ -139,13 +122,30 @@ export default function App() {
           }
         />
 
-        {/* الملف الشخصي */}
         <Route
           path="/profile"
           element={
             <ProtectedRoute>
               <ProfilePage />
             </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/change-password"
+          element={
+            <ProtectedRoute>
+              <ChangePassword />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin-dashboard"
+          element={
+            <AdminRoute>
+              <AdminDashboard />
+            </AdminRoute>
           }
         />
 

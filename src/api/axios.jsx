@@ -1,64 +1,84 @@
-import axios from "axios";
+import axios from 'axios';
 
 const api = axios.create({
-  baseURL: "http://127.0.0.1:8000/api",
+  baseURL: import.meta.env.VITE_API_BASE_URL,
   headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
+    'Content-Type': 'application/json',
   },
 });
-const storedAuth = localStorage.getItem("auth");
-if (storedAuth) {
-  const { token } = JSON.parse(storedAuth);
-  if (token) {
-    api.defaults.headers.common.Authorization = `Bearer ${token}`;
-  }
-}
 
 export const setAuthToken = (token) => {
   if (token) {
-    api.defaults.headers.common.Authorization = `Bearer ${token}`;
+    api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
   } else {
-    delete api.defaults.headers.common.Authorization;
+    delete api.defaults.headers.common['Authorization'];
   }
 };
 
-api.interceptors.response.use(
-  (response) => response,
-  async (error) => {
-    const originalRequest = error.config;
-    const storedAuth = localStorage.getItem("auth");
+let isRefreshing = false;
+let failedQueue = [];
 
-    if (
-      error.response?.status === 401 &&
-      !originalRequest._retry &&
-      storedAuth
-    ) {
+const processQueue = (error, token = null) => {
+  failedQueue.forEach(prom => {
+    if (error) {
+      prom.reject(error);
+    } else {
+      prom.resolve(token);
+    }
+  });
+  failedQueue = [];
+};
+
+api.interceptors.response.use(
+  response => response,
+  async error => {
+    const originalRequest = error.config;
+
+    if (error.response?.status === 401 && !originalRequest._retry) {
+      if (isRefreshing) {
+        return new Promise((resolve, reject) => {
+          failedQueue.push({ resolve, reject });
+        }).then(token => {
+          originalRequest.headers['Authorization'] = 'Bearer ' + token;
+          return api(originalRequest);
+        }).catch(err => Promise.reject(err));
+      }
+
       originalRequest._retry = true;
+      isRefreshing = true;
 
       try {
-        const { refreshToken } = JSON.parse(storedAuth);
+        const auth = JSON.parse(localStorage.getItem('auth'));
+        if (!auth?.refresh) {
+          throw new Error('لا يوجد refresh token');
+        }
 
-        const res = await axios.post(
-          "http://localhost:8000/api/auth/refresh",
-          { refreshToken }
+        const response = await axios.post(
+          `${import.meta.env.VITE_API_BASE_URL}/users/token/refresh/`,
+          { refresh: auth.refresh }
         );
 
-        const newAuth = {
-          ...JSON.parse(storedAuth),
-          token: res.data.token,
-          refreshToken: res.data.refreshToken,
-        };
-
-        localStorage.setItem("auth", JSON.stringify(newAuth));
-        setAuthToken(res.data.token);
-
-        originalRequest.headers.Authorization = `Bearer ${res.data.token}`;
+        const newAccessToken = response.data.access;
+        
+        const updatedAuth = { ...auth, token: newAccessToken };
+        localStorage.setItem('auth', JSON.stringify(updatedAuth));
+        
+        setAuthToken(newAccessToken);
+        
+        processQueue(null, newAccessToken);
+        
+        originalRequest.headers['Authorization'] = 'Bearer ' + newAccessToken;
         return api(originalRequest);
-      } catch {
-        localStorage.removeItem("auth");
+        
+      } catch (refreshError) {
+        processQueue(refreshError, null);
+        
+        localStorage.removeItem('auth');
         setAuthToken(null);
-        window.location.href = "/login";
+        window.location.href = '/login';
+        return Promise.reject(refreshError);
+      } finally {
+        isRefreshing = false;
       }
     }
 

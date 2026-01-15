@@ -88,15 +88,7 @@ export default function TemplatesModal({
 
           {(isNew || isEdit) && (
             <div>
-              <ContractEditor
-                template={isEdit ? selectedTemplate : null}
-                onSaveDraft={(draft) => {
-                  console.log("draft saved", draft);
-                }}
-                onSign={(data) => {
-                  console.log("sign", data);
-                }}
-              />
+              <ContractEditor template={isEdit ? selectedTemplate : null} />
             </div>
           )}
         </div>

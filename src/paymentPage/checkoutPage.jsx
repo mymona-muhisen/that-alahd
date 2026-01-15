@@ -1,21 +1,20 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Elements } from "@stripe/react-stripe-js";
-import CheckoutForm from "./CheckoutForm";
+import CheckoutForm from "./checkoutForm";
 import { stripePromise } from "../paymentPage/stripe";
 
 export default function CheckoutPage() {
   const location = useLocation();
   const navigate = useNavigate();
-
   const { invoice: receivedInvoice, contract } = location.state || {};
 
   const [currentInvoice, setCurrentInvoice] = useState(receivedInvoice || null);
-  const [paymentStatus, setPaymentStatus] = useState(null); // null | failed
+  const [paymentStatus, setPaymentStatus] = useState(null);
   const [paymentError, setPaymentError] = useState(null);
+  // eslint-disable-next-line no-unused-vars
   const [isLoading, setIsLoading] = useState(false);
 
-  // تهيئة الفاتورة
   useEffect(() => {
     if (contract && receivedInvoice) {
       setCurrentInvoice(receivedInvoice);
@@ -33,7 +32,6 @@ export default function CheckoutPage() {
     }
   }, [contract, receivedInvoice]);
 
-  // في حال عدم وجود بيانات
   useEffect(() => {
     if (!contract && !currentInvoice && !isLoading) {
       const timer = setTimeout(() => navigate("/"), 3000);
@@ -41,13 +39,11 @@ export default function CheckoutPage() {
     }
   }, [contract, currentInvoice, isLoading, navigate]);
 
-  // استقبال رسالة السيرفر كما هي
   const handlePaymentError = (serverMessage) => {
     setPaymentStatus("failed");
     setPaymentError(serverMessage);
   };
 
-  // حالة التحميل
   if (isLoading) {
     return (
       <div className="checkout-page-container">
@@ -59,7 +55,6 @@ export default function CheckoutPage() {
     );
   }
 
-  // عدم وجود بيانات
   if (!currentInvoice && !contract) {
     return (
       <div className="checkout-page-container">
@@ -80,15 +75,10 @@ export default function CheckoutPage() {
   return (
     <div className="checkout-page-container">
       <div className="checkout-content-wrapper">
-
-        {/* ===== ملخص الفاتورة ===== */}
         <aside className="contract-summary-sidebar">
           <div className="contract-summary-card">
             <h3 className="summary-title">
-              <i
-                className="fa-solid fa-file-invoice-dollar"
-                style={{ color: "#635bff" }}
-              />
+              <i className="fa-solid fa-file-invoice-dollar" style={{ color: "#635bff" }} />
               ملخص الفاتورة
             </h3>
 
@@ -127,21 +117,15 @@ export default function CheckoutPage() {
           </div>
         </aside>
 
-        {/* ===== الدفع ===== */}
         <main className="payment-section-main">
           <div className="payment-info-card">
+            <div className="stripe-header">
+              <h4>
+                طريقة الدفع:
+                <i className="fab fa-stripe stripe-icon" style={{ color: "#635bff", fontSize: "34px", marginLeft: "8px" }} />
+              </h4>
+            </div>
 
-        <div className="stripe-header">
-          <h4>
-            طريقة الدفع:
-            <i
-              className="fab fa-stripe stripe-icon"
-              style={{ color: "#635bff", fontSize: "34px", marginLeft: "8px" }}
-            />
-          </h4>
-        </div>
-
-            {/* رسالة الخطأ من السيرفر */}
             {paymentStatus === "failed" && paymentError && (
               <div className="error-message-container">
                 <div className="error-message-box">
@@ -160,16 +144,12 @@ export default function CheckoutPage() {
               </div>
             )}
 
-            {/* وصف الدفع */}
             {!paymentStatus && (
               <div className="payment-description">
-                <p>
-                  سيتم تحويلك إلى بوابة Stripe الآمنة لإتمام عملية الدفع.
-                </p>
+                <p>سيتم تحويلك إلى بوابة Stripe الآمنة لإتمام عملية الدفع.</p>
               </div>
             )}
 
-            {/* نموذج الدفع */}
             {!paymentStatus && (
               <Elements stripe={stripePromise}>
                 <CheckoutForm
@@ -183,21 +163,15 @@ export default function CheckoutPage() {
         </main>
       </div>
 
- {/* تذييل الصفحة */}
       <div className="checkout-footer">
         <p className="footer-text">
           <i className="fa-solid fa-lock"></i>
           جميع عمليات الدفع مشفرة وآمنة.
-          <a href="#" className="footer-link">
-            شروط الاستخدام 
-          </a> و 
-          <a href="#" className="footer-link">
-            سياسة الخصوصية
-          </a>
+          <a href="#" className="footer-link">شروط الاستخدام</a> و 
+          <a href="#" className="footer-link">سياسة الخصوصية</a>
         </p>
         <p className="footer-copyright">
-          © {new Date().getFullYear()} نظام العقود الإلكترونية. جميع الحقوق
-          محفوظة.
+          © {new Date().getFullYear()} نظام العقود الإلكترونية. جميع الحقوق محفوظة.
         </p>
       </div>
     </div>

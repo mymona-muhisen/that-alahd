@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { loginRequest } from "../api/apiRequests";
-import { useAuth } from "./AuthStatus";
+import { useAuth } from "../api/AuthStatus";
 
 export default function LoginPage() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -47,6 +47,7 @@ export default function LoginPage() {
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setGeneralError("");
@@ -61,21 +62,88 @@ export default function LoginPage() {
     try {
       const result = await loginRequest(form.email, form.password);
 
-      if (!result?.success) {
-        throw {
-          error: result?.error || "فشل تسجيل الدخول",
-        };
+      if (!result || !result.success) {
+        const errorMsg = result?.error?.message || 
+                        result?.message || 
+                        result?.error || 
+                        "فشل تسجيل الدخول";
+        setGeneralError(errorMsg);
+        return;
+      }
+
+      let accessToken = null;
+      let refreshToken = null;
+      let userData = null;
+      
+      if (result.data?.access) {
+        accessToken = result.data.access;
+        refreshToken = result.data.refresh;
+        userData = result.data.user;
+      } else if (result.data?.data?.tokens?.access) {
+        accessToken = result.data.data.tokens.access;
+        refreshToken = result.data.data.tokens.refresh;
+        userData = result.data.data.user;
+      } else if (result.data?.data?.access) {
+        accessToken = result.data.data.access;
+        refreshToken = result.data.data.refresh;
+        userData = result.data.data.user;
+      } else if (result.data?.tokens?.access) {
+        accessToken = result.data.tokens.access;
+        refreshToken = result.data.tokens.refresh;
+        userData = result.data.user;
+      } else if (result.tokens?.access) {
+        accessToken = result.tokens.access;
+        refreshToken = result.tokens.refresh;
+        userData = result.user;
+      } else if (result.access) {
+        accessToken = result.access;
+        refreshToken = result.refresh;
+        userData = result.user || result.data;
+      }
+      
+      if (!accessToken) {
+        setGeneralError("لم يتم استلام بيانات الدخول من الخادم");
+        return;
       }
 
       login({
-        user: result.data.user,
-        token: result.data.tokens.access,
-        refreshToken: result.data.tokens.refresh,
+        user: userData || { email: form.email },
+        token: accessToken,
+        refresh: refreshToken,
       });
 
       navigate("/", { replace: true });
+      
     } catch (error) {
-      setGeneralError(error?.error || "فشل تسجيل الدخول");
+      let errorMessage = "حدث خطأ أثناء تسجيل الدخول";
+      
+      if (error.response?.data) {
+        const data = error.response.data;
+        
+        if (data.detail) {
+          errorMessage = data.detail;
+        } else if (data.non_field_errors) {
+          errorMessage = Array.isArray(data.non_field_errors) 
+            ? data.non_field_errors.join(" ")
+            : data.non_field_errors;
+        } else if (data.error) {
+          errorMessage = typeof data.error === 'object' 
+            ? JSON.stringify(data.error)
+            : data.error;
+        } else if (typeof data === 'string') {
+          errorMessage = data;
+        } else if (data.message) {
+          errorMessage = data.message;
+        }
+      } else if (error.message) {
+        errorMessage = error.message;
+      } else if (error.error) {
+        errorMessage = typeof error.error === 'object'
+          ? JSON.stringify(error.error)
+          : error.error;
+      }
+      
+      setGeneralError(errorMessage);
     } finally {
       setLoading(false);
     }

@@ -1,11 +1,6 @@
-/* ============================================
-   VARIABLES - مستخرج بالكامل من الملف الأصلي
-   ============================================ */
-
 :root {
   direction: rtl;
   
-  /* ========== 🎨 ألوان أساسية - Blue ========== */
   --color-blue-1: #3366ff;
   --color-blue-2: #1a40cc;
   --color-blue-3: #2059d5;
@@ -17,7 +12,6 @@
   --color-blue-9: #635bff;
   --color-blue-10: #061546;
   
-  /* ========== 🌫️ ألوان محايدة - Gray ========== */
   --color-gray-1: #1a3a5f;
   --color-gray-2: #2b4c7e;
   --color-gray-3: #666d80;
@@ -49,7 +43,6 @@
   --color-gray-29: #fcfcfc;
   --color-gray-30: #fefefe;
   
-  /* ========== ⚪ ألوان بيضاء ========== */
   --color-white: #ffffff;
   --color-white-transparent-1: rgba(255, 255, 255, 0.1);
   --color-white-transparent-2: rgba(255, 255, 255, 0.2);
@@ -57,7 +50,6 @@
   --color-white-transparent-9: rgba(255, 255, 255, 0.9);
   --color-white-transparent-95: rgba(255, 255, 255, 0.95);
   
-  /* ========== ⚫ ألوان سوداء ========== */
   --color-black: #000000;
   --color-black-transparent-1: rgba(0, 0, 0, 0.1);
   --color-black-transparent-5: rgba(0, 0, 0, 0.05);
@@ -66,20 +58,17 @@
   --color-black-transparent-25: rgba(15, 23, 42, 0.25);
   --color-black-transparent-55: rgba(15, 23, 42, 0.55);
   
-  /* ========== ✅ ألوان الحالة - Success ========== */
   --color-success: #28a745;
   --color-success-light: #d4edda;
   --color-success-dark: #155724;
   --color-success-1e7e34: #1e7e34;
   
-  /* ========== ⚠️ ألوان الحالة - Warning ========== */
   --color-warning: #ffc107;
   --color-warning-light: #fff3cd;
   --color-warning-dark: #856404;
   --color-warning-2: #cc8800;
   --color-warning-cc7700: #cc7700;
   
-  /* ========== ❌ ألوان الحالة - Danger ========== */
   --color-danger: #dc3545;
   --color-danger-light: #ffeeee;
   --color-danger-dark: #990000;
@@ -89,11 +78,9 @@
   --color-danger-5: #cc3344;
   --color-danger-6: #721c24;
   
-  /* ========== ℹ️ ألوان الحالة - Info ========== */
   --color-info: #17a2b8;
   --color-info-2: #93c5ff;
   
-  /* ========== 🟠 ألوان إضافية ========== */
   --color-orange: #ff9900;
   --color-orange-2: #cc7700;
   --color-orange-3: #cc8800;
@@ -103,13 +90,11 @@
   --color-cyan: #93c5ff;
   --color-indigo: #6610f2;
   
-  /* ========== 🎨 ألوان النص ========== */
   --text-dark: #333333;
   --text-light: #ffffff;
   --text-muted: rgba(255, 255, 255, 0.95);
   --text-383d41: #383d41;
   
-  /* ========== 🌈 تدرجات - Gradients ========== */
   --gradient-blue: linear-gradient(135deg, #3366ff 0%, #1a40cc 100%);
   --gradient-blue-light: linear-gradient(135deg, #ffffff, #f8faff);
   --gradient-dark: linear-gradient(135deg, #3366ff 0%, #061546 100%);
@@ -129,7 +114,6 @@
   );
   --gradient-scrollbar: linear-gradient(to right, transparent, #e0e9ff, transparent);
   
-  /* ========== 🌑 ظلال - Shadows ========== */
   --shadow-card: 0 4px 12px rgba(43, 76, 126, 0.08);
   --shadow-card-hover: 0 5px 15px rgba(0, 0, 0, 0.2);
   --shadow-modal: 0 20px 50px rgba(15, 23, 42, 0.25);
@@ -140,13 +124,11 @@
   --shadow-footer: 0 -6px 30px rgba(15, 23, 42, 0.08);
   --shadow-box: 0 4px 20px rgba(0, 0, 0, 0.05);
   
-  /* ========== 🔵 ظلال زرقاء ========== */
   --shadow-blue-1: rgba(51, 102, 255, 0.1);
   --shadow-blue-2: rgba(51, 102, 255, 0.15);
   --shadow-blue-3: rgba(51, 102, 255, 0.25);
   --shadow-blue-4: rgba(51, 102, 255, 0.06);
   
-  /* ========== ⭕ أنصاف أقطار - Border Radius ========== */
   --radius-sm: 4px;
   --radius: 6px;
   --radius-md: 8px;
@@ -162,18 +144,16 @@
   --radius-circle: 9999px;
   --radius-20: 20px;
   
-  /* ========== 📐 أحجام حدود - Border Width ========== */
   --border-1: 1px;
   --border-2: 2px;
   --border-3: 3px;
   --border-4: 4px;
   
-  /* ========== 🔤 خطوط - Fonts ========== */
   --font-primary: "Almarai", "Tajawal", sans-serif;
   --font-secondary: "Tajawal", sans-serif;
   --font-monospace: monospace;
   
-  /* ========== 🔢 أحجام خطوط - Font Sizes ========== */
+  /* = Font Sizes */
   --text-xs: 12px;
   --text-sm: 13px;
   --text-base: 14px;
@@ -187,7 +167,7 @@
   --text-6xl: 40px;
   --text-7xl: 48px;
   
-  /* ========== 📏 مسافات - Spacing ========== */
+  /* Spacing  */
   --space-1: 2px;
   --space-2: 4px;
   --space-3: 6px;
@@ -213,7 +193,7 @@
   --space-56: 112px;
   --space-64: 128px;
   
-  /* ========== 📐 أبعاد - Dimensions ========== */
+  /*  Dimensions  */
   --navbar-height: 70px;
   --sidebar-width: 350px;
   --container-width: 1200px;
@@ -231,13 +211,11 @@
   --icon-2xl: 48px;
   --icon-3xl: 64px;
   
-  /* ========== ⚡ مؤثرات انتقال - Transitions ========== */
   --transition-fast: 0.2s ease;
   --transition-base: 0.3s ease;
   --transition-slow: 0.5s ease;
   --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
   
-  /* ========== 🎭 شفافية - Opacity ========== */
   --opacity-10: 0.1;
   --opacity-15: 0.15;
   --opacity-20: 0.2;
@@ -249,7 +227,6 @@
   --opacity-90: 0.9;
   --opacity-95: 0.95;
   
-  /* ========== 📊 أوزان خطوط - Font Weights ========== */
   --font-light: 300;
   --font-normal: 400;
   --font-medium: 500;
@@ -257,18 +234,15 @@
   --font-bold: 700;
   --font-extrabold: 800;
   
-  /* ========== 🖼️ أحجام صور - Image Sizes ========== */
   --logo-sm: 35px;
   --logo-md: 50px;
   --logo-lg: 64px;
   
-  /* ========== 📱 نقاط التوقف - Breakpoints ========== */
   --breakpoint-sm: 600px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 992px;
   --breakpoint-xl: 1200px;
   
-  /* ========== 🎯 مؤشرات - Z-Index ========== */
   --z-dropdown: 1000;
   --z-sticky: 1020;
   --z-fixed: 1030;

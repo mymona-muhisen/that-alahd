@@ -169,6 +169,7 @@ export default function Aurora({
       window.removeEventListener("resize", resize);
       container.removeChild(gl.canvas);
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return <div ref={containerRef} className="aurora-container" />;

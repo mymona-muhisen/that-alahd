@@ -1,377 +1,192 @@
-// import api from "../api/axios";
-
-// /* =========================
-//    AUTH REQUESTS
-// ========================= */
-// export const loginRequest = async (email, password) => {
-//   try {
-//     const res = await api.post("/users/login/", { email, password });
-//     return res.data;
-//   } catch (error) {
-//     handleApiError(error);
-//   }
-// };
-
-// export const register = async (payload) => {
-//   try {
-//     const res = await api.post("/users/register/", payload);
-//     return res.data;
-//   } catch (error) {
-//     handleApiError(error);
-//   }
-// };
-
-// /* =========================
-//    USER TYPES
-// ========================= */
-
-// export const getUserTypes = async () => {
-//   try {
-//     const res = await api.get("/users/user-types/");
-//     return {
-//       success: true,
-//       data: res.data.data,
-//     };
-//   } catch {
-//     return { success: false };
-//   }
-// };
-
-// /* =========================
-//    STORAGE
-// ========================= */
-
-// export const getStoredAuth = () => {
-//   const data = localStorage.getItem("auth");
-//   return data ? JSON.parse(data) : null;
-// };
-
-// export const clearAuthStorage = () => {
-//   localStorage.removeItem("auth");
-// };
-
-// /* =========================
-//    ERROR HANDLER
-// ========================= */
-// const handleApiError = (error) => {
-//   if (error.response) {
-//     const data = error.response.data;
-
-//     throw {
-//       status: error.response.status,
-//       error:
-//         data?.error ||
-//         data?.message ||
-//         "حدث خطأ في الخادم",
-//       fieldErrors: data?.errors || null,
-//     };
-//   }
-
-//   if (error.request) {
-//     throw {
-//       error: "تعذر الاتصال بالخادم",
-//     };
-//   }
-
-//   throw {
-//     error: "حدث خطأ غير متوقع",
-//   };
-// };
-
-// export const logoutRequest = async () => {
-//   const auth = JSON.parse(localStorage.getItem("auth"));
-
-//   if (!auth?.refreshToken) return;
-
-//   await api.post("/users/logout/", {
-//     refresh: auth.refreshToken,
-//   });
-// };
-
 import api from "./axios";
 
-/* =========================
-   AUTH REQUESTS
-========================= */
+const handleApiError = (error) => {
+  if (error.response) {
+    const { status, data } = error.response;
+    
+    const message = data?.message || 
+                   data?.error || 
+                   getDefaultMessage(status);
+    
+    return {
+      success: false,
+      message, 
+      status,
+      hasFieldErrors: !!data?.errors 
+    };
+  }
+
+  if (error.request) {
+    return {
+      success: false,
+      message: 'تعذر الاتصال بالخادم',
+      status: null,
+      hasFieldErrors: false
+    };
+  }
+
+  return {
+    success: false,
+    message: 'حدث خطأ غير متوقع',
+    status: null,
+    hasFieldErrors: false
+  };
+};
+
+const getDefaultMessage = (status) => {
+  const messages = {
+    400: 'البيانات المدخلة غير صحيحة',
+    401: 'غير مصرح لك بالدخول',
+    403: 'غير مصرح لك بتنفيذ هذا الإجراء',
+    404: 'لم يتم العثور على المورد المطلوب',
+    422: 'البيانات غير صالحة',
+    500: 'حدث خطأ في الخادم',
+    503: 'الخدمة غير متاحة حالياً'
+  };
+  
+  return messages[status] || 'حدث خطأ في الخادم';
+};
+
+const apiResponse = (success, data, error = null) => ({
+  success,
+  data,
+  error
+});
 export const loginRequest = async (email, password) => {
   try {
     const res = await api.post("/users/login/", { email, password });
-    return res.data;
+    return apiResponse(true, res.data);
   } catch (error) {
-    handleApiError(error);
+    return apiResponse(false, null, handleApiError(error, "login"));
   }
 };
+
 
 export const register = async (payload) => {
   try {
     const res = await api.post("/users/register/", payload);
-    return res.data;
+    return apiResponse(true, res.data);
   } catch (error) {
-    handleApiError(error);
+    return apiResponse(false, null, handleApiError(error, "register"));
   }
-};
+}; 
 
-/* =========================
-   USER TYPES
-========================= */
-
-export const getUserTypes = async () => {
+  export const logoutRequest = async (refresh) => {
   try {
-    const res = await api.get("/users/user-types/");
-    return {
-      success: true,
-      data: res.data.data,
-    };
-  } catch {
-    return { success: false };
+    await api.post("/users/logout/", { refresh });
+    return apiResponse(true);
+  } catch (error) {
+    return apiResponse(false, null, handleApiError(error, "logout"));
   }
 };
 
-/* =========================
-   USER PROFILE
-========================= */
+export const getStoredAuth = () => {
+  const data = localStorage.getItem("auth");
+  return data ? JSON.parse(data) : null;
+};
 
+export const clearAuthStorage = () => {
+  localStorage.removeItem("auth");
+};
 export const getProfileRequest = async () => {
   try {
     const res = await api.get("/users/profile/");
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
+    return apiResponse(true, res.data.data || res.data);
   } catch (error) {
-    handleApiError(error);
+    const processedError = handleApiError(error, 'getProfileRequest');
+    return apiResponse(false, null, processedError);
   }
 };
 
-/* =========================
-   CONTRACTS REQUESTS - مع المسارات الصحيحة
-========================= */
-
-// جلب جميع عقود المستخدم (مع فلتر اختياري)
 export const getUserContracts = async (status = null) => {
   try {
-    // المسار الصحيح: /api/contracts/contracts/
     const url = status
       ? `/contracts/contracts/?status=${status}`
       : "/contracts/contracts/";
 
     const res = await api.get(url);
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
+    return apiResponse(true, res.data.data || res.data);
   } catch (error) {
-    console.error("Error fetching contracts:", error);
-    return {
-      success: false,
-      error: error.response?.data?.error || error.message,
-    };
+    const processedError = handleApiError(error, 'getUserContracts');
+    return apiResponse(false, null, processedError);
   }
 };
 
-// جلب عقد محدد
 export const getContractDetail = async (contractId) => {
   try {
-    // المسار الصحيح: /api/contracts/contracts/{id}/
     const res = await api.get(`/contracts/contracts/${contractId}/`);
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
+    return apiResponse(true, res.data.data || res.data);
   } catch (error) {
-    console.error("Error fetching contract detail:", error);
-    return {
-      success: false,
-      error: error.response?.data?.error || error.message,
-    };
+    const processedError = handleApiError(error, 'getContractDetail');
+    return apiResponse(false, null, processedError);
   }
 };
 
-// إنشاء عقد جديد
 export const createContract = async (contractData) => {
   try {
-    // المسار الصحيح: /api/contracts/create/
     const res = await api.post("/contracts/create/", contractData);
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
+    return apiResponse(true, res.data.data || res.data);
   } catch (error) {
-    console.error("Error creating contract:", error);
-    return {
-      success: false,
-      error: error.response?.data?.error || error.message,
-    };
+    const processedError = handleApiError(error, 'createContract');
+    return apiResponse(false, null, processedError);
   }
 };
 
-// تحديث عقد
 export const updateContract = async (contractId, updates) => {
   try {
-    // المسار الصحيح: /api/contracts/contracts/{id}/update/
     const res = await api.put(
       `/contracts/contracts/${contractId}/update/`,
       updates
     );
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
+    return apiResponse(true, res.data.data || res.data);
   } catch (error) {
-    console.error("Error updating contract:", error);
-    return {
-      success: false,
-      error: error.response?.data?.error || error.message,
-    };
+    const processedError = handleApiError(error, 'updateContract');
+    return apiResponse(false, null, processedError);
   }
 };
 
-// حفظ كمسودة
-export const saveAsDraft = async (contractId, draftData) => {
-  try {
-    // المسار الصحيح: /api/contracts/contracts/{id}/save-draft/
-    const res = await api.post(
-      `/contracts/contracts/${contractId}/save-draft/`,
-      draftData
-    );
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
-  } catch (error) {
-    console.error("Error saving draft:", error);
-    return {
-      success: false,
-      error: error.response?.data?.error || error.message,
-    };
-  }
-};
-
-// توقيع العقد
-export const signContract = async (contractId, signatureData) => {
-  try {
-    // المسار الصحيح: /api/contracts/contracts/{id}/sign/
-    const res = await api.post(
-      `/contracts/contracts/${contractId}/sign/`,
-      signatureData
-    );
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
-  } catch (error) {
-    console.error("Error signing contract:", error);
-    return {
-      success: false,
-      error: error.response?.data?.error || error.message,
-    };
-  }
-};
-
-// حذف عقد/مسودة
 export const deleteContract = async (contractId) => {
   try {
-    // المسار الصحيح: /api/contracts/contracts/{id}/delete/
     const res = await api.delete(`/contracts/contracts/${contractId}/delete/`);
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
+    return apiResponse(true, res.data.data || res.data);
   } catch (error) {
-    console.error("Error deleting contract:", error);
-    return {
-      success: false,
-      error: error.response?.data?.error || error.message,
-    };
+    const processedError = handleApiError(error, 'deleteContract');
+    return apiResponse(false, null, processedError);
   }
 };
 
-// تحليل البنود في الوقت الحقيقي
-export const analyzeClauseRealtime = async (clauseText) => {
-  try {
-    // المسار الصحيح: /api/contracts/analyze-clause/
-    const res = await api.post("/contracts/analyze-clause/", {
-      clause: clauseText,
-    });
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
-  } catch (error) {
-    console.error("Error analyzing clause:", error);
-    return {
-      success: false,
-      error: error.response?.data?.error || error.message,
-    };
-  }
-};
-
-// جلب أمثلة البنود الخطرة
 export const getDangerousClausesExamples = async () => {
   try {
-    // المسار الصحيح: /api/contracts/dangerous-examples/
     const res = await api.get("/contracts/dangerous-examples/");
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
+    return apiResponse(true, res.data.data || res.data);
   } catch (error) {
-    console.error("Error fetching dangerous clauses:", error);
-    return {
-      success: false,
-      error: error.response?.data?.error || error.message,
-    };
+    const processedError = handleApiError(error, 'getDangerousClausesExamples');
+    return apiResponse(false, null, processedError);
   }
 };
 
-/* =========================
-   PAYMENTS REQUESTS
-========================= */
-
-// بدء عملية الدفع
-export const initiatePayment = async (contractId, paymentData) => {
+export const initiatePayment = async (contractId) => { 
   try {
-    // المسار الصحيح: /api/payments/contract/{id}/create/
-    const res = await api.post(
-      `/payments/contract/${contractId}/create/`,
-      paymentData
+    const res = await api.post(`/payments/stripe/${contractId}/`);
+    return apiResponse(true, res.data);
+  } catch (error) {
+    const processedError = handleApiError(error, 'initiatePayment');
+    return apiResponse(false, null, processedError);
+  }
+};
+
+export const successPayment = async (sessionId) => {
+  try {
+    const res = await api.get(
+      `/payments/stripe-success/?session_id=${sessionId}`
     );
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
+    return apiResponse(true, res.data);
   } catch (error) {
-    console.error("Error initiating payment:", error);
-    return {
-      success: false,
-      error: error.response?.data?.error || error.message,
-    };
+    const processedError = handleApiError(error, "successPayment");
+    return apiResponse(false, null, processedError);
   }
 };
 
-// تأكيد نجاح الدفع
-export const successPayment = async (paymentId) => {
-  try {
-    // المسار الصحيح: /api/payments/success/
-    const res = await api.post("/payments/success/", { payment_id: paymentId });
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
-  } catch (error) {
-    console.error("Error confirming payment success:", error);
-    return {
-      success: false,
-      error: error.response?.data?.error || error.message,
-    };
-  }
-};
-
-/* =========================
-   HELPER FUNCTIONS
-========================= */
-
-// دالات مساعدة لجلب أنواع محددة من العقود
 export const getSignedContracts = async () => {
   return await getUserContracts("signed");
 };
@@ -384,144 +199,119 @@ export const getDrafts = async () => {
   return await getUserContracts("draft");
 };
 
-// دالة لتحديث ملف المستخدم
 export const updateUserProfile = async (profileData) => {
   try {
     const res = await api.put("/users/profile/update/", profileData);
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
+    return apiResponse(true, res.data.data || res.data);
   } catch (error) {
-    console.error("Error updating profile:", error);
-    return {
-      success: false,
-      error: error.response?.data?.error || error.message,
-    };
+    const processedError = handleApiError(error, 'updateUserProfile');
+    return apiResponse(false, null, processedError);
   }
 };
 
-// دالة لتغيير كلمة المرور
-export const changePassword = async (oldPassword, newPassword) => {
+export const getUserDailyReport = async () => {
   try {
-    const res = await api.post("/users/change-password/", {
-      old_password: oldPassword,
-      new_password: newPassword,
-    });
-    return {
-      success: true,
-      data: res.data.data || res.data,
-    };
+    const response = await api.get("/analyticsforusers/daily/");
+    return apiResponse(true, response.data);
   } catch (error) {
-    console.error("Error changing password:", error);
-    return {
-      success: false,
-      error: error.response?.data?.error || error.message,
-    };
+    const processedError = handleApiError(error, 'getUserDailyReport');
+    return apiResponse(false, null, processedError);
   }
 };
 
-/* =========================
-   STORAGE
-========================= */
-
-export const getStoredAuth = () => {
-  const data = localStorage.getItem("auth");
-  return data ? JSON.parse(data) : null;
-};
-
-export const clearAuthStorage = () => {
-  localStorage.removeItem("auth");
-};
-
-/* =========================
-   ERROR HANDLER
-========================= */
-const handleApiError = (error) => {
-  if (error.response) {
-    const data = error.response.data;
-
-    throw {
-      status: error.response.status,
-      error: data?.error || data?.message || "حدث خطأ في الخادم",
-      fieldErrors: data?.errors || null,
-    };
+export const getUserFinancialReport = async () => {
+  try {
+    const response = await api.get("/analyticsforusers/financial/");
+    return apiResponse(true, response.data);
+  } catch (error) {
+    const processedError = handleApiError(error, 'getUserFinancialReport');
+    return apiResponse(false, null, processedError);
   }
+};
 
-  if (error.request) {
-    throw {
-      error: "تعذر الاتصال بالخادم",
-    };
+export const getUserActivityReport = async () => {
+  try {
+    const response = await api.get("/analyticsforusers/activity/");
+    return apiResponse(true, response.data);
+  } catch (error) {
+    const processedError = handleApiError(error, 'getUserActivityReport');
+    return apiResponse(false, null, processedError);
   }
-
-  throw {
-    error: "حدث خطأ غير متوقع",
-  };
 };
 
-export const logoutRequest = async () => {
-  const auth = JSON.parse(localStorage.getItem("auth"));
 
-  if (!auth?.refreshToken) return;
-
-  await api.post("/users/logout/", {
-    refresh: auth.refreshToken,
-  });
-};
 
 export const analyzeAllClauses = async (clauses) => {
-  const newAnalysis = {};
+  try {
+    const newAnalysis = {};
 
-  for (let index = 0; index < clauses.length; index++) {
-    const clause = clauses[index];
+    for (let index = 0; index < clauses.length; index++) {
+      const clause = clauses[index];
 
-    if (!clause.clause_text?.trim()) continue;
-
-    try {
-      const response = await api.post("/contracts/analyze-clause/", {
-        clause_text: clause.clause_text,
-      });
-
-      if (response.data?.success) {
+      if (!clause.clause_text?.trim()) {
         newAnalysis[index] = {
-          risk_level: response.data.risk_level,
-          warning_message: response.data.warning_message,
-          similarity_score: response.data.similarity_score,
-          matched_clause: response.data.matched_clause,
-          warning_type: response.data.warning_type,
+          risk_level: "low",
+          warning_message: "نص البند فارغ",
+          similarity_score: 0.0,
+          matched_clause: "",
+          warning_type: "info",
+        };
+        continue;
+      }
+
+      try {
+        const response = await api.post("/contracts/analyze-clause/", {
+          clause_text: clause.clause_text,
+        });
+
+        if (response.data?.success) {
+          newAnalysis[index] = {
+            risk_level: response.data.risk_level || "low",
+            warning_message: response.data.warning_message || "",
+            similarity_score: response.data.similarity_score || 0.0,
+            matched_clause: response.data.matched_clause || "",
+            warning_type: response.data.warning_type || "info",
+          };
+        } else {
+          newAnalysis[index] = {
+            risk_level: "low",
+            warning_message: "فشل تحليل البند",
+            similarity_score: 0.0,
+            matched_clause: "",
+            warning_type: "error",
+          };
+        }
+      // eslint-disable-next-line no-unused-vars
+      } catch (clauseError) {
+        newAnalysis[index] = {
+          risk_level: "low",
+          warning_message: "فشل الاتصال بالخادم",
+          similarity_score: 0.0,
+          matched_clause: "",
+          warning_type: "error",
         };
       }
-    } catch (error) {
-      console.error(`⚠️ تحليل البند ${index} فشل:`, error);
-      newAnalysis[index] = {
-        risk_level: "low",
-        warning_message: "فشل التحليل",
-        similarity_score: 0.0,
-        matched_clause: "",
-        warning_type: "error",
-      };
     }
-  }
 
-  return newAnalysis;
+    return apiResponse(true, newAnalysis);
+  } catch (error) {
+    const processedError = handleApiError(error, 'analyzeAllClauses');
+    return apiResponse(false, null, processedError);
+  }
 };
 
-// api/apiRequests.js
 export const saveContractToBackend = async (contractData, status = "draft") => {
   try {
-    // 1. التحقق من الصلاحية (اختياري إذا كان لديك interceptor)
-    const auth = JSON.parse(localStorage.getItem("auth"));
+    const auth = getStoredAuth();
     if (!auth?.token) {
       throw new Error("يجب تسجيل الدخول أولاً");
     }
 
-    // 2. إنشاء payload آمن
-    const payload = structuredClone({
+    const payload = {
       ...contractData,
       status,
-    });
+    };
 
-    // 3. إرسال الطلب
     const response = await api.post("/contracts/create/", payload, {
       headers: {
         Authorization: `Bearer ${auth.token}`,
@@ -529,43 +319,289 @@ export const saveContractToBackend = async (contractData, status = "draft") => {
       },
     });
 
-    // 4. 🔥 التحقق من وجود الـ id في الرد
     const responseData = response.data;
-    
-    if (!responseData) {
-      throw new Error("لم يرجع السيرفر أي بيانات");
-    }
-
-    // 🔍 البحث عن الـ id في هياكل مختلفة محتملة
     let contractId = null;
-    
+
     if (responseData.id) {
-      contractId = responseData.id; // الهيكل المباشر: { id: 123, ... }
+      contractId = responseData.id;
     } else if (responseData.contract?.id) {
-      contractId = responseData.contract.id; // الهيكل المتداخل: { contract: { id: 123, ... } }
+      contractId = responseData.contract.id;
     } else if (responseData.data?.id) {
-      contractId = responseData.data.id; // هيكل مع data: { data: { id: 123, ... } }
+      contractId = responseData.data.id;
     }
 
     if (!contractId) {
-      console.warn("⚠️ السيرفر أعاد بيانات بدون id:", responseData);
       throw new Error("لم يرجع السيرفر معرف العقد");
     }
 
-    // 5. 🔥 إرجاع الكامل + الـ id بشكل واضح
-    return {
+    return apiResponse(true, {
       ...responseData,
-      id: contractId, // تأكيد وجود id في المكان المتوقع
-    };
-
+      id: contractId,
+    });
   } catch (error) {
-    console.error("❌ فشل حفظ العقد:", error);
-    
-    // معالجة الأخطاء مع الحفاظ على الرسالة
-    if (error.response) {
-      // ... معالجة الأخطاء كما هي
-    }
-    
-    throw error; // 🔥 أعد Error للتعامل معه في المكون
+    const processedError = handleApiError(error, 'saveContractToBackend');
+    return apiResponse(false, null, processedError);
   }
 };
+
+export const signContract = async (contractId) => {
+  try {
+    const auth = getStoredAuth();
+    const token = auth?.token;
+
+    if (!token) {
+      throw new Error("يجب تسجيل الدخول أولاً");
+    }
+
+    const response = await api.post(
+      `/signatures/sign/`,
+      {
+        contract_id: contractId,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    return apiResponse(true, response.data);
+  } catch (error) {
+    const processedError = handleApiError(error, 'signContract');
+    return apiResponse(false, null, processedError);
+  }
+};
+
+export const updateContractStatus = async (contractId, status) => {
+  try {
+    const auth = getStoredAuth();
+    const token = auth?.token;
+
+    if (!token) {
+      throw new Error("يجب تسجيل الدخول أولاً");
+    }
+
+    let endpoint = "";
+    let method = "";
+
+    switch (status) {
+      case "signed":
+        endpoint = `/contracts/contracts/${contractId}/sign/`;
+        method = "POST";
+        break;
+      case "draft":
+        endpoint = `/contracts/contracts/${contractId}/save-draft/`;
+        method = "POST";
+        break;
+      default:
+        endpoint = `/contracts/contracts/${contractId}/update/`;
+        method = "PUT";
+    }
+
+    const response = await api({
+      method: method,
+      url: endpoint,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      data: method === "PUT" ? { status: status } : {},
+    });
+
+    return apiResponse(true, response.data);
+  } catch (error) {
+    const processedError = handleApiError(error, 'updateContractStatus');
+    return apiResponse(false, null, processedError);
+  }
+};
+
+export const verifySignature = async (contractId) => {
+  try {
+    const auth = getStoredAuth();
+    const token = auth?.token;
+
+    if (!token) {
+      throw new Error("يجب تسجيل الدخول أولاً");
+    }
+
+    const response = await api.get(`/signatures/verify/${contractId}/`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    return apiResponse(true, response.data);
+  } catch (error) {
+    const processedError = handleApiError(error, 'verifySignature');
+    return apiResponse(false, null, processedError);
+  }
+};
+
+export const changePasswordRequest = async (data) => {
+  try {
+    const auth = getStoredAuth();
+    const token = auth?.token;
+    
+    if (!token) {
+      return apiResponse(false, null, {
+        message: "يجب تسجيل الدخول أولاً",
+        code: "NO_TOKEN"
+      });
+    }
+
+    const res = await api.post('/users/change-password/', data);
+    
+    return apiResponse(true, res.data);
+    
+  } catch (error) {
+    const processedError = handleApiError(error, 'changePasswordRequest');
+    
+    if (error.response?.status === 400 && error.response?.data?.old_password) {
+      processedError.message = "كلمة المرور القديمة غير صحيحة";
+    }
+    
+    return apiResponse(false, null, processedError);
+  }
+};
+
+export const getAdminDailyStats = async () => {
+  try {
+    const response = await api.get("/analytics/daily/");
+    return apiResponse(true, response.data);
+  } catch (error) {
+    const processedError = handleApiError(error, 'getAdminDailyStats');
+    return apiResponse(false, null, processedError);
+  }
+};
+
+export const getAdminMonthlyStats = async () => {
+  try {
+    const response = await api.get("/analytics/monthly/");
+    return apiResponse(true, response.data);
+  } catch (error) {
+    const processedError = handleApiError(error, 'getAdminMonthlyStats');
+    return apiResponse(false, null, processedError);
+  }
+};
+
+export const getAdminGeneralStats = async () => {
+  try {
+    const response = await api.get("/analytics/general/");
+    return apiResponse(true, response.data);
+  } catch (error) {
+    const processedError = handleApiError(error, 'getAdminGeneralStats');
+    return apiResponse(false, null, processedError);
+  }
+};
+
+export const getUserTypes = async () => {
+  try {
+    const response = await api.get("/users/user-types/");
+    return apiResponse(true, response.data);
+  } catch (error) {
+    const processedError = handleApiError(error, 'getUserTypes');
+    return apiResponse(false, null, processedError);
+  }
+};
+
+export const checkAdminStatus = async () => {
+  try {
+    const response = await api.get("/users/admin-check/");
+    return apiResponse(true, response.data);
+  } catch (error) {
+    const processedError = handleApiError(error, 'checkAdminStatus');
+    return apiResponse(false, null, processedError);
+  }
+};
+
+export const createInvoice = async (contractId, amount) => {
+  try {
+    const res = await api.post("/reports/create/", {
+      contract_id: contractId,
+      amount: amount,
+    });
+
+    return {
+      success: true,
+      data: res.data,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error.response?.data?.error ||
+        error.response?.data?.message ||
+        "فشل إنشاء الفاتورة",
+    };
+  }
+};
+
+export const payInvoice = async (invoiceId) => {
+  try {
+    const res = await api.post(`/reports/${invoiceId}/pay/`);
+
+    return {
+      success: true,
+      data: res.data,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error.response?.data?.error ||
+        "فشل عملية الدفع",
+    };
+  }
+};
+
+export const getInvoice = async (invoiceId) => {
+  try {
+    const res = await api.get(`/reports/${invoiceId}/`);
+
+    return {
+      success: true,
+      data: res.data,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error.response?.data?.error ||
+        "تعذر جلب الفاتورة",
+    };
+  }
+};
+
+export const listInvoices = async () => {
+  try {
+    const res = await api.get("/reports/list/");
+
+    return {
+      success: true,
+      data: res.data.invoices,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error.response?.data?.error ||
+        "تعذر جلب الفواتير",
+    };
+  }
+};
+
+export function getUserIdFromToken() {
+  const storedAuth = localStorage.getItem("auth");
+  if (!storedAuth) return null;
+
+  try {
+    const authData = JSON.parse(storedAuth);
+    const token = authData.token;
+    if (!token) return null;
+
+    const payload = JSON.parse(atob(token.split(".")[1]));
+    return payload.user_id ?? payload.userId ?? null;
+  // eslint-disable-next-line no-unused-vars
+  } catch (e) {
+    return null;
+  }
+}

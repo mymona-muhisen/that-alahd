@@ -1,5 +1,4 @@
 import TemplatesModal from "../Templates/templateModal";
-import DraftsModal from "../Modals/draftsModal";
 
 export default function ModalController({
   modalState,
@@ -31,15 +30,6 @@ export default function ModalController({
           setModalState("edit");
         }}
         onCloseToList={() => setModalState("templates_list")}
-      />
-
-      <DraftsModal
-        open={modalState === "drafts"}
-        onClose={() => setModalState(null)}
-        onOpenDraft={(d) => {
-          setSelectedTemplate(d);
-          setModalState("edit");
-        }}
       />
     </>
   );

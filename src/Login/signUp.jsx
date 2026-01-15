@@ -1,8 +1,7 @@
-// src/Login/signUp.jsx
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { register as authRegister, getUserTypes } from "../api/apiRequests";
-import { useAuth } from "../Login/AuthStatus";
+import { useAuth } from "../api/AuthStatus";
 
 export default function SignUpPage() {
   const [form, setForm] = useState({
@@ -18,39 +17,39 @@ export default function SignUpPage() {
   const [generalError, setGeneralError] = useState("");
   const [loading, setLoading] = useState(false);
   const [userTypes, setUserTypes] = useState([]);
+  const [loadingTypes, setLoadingTypes] = useState(true);
 
   const navigate = useNavigate();
   const { login } = useAuth();
   const emailInputRef = useRef(null);
 
+  const defaultUserTypes = [
+    { value: "citizen", label: "مواطن" },
+    { value: "lawyer", label: "محامي" },
+    { value: "employee", label: "موظف" },
+  ];
+
   useEffect(() => {
     if (emailInputRef.current) emailInputRef.current.focus();
     loadUserTypes();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const loadUserTypes = async () => {
+    setLoadingTypes(true);
     try {
       const result = await getUserTypes();
-      if (result.success) {
-        setUserTypes(result.data);
+      
+      if (result && result.data && result.data.data && Array.isArray(result.data.data)) {
+        setUserTypes(result.data.data);
       } else {
-        setUserTypes([
-          {
-            value: "citizen",
-            label: "مواطن",
-          },
-          {
-            value: "lawyer",
-            label: "محامي",
-          },
-          {
-            value: "employee",
-            label: "موظف",
-          },
-        ]);
+        setUserTypes(defaultUserTypes);
       }
+    // eslint-disable-next-line no-unused-vars
     } catch (error) {
-      console.error("خطأ في جلب أنواع المستخدمين:", error);
+      setUserTypes(defaultUserTypes);
+    } finally {
+      setLoadingTypes(false);
     }
   };
 
@@ -131,23 +130,43 @@ export default function SignUpPage() {
 
     try {
       const result = await authRegister({
-        fullName: form.fullName,
+        full_name: form.fullName,
         email: form.email,
-        phone: form.phone.replace(/\s|-/g, ""),
+        phone_number: form.phone.replace(/\s|-/g, ""),
         password: form.password,
-        confirmPassword: form.confirmPassword,
-        userType: form.userType,
+        password2: form.confirmPassword,
+        user_type: form.userType,
       });
 
-      if (result.success) {
-        login(result.data.user);
-        navigate("/", { replace: true });
+      if (result && result.success) {
+        if (result.tokens) {
+          const { access, refresh } = result.tokens;
+          login({
+            user: result.user || result.data,
+            token: access,
+            refresh: refresh,
+          });
+          navigate("/", { replace: true });
+        } else if (result.data && result.data.tokens) {
+          const { access, refresh } = result.data.tokens;
+          login({
+            user: result.data.user || result.data,
+            token: access,
+            refresh: refresh,
+          });
+          navigate("/", { replace: true });
+        } else {
+          setGeneralError("لم يتم استلام بيانات الدخول من الخادم");
+        }
       } else {
-        // إذا الباك أرسل رسائل حقول
-        if (result.fieldErrors) {
-          setErrors(result.fieldErrors);
-        } else if (result.error) {
-          setGeneralError(result.error);
+        if (result && result.message) {
+          setGeneralError(result.message);
+        } else if (result && result.error) {
+          if (typeof result.error === 'object') {
+            setGeneralError(JSON.stringify(result.error));
+          } else {
+            setGeneralError(result.error);
+          }
         } else {
           setGeneralError("حدث خطأ أثناء إنشاء الحساب");
         }
@@ -155,22 +174,40 @@ export default function SignUpPage() {
     } catch (err) {
       if (err.response?.data) {
         const data = err.response.data;
-
-        const fieldErrors = {};
-        for (let key in data) {
-          if (Array.isArray(data[key])) {
-            fieldErrors[key] = data[key].join(" ");
-          } else {
-            fieldErrors[key] = data[key];
+        
+        if (typeof data === 'string') {
+          setGeneralError(data);
+        } else if (data.detail) {
+          setGeneralError(data.detail);
+        } else if (data.message) {
+          setGeneralError(data.message);
+        } else if (typeof data === 'object') {
+          const fieldErrors = {};
+          let hasFieldErrors = false;
+          
+          for (let key in data) {
+            if (Array.isArray(data[key])) {
+              fieldErrors[key] = data[key].join(" ");
+              hasFieldErrors = true;
+            } else if (typeof data[key] === 'string') {
+              fieldErrors[key] = data[key];
+              hasFieldErrors = true;
+            }
           }
-        }
-        setErrors(fieldErrors);
-
-        if (data.detail) setGeneralError(data.detail);
-        else if (!Object.keys(fieldErrors).length)
+          
+          if (hasFieldErrors) {
+            setErrors(fieldErrors);
+            setGeneralError("توجد أخطاء في البيانات المدخلة");
+          } else {
+            setGeneralError("بيانات التسجيل غير صحيحة");
+          }
+        } else {
           setGeneralError("حدث خطأ أثناء إنشاء الحساب");
+        }
+      } else if (err.message) {
+        setGeneralError(err.message);
       } else {
-        setGeneralError("حدث خطأ أثناء إنشاء الحساب");
+        setGeneralError("حدث خطأ في الاتصال بالخادم");
       }
     } finally {
       setLoading(false);
@@ -180,10 +217,7 @@ export default function SignUpPage() {
   const formatPhone = (value) => {
     const numbers = value.replace(/\D/g, "").substring(0, 10);
     if (numbers.length > 2)
-      return `09${numbers.substring(2, 5)} ${numbers.substring(
-        5,
-        8
-      )} ${numbers.substring(8)}`;
+      return `09${numbers.substring(2, 5)} ${numbers.substring(5, 8)} ${numbers.substring(8)}`;
     else return numbers;
   };
 
@@ -213,7 +247,6 @@ export default function SignUpPage() {
         )}
 
         <form onSubmit={handleSubmit} className="login-form">
-          {/* الاسم الكامل */}
           <div className="form-field">
             <label htmlFor="fullName">
               <i className="fas fa-user"></i> الاسم الكامل *
@@ -234,7 +267,6 @@ export default function SignUpPage() {
             )}
           </div>
 
-          {/* البريد الإلكتروني */}
           <div className="form-field">
             <label htmlFor="email">
               <i className="fas fa-envelope"></i> البريد الإلكتروني *
@@ -257,7 +289,6 @@ export default function SignUpPage() {
             )}
           </div>
 
-          {/* رقم الهاتف */}
           <div className="form-field">
             <label htmlFor="phone">
               <i className="fas fa-phone"></i> رقم الهاتف *
@@ -281,7 +312,6 @@ export default function SignUpPage() {
             )}
           </div>
 
-          {/* كلمة المرور */}
           <div className="form-field">
             <label htmlFor="password">
               <i className="fas fa-lock"></i> كلمة المرور *
@@ -302,7 +332,6 @@ export default function SignUpPage() {
             )}
           </div>
 
-          {/* تأكيد كلمة المرور */}
           <div className="form-field">
             <label htmlFor="confirmPassword">
               <i className="fas fa-lock"></i> تأكيد كلمة المرور *
@@ -313,49 +342,66 @@ export default function SignUpPage() {
               value={form.confirmPassword}
               onChange={(e) => updateField("confirmPassword", e.target.value)}
               placeholder="أعد إدخال كلمة المرور"
-              className={`login-input ${
-                errors.confirmPassword ? "input-error" : ""
-              }`}
+              className={`login-input ${errors.confirmPassword ? "input-error" : ""}`}
               disabled={loading}
             />
             {errors.confirmPassword && (
               <div className="field-error">
-                <i className="fas fa-exclamation-circle"></i>{" "}
-                {errors.confirmPassword}
+                <i className="fas fa-exclamation-circle"></i> {errors.confirmPassword}
               </div>
             )}
           </div>
 
-          {/* نوع المستخدم */}
           <div className="form-field user-type-selection">
-            <label>اختر نوع المستخدم: *</label>
-            {errors.userType && (
-              <div className="field-error">{errors.userType}</div>
-            )}
-            <div className="user-type-options">
-              {userTypes.map((type) => (
-                <label key={type.value} className="radio-label">
-                  <input
-                    type="radio"
-                    name="userType"
-                    value={type.value}
-                    checked={form.userType === type.value}
-                    onChange={(e) => updateField("userType", e.target.value)}
-                    disabled={loading}
-                  />
-                  <div className="radio-custom">
-                    <span>{type.label}</span>
-                    {type.description && <small>{type.description}</small>}
+            <label>
+              <i className="fas fa-user-tag"></i> اختر نوع المستخدم: *
+            </label>
+            
+            {loadingTypes ? (
+              <div className="loading-types" style={{ 
+                padding: "15px", 
+                textAlign: "center",
+                backgroundColor: "var(--color-gray-10)",
+                borderRadius: "8px",
+                marginTop: "10px"
+              }}>
+                <i className="fas fa-spinner fa-spin" style={{ marginRight: "8px" }}></i>
+                جاري تحميل أنواع المستخدمين...
+              </div>
+            ) : (
+              <>
+                {errors.userType && (
+                  <div className="field-error" style={{ marginTop: "5px" }}>
+                    <i className="fas fa-exclamation-circle"></i> {errors.userType}
                   </div>
-                </label>
-              ))}
-            </div>
+                )}
+                
+                <div className="user-type-options">
+                  {userTypes.map((type) => (
+                    <label key={type.value} className="radio-label">
+                      <input
+                        type="radio"
+                        name="userType"
+                        value={type.value}
+                        checked={form.userType === type.value}
+                        onChange={(e) => updateField("userType", e.target.value)}
+                        disabled={loading}
+                      />
+                      <div className="radio-custom">
+                        <span>{type.label}</span>
+                        {type.description && <small>{type.description}</small>}
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
 
           <button
             type="submit"
             className="btn btn--lg btn--secondary"
-            disabled={loading}
+            disabled={loading || loadingTypes}
             style={{ width: "100%", marginTop: "20px" }}
           >
             {loading ? (
@@ -373,6 +419,11 @@ export default function SignUpPage() {
         <div className="login-footer">
           <p>
             لديك حساب؟ <Link to="/login">سجل الدخول الآن</Link>
+          </p>
+          <p style={{ marginTop: "8px", fontSize: "0.85rem" }}>
+            بالتسجيل فإنك توافق على{" "}
+            <Link to="/terms" className="footer-link">الشروط والأحكام</Link> و{" "}
+            <Link to="/privacy" className="footer-link">سياسة الخصوصية</Link>
           </p>
         </div>
       </div>
