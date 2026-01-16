@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { register as authRegister, getUserTypes } from "../api/apiRequests";
-import { useAuth } from "../api/AuthStatus";
 
 export default function SignUpPage() {
   const [form, setForm] = useState({
@@ -20,7 +19,6 @@ export default function SignUpPage() {
   const [loadingTypes, setLoadingTypes] = useState(true);
 
   const navigate = useNavigate();
-  const { login } = useAuth();
   const emailInputRef = useRef(null);
 
   const defaultUserTypes = [
@@ -139,25 +137,8 @@ export default function SignUpPage() {
       });
 
       if (result && result.success) {
-        if (result.tokens) {
-          const { access, refresh } = result.tokens;
-          login({
-            user: result.user || result.data,
-            token: access,
-            refresh: refresh,
-          });
-          navigate("/", { replace: true });
-        } else if (result.data && result.data.tokens) {
-          const { access, refresh } = result.data.tokens;
-          login({
-            user: result.data.user || result.data,
-            token: access,
-            refresh: refresh,
-          });
-          navigate("/", { replace: true });
-        } else {
-          setGeneralError("لم يتم استلام بيانات الدخول من الخادم");
-        }
+          navigate("/login", { replace: true });
+
       } else {
         if (result && result.message) {
           setGeneralError(result.message);

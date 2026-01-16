@@ -4,7 +4,8 @@ import {
   getProfileRequest,
   getUserContracts,
   deleteContract,
-  listInvoices
+  listInvoices,
+  getMySignature,
 } from "../api/apiRequests";
 import ProfileAnalytics from "../charts/ProfileAnalytics";
 import InvoiceDetailsModal from "../Modals/InvoiceDetailsModal";
@@ -33,6 +34,12 @@ export default function ProfilePage() {
     financial: null,
     activity: null
   });
+const [userSignature, setUserSignature] = useState({ 
+    display_name: "",
+    public_key: "",
+    created_at: "",
+    hasSignature: false,
+  });
 
   const [userInvoices, setUserInvoices] = useState([]);
   const [activeTab, setActiveTab] = useState("profile");
@@ -57,7 +64,8 @@ export default function ProfilePage() {
     try {
       await Promise.all([
         loadUserProfile(),
-        loadUserContracts()
+        loadUserContracts(),
+              loadUserSignature() 
       ]);
     } finally {
       setIsLoading(false);
@@ -145,6 +153,33 @@ export default function ProfilePage() {
     }
   };
 
+    const loadUserSignature = async () => {
+    setIsLoading(true);
+    try {
+      const response = await getMySignature();
+      if (response.success) {
+        setUserSignature({
+          display_name: response.data.display_name || userProfile.fullName,
+          public_key: response.data.public_key || "",
+          created_at: response.data.created_at || new Date().toISOString(),
+          hasSignature: true,
+        });
+      } else if (response.error?.code === "NO_SIGNATURE") {
+
+        setUserSignature({
+          display_name: userProfile.fullName,
+          public_key: "",
+          created_at: "",
+          hasSignature: false,
+        });
+      }
+    } catch (error) {
+      console.error("Error loading signature:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleViewContract = (contract) => {
     setSelectedContract({
       ...contract,
@@ -154,6 +189,7 @@ export default function ProfilePage() {
     });
   };
 
+  
   const handleEditDraft = (draft) => {
     setEditingDraft({
       ...draft,
@@ -240,6 +276,138 @@ export default function ProfilePage() {
                       <p>{userProfile.phone}</p>
                     </div>
                   </div>
+                </div>
+                                <div className="signature-section" style={{
+                  marginTop: '30px',
+                  padding: '20px',
+                  background: '#f8f9fa',
+                  borderRadius: '10px',
+                  border: '1px solid #e9ecef'
+                }}>
+                  <h3 style={{ 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    gap: '10px',
+                    color: '#1e3c72',
+                    marginBottom: '15px'
+                  }}>
+                    <i className="fas fa-signature"></i>
+                    التوقيع الرقمي
+                  </h3>
+                  
+                  {isLoading ? (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <i className="fas fa-spinner fa-spin"></i>
+                      <p>جاري تحميل معلومات التوقيع...</p>
+                    </div>
+                  ) : userSignature.hasSignature ? (
+                    <div className="signature-details">
+                      <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+                        <div className="signature-info">
+                          <div style={{ 
+                            display: 'flex', 
+                            alignItems: 'center', 
+                            gap: '8px',
+                            marginBottom: '8px'
+                          }}>
+                            <i className="fas fa-user-check" style={{ color: '#27ae60' }}></i>
+                            <strong>اسم الظهور:</strong>
+                            <span>{userSignature.display_name}</span>
+                          </div>
+                          
+                          <div style={{ 
+                            display: 'flex', 
+                            alignItems: 'center', 
+                            gap: '8px',
+                            marginBottom: '8px'
+                          }}>
+                            <i className="fas fa-key" style={{ color: '#1e3c72' }}></i>
+                            <strong>المفتاح العام:</strong>
+                            <span style={{
+                              fontFamily: 'monospace',
+                              fontSize: '0.9rem',
+                              background: '#fff',
+                              padding: '4px 8px',
+                              borderRadius: '4px',
+                              border: '1px solid #ddd'
+                            }}>
+                              {userSignature.public_key}
+                            </span>
+                          </div>
+                          
+                          <div style={{ 
+                            display: 'flex', 
+                            alignItems: 'center', 
+                            gap: '8px'
+                          }}>
+                            <i className="fas fa-calendar-check" style={{ color: '#e74c3c' }}></i>
+                            <strong>تم الإنشاء:</strong>
+                            <span>
+                              {new Date(userSignature.created_at).toLocaleDateString('ar-SA', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric'
+                              })}
+                            </span>
+                          </div>
+                        </div>
+                        
+                        <div className="signature-status" style={{
+                          padding: '10px 15px',
+                          background: '#d4edda',
+                          color: '#155724',
+                          borderRadius: '6px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px'
+                        }}>
+                          <i className="fas fa-check-circle"></i>
+                          <span>التوقيع نشط وجاهز للاستخدام</span>
+                        </div>
+                      </div>
+                      
+                      <div style={{ 
+                        marginTop: '15px',
+                        fontSize: '0.9rem',
+                        color: '#666',
+                        background: '#fff',
+                        padding: '10px',
+                        borderRadius: '6px',
+                        border: '1px dashed #ddd'
+                      }}>
+                        <i className="fas fa-info-circle" style={{ marginLeft: '8px' }}></i>
+                        هذا التوقيع رقمي مشفر ومتاح تلقائياً عند توقيع العقود
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="no-signature" style={{
+                      textAlign: 'center',
+                      padding: '20px',
+                      background: '#fff',
+                      borderRadius: '8px',
+                      border: '2px dashed #ddd'
+                    }}>
+                      <i className="fas fa-signature" style={{
+                        fontSize: '3rem',
+                        color: '#adb5bd',
+                        marginBottom: '15px'
+                      }}></i>
+                      <h4 style={{ color: '#6c757d', marginBottom: '10px' }}>
+                        ليس لديك توقيع رقمي
+                      </h4>
+                      <p style={{ color: '#868e96', marginBottom: '15px' }}>
+                        سيتم إنشاء توقيع رقمي لك تلقائياً عند توقيع أول عقد
+                      </p>
+                      <button 
+                        className="btn btn--primary"
+                        onClick={() => navigate("/createContract")}
+                        style={{ marginTop: '10px' }}
+                      >
+                        <i className="fas fa-plus" style={{ marginLeft: '8px' }}></i>
+                        إنشاء أول عقد وتوقيعه
+                      </button>
+                    </div>
+                  )}
                 </div>
                 <div className="profile-actions">
                   <button className="btn btn--secondary" onClick={() => navigate("/change-password")}>

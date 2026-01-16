@@ -16,19 +16,16 @@ export default function CheckoutPage() {
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
+    if(currentInvoice?.status === "paid"){
+      navigate("/profile", {replace : true})
+    }
+    
+  }, [currentInvoice, navigate]);
+
+    useEffect(() => {
     if (contract && receivedInvoice) {
       setCurrentInvoice(receivedInvoice);
       return;
-    }
-
-    if (contract && !receivedInvoice) {
-      setCurrentInvoice({
-        id: `temp-${Date.now()}`,
-        contract_id: contract.id,
-        amount: contract.amount || 10.0,
-        status: "pending",
-        is_temp: true,
-      });
     }
   }, [contract, receivedInvoice]);
 

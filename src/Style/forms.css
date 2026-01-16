@@ -311,12 +311,12 @@ select:focus {
   
   .login-input,
   .payment-input {
-    padding: var(--space-4); /* 0.75rem */
-    font-size: var(--text-base); /* 14px */
+    padding: var(--space-4); 
+    font-size: var(--text-base); 
   }
   
   .radio-custom {
-    padding: var(--space-4) var(--space-6); /* 10px 12px */
+    padding: var(--space-4) var(--space-6); 
   }
   
   .clauses-field {
@@ -326,20 +326,23 @@ select:focus {
   
   .clauses-numbers {
     text-align: right;
-    margin-bottom: var(--space-2); /* 4px */
+    margin-bottom: var(--space-2); 
   }
 }
 
 @media (max-width: 768px) {
   .contract-form {
-    padding: var(--space-6); /* 15px */
+    padding: var(--space-6); 
   }
   
   .contract-form-items {
-    padding: var(--space-6); /* 16px */
+    padding: var(--space-6); 
   }
   
   .user-type-options {
-    gap: var(--space-3); /* 6px */
+    gap: var(--space-3); 
   }
+}
+.alert-content{
+  background-color: white;
 }

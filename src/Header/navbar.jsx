@@ -4,10 +4,9 @@ import { useState, useRef, useEffect } from "react";
 
 export default function Navbar() {
   const navigate = useNavigate();
-  const { authState, logout } = useAuth();
+const { user, logout } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
-  const user = authState?.user || null;
 
 
 const isAdmin = Boolean(
@@ -16,12 +15,6 @@ const isAdmin = Boolean(
   user?.is_admin === true
 );
 
-
-console.log("=== تحقق من صلاحيات الأدمن ===");
-console.log("المستخدم:", user?.full_name);
-console.log("is_staff:", user?.is_staff, "(نوع:", typeof user?.is_staff, ")");
-console.log("is_superuser:", user?.is_superuser, "(نوع:", typeof user?.is_superuser, ")");
-console.log("هل هو أدمن؟", isAdmin);
 
   const handleLogout = async () => {
     await logout();
@@ -66,18 +59,6 @@ const getRoleArabic = () => {
     const name = user?.full_name || "مستخدم";
     return name.charAt(0);
   };
-  // بعد const user = authState.user;
-  console.log("=== بيانات المستخدم في النافبار ===");
-  console.log("المستخدم كامل:", user);
-  console.log("is_staff:", user?.is_staff, "نوع:", typeof user?.is_staff);
-  console.log(
-    "is_superuser:",
-    user?.is_superuser,
-    "نوع:",
-    typeof user?.is_superuser
-  );
-  console.log("user_type:", user?.user_type);
-  console.log("هل هو أدمن؟", isAdmin);
   return (
     <nav className="navbar">
       {/* ===== Logo ===== */}

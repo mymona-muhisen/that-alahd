@@ -49,105 +49,43 @@ export default function LoginPage() {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setGeneralError("");
+  e.preventDefault();
+  setGeneralError("");
 
-    if (!validateForm()) {
-      setGeneralError("توجد أخطاء في النموذج");
+  if (!validateForm()) return;
+
+  setLoading(true);
+
+  try {
+    const result = await loginRequest(form.email, form.password);
+
+    if (!result.success) {
+      setGeneralError(result.error?.message || "فشل تسجيل الدخول");
       return;
     }
 
-    setLoading(true);
+    const { access, refresh, user } = result.data;
 
-    try {
-      const result = await loginRequest(form.email, form.password);
-
-      if (!result || !result.success) {
-        const errorMsg = result?.error?.message || 
-                        result?.message || 
-                        result?.error || 
-                        "فشل تسجيل الدخول";
-        setGeneralError(errorMsg);
-        return;
-      }
-
-      let accessToken = null;
-      let refreshToken = null;
-      let userData = null;
-      
-      if (result.data?.access) {
-        accessToken = result.data.access;
-        refreshToken = result.data.refresh;
-        userData = result.data.user;
-      } else if (result.data?.data?.tokens?.access) {
-        accessToken = result.data.data.tokens.access;
-        refreshToken = result.data.data.tokens.refresh;
-        userData = result.data.data.user;
-      } else if (result.data?.data?.access) {
-        accessToken = result.data.data.access;
-        refreshToken = result.data.data.refresh;
-        userData = result.data.data.user;
-      } else if (result.data?.tokens?.access) {
-        accessToken = result.data.tokens.access;
-        refreshToken = result.data.tokens.refresh;
-        userData = result.data.user;
-      } else if (result.tokens?.access) {
-        accessToken = result.tokens.access;
-        refreshToken = result.tokens.refresh;
-        userData = result.user;
-      } else if (result.access) {
-        accessToken = result.access;
-        refreshToken = result.refresh;
-        userData = result.user || result.data;
-      }
-      
-      if (!accessToken) {
-        setGeneralError("لم يتم استلام بيانات الدخول من الخادم");
-        return;
-      }
-
-      login({
-        user: userData || { email: form.email },
-        token: accessToken,
-        refresh: refreshToken,
-      });
-
-      navigate("/", { replace: true });
-      
-    } catch (error) {
-      let errorMessage = "حدث خطأ أثناء تسجيل الدخول";
-      
-      if (error.response?.data) {
-        const data = error.response.data;
-        
-        if (data.detail) {
-          errorMessage = data.detail;
-        } else if (data.non_field_errors) {
-          errorMessage = Array.isArray(data.non_field_errors) 
-            ? data.non_field_errors.join(" ")
-            : data.non_field_errors;
-        } else if (data.error) {
-          errorMessage = typeof data.error === 'object' 
-            ? JSON.stringify(data.error)
-            : data.error;
-        } else if (typeof data === 'string') {
-          errorMessage = data;
-        } else if (data.message) {
-          errorMessage = data.message;
-        }
-      } else if (error.message) {
-        errorMessage = error.message;
-      } else if (error.error) {
-        errorMessage = typeof error.error === 'object'
-          ? JSON.stringify(error.error)
-          : error.error;
-      }
-      
-      setGeneralError(errorMessage);
-    } finally {
-      setLoading(false);
+    if (!access || !user) {
+      setGeneralError("بيانات الدخول غير مكتملة من الخادم");
+      return;
     }
-  };
+
+    login({
+      user,
+      token: access,
+      refresh,
+    });
+
+    navigate("/", { replace: true });
+
+  } catch {
+    setGeneralError("حدث خطأ غير متوقع");
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <div className="login-container">

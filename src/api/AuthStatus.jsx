@@ -1,165 +1,180 @@
-import { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { getStoredAuth, clearAuthStorage } from "../api/apiRequests";
 import { setAuthToken } from "../api/axios";
 import { logoutRequest } from "../api/apiRequests";
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const AuthStatus = createContext(null);
+export const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-  const [authState, setAuthState] = useState({
-    isAuthenticated: false,
+  const [auth, setAuth] = useState({
     user: null,
-    loading: true,
+    token: null,
+    refresh: null,
+    loading: true
   });
 
-  const refreshAccessToken = useCallback(async () => {
-    try {
-      const auth = getStoredAuth();
-      if (!auth?.refresh) {
-        throw new Error('لا يوجد refresh token');
-      }
+  useEffect(() => {
+    initAuth();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
+  useEffect(() => {
+    if (!auth.token) return;
+    startAutoRefresh();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [auth.token]);
+
+
+  const initAuth = async () => {
+    const stored = getStoredAuth();
+    
+    if (!stored?.token) {
+      setAuth({ user: null, token: null, refresh: null, loading: false });
+      return;
+    }
+
+    if (isTokenExpired(stored.token)) {
+      try {
+        await refreshToken(stored.refresh);
+      } catch {
+        clearAll();
+      }
+    } else {
+      setAuthToken(stored.token);
+      setAuth({ 
+        user: stored.user, 
+        token: stored.token, 
+        refresh: stored.refresh, 
+        loading: false 
+      });
+    }
+  };
+
+  const refreshToken = async (refreshToken) => {
+    try {
       const response = await fetch(
         `${import.meta.env.VITE_API_BASE_URL}/users/token/refresh/`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ refresh: auth.refresh })
+          body: JSON.stringify({ refresh: refreshToken })
         }
       );
 
-      if (!response.ok) {
-        throw new Error('فشل في refresh token');
-      }
-
-      const data = await response.json();
-      const newAccessToken = data.access;
-
-      const updatedAuth = { ...auth, token: newAccessToken };
-      localStorage.setItem('auth', JSON.stringify(updatedAuth));
-      setAuthToken(newAccessToken);
-
-      return newAccessToken;
+      if (!response.ok) throw new Error('فشل التجديد');
+      
+      const { access } = await response.json();
+      
+      const updated = { ...getStoredAuth(), token: access };
+      localStorage.setItem('auth', JSON.stringify(updated));
+      setAuthToken(access);
+      
+      setAuth(prev => ({ ...prev, token: access }));
+      return access;
+      
     } catch (error) {
-      console.error('Refresh token failed:', error);
-      logout();
+      clearAll();
       throw error;
     }
-  }, []);
+  };
+  const syncUserProfile = async () => {
+  try {
+    const res = await fetch(
+      `${import.meta.env.VITE_API_BASE_URL}/users/profile/`,
+      {
+        headers: {
+          Authorization: `Bearer ${getStoredAuth()?.token}`,
+        },
+      }
+    );
 
-  useEffect(() => {
-    if (!authState.isAuthenticated) return;
+    if (!res.ok) throw new Error();
 
-    const refreshInterval = setInterval(async () => {
+    const user = await res.json();
+
+    const updated = {
+      ...getStoredAuth(),
+      user,
+    };
+
+    localStorage.setItem("auth", JSON.stringify(updated));
+
+    setAuth(prev => ({
+      ...prev,
+      user,
+      loading: false,
+    }));
+  } catch {
+    clearAll();
+  }
+};
+
+
+  const startAutoRefresh = () => {
+    const interval = setInterval(async () => {
       try {
-        await refreshAccessToken();
-      // eslint-disable-next-line no-unused-vars
-      } catch (error) {
-        console.log('Auto-refresh failed, logging out');
+        await refreshToken(auth.refresh);
+      } catch {
+        clearAll();
       }
     }, 55 * 60 * 1000); 
+    
+    return () => clearInterval(interval);
+  };
 
-    return () => clearInterval(refreshInterval);
-  }, [authState.isAuthenticated, refreshAccessToken]);
-
-  useEffect(() => {
-    const storedAuth = getStoredAuth();
-
-    if (storedAuth?.token && storedAuth?.user) {
-      const isTokenExpired = () => {
-        try {
-          const payload = JSON.parse(atob(storedAuth.token.split('.')[1]));
-          const expirationTime = payload.exp * 1000; // تحويل إلى ميلي ثانية
-          return Date.now() >= expirationTime;
-        } catch {
-          return true;
-        }
-      };
-
-      if (isTokenExpired()) {
-        refreshAccessToken()
-          .then(newToken => {
-            setAuthToken(newToken);
-            setAuthState({
-              isAuthenticated: true,
-              user: storedAuth.user,
-              loading: false,
-            });
-          })
-          .catch(() => {
-            clearAuthStorage();
-            setAuthState({
-              isAuthenticated: false,
-              user: null,
-              loading: false,
-            });
-          });
-      } else {
-        setAuthToken(storedAuth.token);
-        setAuthState({
-          isAuthenticated: true,
-          user: storedAuth.user,
-          loading: false,
-        });
-      }
-    } else {
-      setAuthState({
-        isAuthenticated: false,
-        user: null,
-        loading: false,
-      });
+  const isTokenExpired = (token) => {
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      return Date.now() >= payload.exp * 1000;
+    } catch {
+      return true;
     }
-  }, [refreshAccessToken]);
+  };
 
   const login = ({ user, token, refresh }) => {
     localStorage.setItem("auth", JSON.stringify({ user, token, refresh }));
     setAuthToken(token);
-    
-    setAuthState({
-      isAuthenticated: true,
-      user,
-      loading: false,
-    });
+    setAuth({ user, token, refresh, loading: false });
   };
 
   const logout = async () => {
     try {
-      const auth = getStoredAuth();
-      if (auth?.refresh) {
-        await logoutRequest(auth.refresh);
-      }
+      if (auth.refresh) await logoutRequest(auth.refresh);
     } catch (err) {
       console.error('Logout error:', err);
     } finally {
-      clearAuthStorage();
-      setAuthToken(null);
-      
-      setAuthState({
-        isAuthenticated: false,
-        user: null,
-        loading: false,
-      });
+      clearAll();
     }
   };
 
+  const clearAll = () => {
+    clearAuthStorage();
+    setAuthToken(null);
+    setAuth({ user: null, token: null, refresh: null, loading: false });
+  };
+
+
+  const value = {
+    user: auth.user,
+    token: auth.token,
+    loading: auth.loading,
+    isAuthenticated: !!auth.token,
+    login,
+    logout,
+    refreshToken: () => refreshToken(auth.refresh)
+  };
+
   return (
-    <AuthStatus.Provider value={{ 
-      authState, 
-      login, 
-      logout,
-      refreshAccessToken  
-    }}>
+    <AuthContext.Provider value={value}>
       {children}
-    </AuthStatus.Provider>
+    </AuthContext.Provider>
   );
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
-export function useAuth() {
-  const context = useContext(AuthStatus);
-  if (!context) {
-    throw new Error("useAuth must be used within AuthProvider");
-  }
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) throw new Error("يجب استخدام useAuth داخل AuthProvider");
   return context;
-}
+};

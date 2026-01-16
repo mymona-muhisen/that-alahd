@@ -19,14 +19,14 @@ import ContractList from "./Contracts/contractList";
 import CheckoutPage from "./paymentPage/checkoutPage";
 import LoginPage from "./Login/login";
 import SignUpPage from "./Login/signUp";
-import ProfilePage from "./userProfile/profilePage";
 import { useAuth } from "./api/AuthStatus";
-import AdminDashboard from "./admin/AdminDashboard"
+import ProfilePage from "./userProfile/profilePage";
+import AdminDashboard from "./admin/AdminDashboard";
 import Gother from "./homePage/gother";
 import { ProtectedRoute, AuthRoute, AdminRoute } from "./routeGuards";
-// App 
+
 export default function App() {
-  const { authState } = useAuth();
+  const { isAuthenticated, loading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -39,15 +39,15 @@ export default function App() {
   const isAuthPage = authPaths.includes(location.pathname);
 
   useEffect(() => {
-    if (!authState.isAuthenticated) {
+    if (!isAuthenticated) {
       const protectedPaths = ["/createContract", "/checkout", "/profile"];
       if (protectedPaths.includes(location.pathname)) {
         navigate("/login", { replace: true });
       }
     }
-  }, [authState.isAuthenticated, location.pathname, navigate]);
+  }, [isAuthenticated, location.pathname, navigate]);
 
-  if (authState.loading) {
+  if (loading) {
     return (
       <div style={{ padding: 40, textAlign: "center" }}>
         جارٍ تحميل التطبيق...
@@ -57,7 +57,7 @@ export default function App() {
 
   return (
     <div className="App">
-      {!isAuthPage && authState.isAuthenticated && (
+      {!isAuthPage && isAuthenticated && (
         <Navbar />
       )}
 

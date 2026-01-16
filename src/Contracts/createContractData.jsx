@@ -1,4 +1,12 @@
 export const createContractData = [
+ {
+    id: "dangerous-examples",
+    iconClass: "fas fa-exclamation-triangle",
+    title: "الأمثلة الخطرة",
+    desc: "تعرف على البنود الخطرة الشائعة في العقود وتجنب المخاطر",
+    text: "عرض الأمثلة",
+  },
+
   {
     id: "template",
     iconClass: "fa-solid fa-box-archive",

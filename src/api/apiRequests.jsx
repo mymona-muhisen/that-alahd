@@ -112,16 +112,6 @@ export const getUserContracts = async (status = null) => {
   }
 };
 
-export const getContractDetail = async (contractId) => {
-  try {
-    const res = await api.get(`/contracts/contracts/${contractId}/`);
-    return apiResponse(true, res.data.data || res.data);
-  } catch (error) {
-    const processedError = handleApiError(error, 'getContractDetail');
-    return apiResponse(false, null, processedError);
-  }
-};
-
 export const createContract = async (contractData) => {
   try {
     const res = await api.post("/contracts/create/", contractData);
@@ -191,22 +181,8 @@ export const getSignedContracts = async () => {
   return await getUserContracts("signed");
 };
 
-export const getUnsignedContracts = async () => {
-  return await getUserContracts("pending");
-};
-
 export const getDrafts = async () => {
   return await getUserContracts("draft");
-};
-
-export const updateUserProfile = async (profileData) => {
-  try {
-    const res = await api.put("/users/profile/update/", profileData);
-    return apiResponse(true, res.data.data || res.data);
-  } catch (error) {
-    const processedError = handleApiError(error, 'updateUserProfile');
-    return apiResponse(false, null, processedError);
-  }
 };
 
 export const getUserDailyReport = async () => {
@@ -343,7 +319,48 @@ export const saveContractToBackend = async (contractData, status = "draft") => {
     return apiResponse(false, null, processedError);
   }
 };
+export const getMySignature = async () => {
+  try {
+    const auth = getStoredAuth();
+    const token = auth?.token;
 
+    if (!token) {
+      return apiResponse(false, null, {
+        message: "يجب تسجيل الدخول أولاً",
+        code: "NO_TOKEN"
+      });
+    }
+
+    const response = await api.get('/signatures/my-signature/', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    console.log('Signature API Response:', response.data);
+    
+    const signatureData = response.data;
+    
+    return apiResponse(true, {
+      display_name: signatureData.display_name || "",
+      public_key: signatureData.public_key || "",
+      created_at: signatureData.created_at || new Date().toISOString(),
+      rawData: signatureData, 
+    });
+    
+  } catch (error) {
+    console.error('getMySignature error details:', error.response || error);
+    
+    const processedError = handleApiError(error, 'getMySignature');
+    
+    if (error.response?.status === 404) {
+      processedError.message = "ليس لديك توقيع مسجل";
+      processedError.code = "NO_SIGNATURE";
+    }
+    
+    return apiResponse(false, null, processedError);
+  }
+};
 export const signContract = async (contractId) => {
   try {
     const auth = getStoredAuth();
@@ -410,28 +427,6 @@ export const updateContractStatus = async (contractId, status) => {
     return apiResponse(true, response.data);
   } catch (error) {
     const processedError = handleApiError(error, 'updateContractStatus');
-    return apiResponse(false, null, processedError);
-  }
-};
-
-export const verifySignature = async (contractId) => {
-  try {
-    const auth = getStoredAuth();
-    const token = auth?.token;
-
-    if (!token) {
-      throw new Error("يجب تسجيل الدخول أولاً");
-    }
-
-    const response = await api.get(`/signatures/verify/${contractId}/`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-
-    return apiResponse(true, response.data);
-  } catch (error) {
-    const processedError = handleApiError(error, 'verifySignature');
     return apiResponse(false, null, processedError);
   }
 };
@@ -503,15 +498,6 @@ export const getUserTypes = async () => {
   }
 };
 
-export const checkAdminStatus = async () => {
-  try {
-    const response = await api.get("/users/admin-check/");
-    return apiResponse(true, response.data);
-  } catch (error) {
-    const processedError = handleApiError(error, 'checkAdminStatus');
-    return apiResponse(false, null, processedError);
-  }
-};
 
 export const createInvoice = async (contractId, amount) => {
   try {
@@ -535,42 +521,6 @@ export const createInvoice = async (contractId, amount) => {
   }
 };
 
-export const payInvoice = async (invoiceId) => {
-  try {
-    const res = await api.post(`/reports/${invoiceId}/pay/`);
-
-    return {
-      success: true,
-      data: res.data,
-    };
-  } catch (error) {
-    return {
-      success: false,
-      error:
-        error.response?.data?.error ||
-        "فشل عملية الدفع",
-    };
-  }
-};
-
-export const getInvoice = async (invoiceId) => {
-  try {
-    const res = await api.get(`/reports/${invoiceId}/`);
-
-    return {
-      success: true,
-      data: res.data,
-    };
-  } catch (error) {
-    return {
-      success: false,
-      error:
-        error.response?.data?.error ||
-        "تعذر جلب الفاتورة",
-    };
-  }
-};
-
 export const listInvoices = async () => {
   try {
     const res = await api.get("/reports/list/");
@@ -589,19 +539,3 @@ export const listInvoices = async () => {
   }
 };
 
-export function getUserIdFromToken() {
-  const storedAuth = localStorage.getItem("auth");
-  if (!storedAuth) return null;
-
-  try {
-    const authData = JSON.parse(storedAuth);
-    const token = authData.token;
-    if (!token) return null;
-
-    const payload = JSON.parse(atob(token.split(".")[1]));
-    return payload.user_id ?? payload.userId ?? null;
-  // eslint-disable-next-line no-unused-vars
-  } catch (e) {
-    return null;
-  }
-}
