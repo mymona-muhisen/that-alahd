@@ -5,35 +5,45 @@ import { successPayment } from "../api/apiRequests";
 export default function PaymentSuccess() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
-  const [message, setMessage] = useState(null);
-  const [status, setStatus] = useState("loading");
+
+  const [status, setStatus] = useState("loading"); // loading | success | failed | error
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
     const sessionId = params.get("session_id");
 
     if (!sessionId) {
       setStatus("error");
-      setMessage("لا يوجد معرف للجلسة");
+      setMessage("معرّف جلسة الدفع غير موجود");
       return;
     }
 
     successPayment(sessionId)
       .then((res) => {
-        if (res.success) {
-          setStatus(res.data.success ? "success" : "failed");
-          setMessage(res.data.message);
-        } else {
+        if (!res.success) {
           setStatus("error");
-          setMessage(res.error?.message ||
-                    res.error?.detail ||
-                    res.error ||
-                    "خطأ في الدفع");
+          setMessage(
+            res.error?.message ||
+            res.error?.detail ||
+            "فشل التحقق من الدفع"
+          );
+          return;
+        }
+
+        if (res.data?.success) {
+          setStatus("success");
+          setMessage(res.data.message || "تم الدفع بنجاح");
+        } else {
+          setStatus("failed");
+          setMessage(
+            res.data?.message ||
+            "لم يكتمل الدفع"
+          );
         }
       })
-      // eslint-disable-next-line no-unused-vars
-      .catch((error) => {
+      .catch(() => {
         setStatus("error");
-        setMessage("حدث خطأ في التحقق من الدفع");
+        setMessage("حدث خطأ أثناء الاتصال بالخادم");
       });
   }, [params]);
 
@@ -42,17 +52,20 @@ export default function PaymentSuccess() {
       {status === "loading" && (
         <div className="loading-state">
           <i className="fa-solid fa-spinner fa-spin fa-2x"></i>
-          <p>جاري التحقق من الدفع...</p>
+          <p>جاري التحقق من حالة الدفع...</p>
         </div>
       )}
 
       {status === "success" && (
         <div className="success-state">
-          <i className="fa-solid fa-circle-check fa-3x" style={{ color: "green" }}></i>
-          <h3>{message || "تم الدفع بنجاح!"}</h3>
-          <p>سيتم توجيهك إلى صفحة العقد خلال لحظات...</p>
-          <button 
-            className="btn btn--primary" 
+          <i
+            className="fa-solid fa-circle-check fa-3x"
+            style={{ color: "green" }}
+          ></i>
+          <h3>{message}</h3>
+          <p>تم تأكيد الدفع بنجاح.</p>
+          <button
+            className="btn btn--primary"
             onClick={() => navigate("/contracts")}
           >
             عرض العقود
@@ -62,20 +75,25 @@ export default function PaymentSuccess() {
 
       {(status === "failed" || status === "error") && (
         <div className="error-state">
-          <i className="fa-solid fa-circle-exclamation fa-3x" style={{ color: "red" }}></i>
-          <h3>{message || "حدث خطأ أثناء الدفع"}</h3>
-          <button 
-            className="btn btn--secondary" 
-            onClick={() => navigate("/checkout")}
-          >
-            العودة لمحاولة أخرى
-          </button>
-          <button 
-            className="btn btn--outline" 
-            onClick={() => navigate("/")}
-          >
-            العودة للرئيسية
-          </button>
+          <i
+            className="fa-solid fa-circle-exclamation fa-3x"
+            style={{ color: "red" }}
+          ></i>
+          <h3>{message}</h3>
+          <div className="actions">
+            <button
+              className="btn btn--secondary"
+              onClick={() => navigate("/checkout")}
+            >
+              المحاولة مرة أخرى
+            </button>
+            <button
+              className="btn btn--outline"
+              onClick={() => navigate("/")}
+            >
+              العودة للرئيسية
+            </button>
+          </div>
         </div>
       )}
     </div>

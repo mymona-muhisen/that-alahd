@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Elements } from "@stripe/react-stripe-js";
 import CheckoutForm from "./checkoutForm";
-import { stripePromise } from "../paymentPage/stripe";
 
 export default function CheckoutPage() {
   const location = useLocation();
@@ -148,13 +146,12 @@ export default function CheckoutPage() {
             )}
 
             {!paymentStatus && (
-              <Elements stripe={stripePromise}>
-                <CheckoutForm
-                  contract={contract}
-                  invoice={currentInvoice}
-                  onPaymentError={handlePaymentError}
-                />
-              </Elements>
+              <CheckoutForm
+  contract={contract}
+  invoice={currentInvoice}
+  onPaymentError={handlePaymentError}
+/>
+
             )}
           </div>
         </main>

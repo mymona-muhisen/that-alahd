@@ -1,9 +1,7 @@
 import { useState } from "react";
-import { useStripe } from "@stripe/react-stripe-js";
 import { initiatePayment } from "../api/apiRequests";
 
 export default function CheckoutForm({ contract, invoice, onPaymentError }) {
-  const stripe = useStripe();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -13,10 +11,6 @@ export default function CheckoutForm({ contract, invoice, onPaymentError }) {
     setError(null);
 
     try {
-      if (!stripe) {
-        throw new Error("Stripe غير جاهز بعد");
-      }
-
       if (!contract?.id) {
         throw new Error("بيانات العقد غير مكتملة");
       }
@@ -24,36 +18,29 @@ export default function CheckoutForm({ contract, invoice, onPaymentError }) {
       const res = await initiatePayment(invoice?.id || contract.id);
 
       if (!res.success) {
-        const message = res.error?.message ||
-                      res.error?.detail ||
-                      res.error ||
-                      "فشل إنشاء جلسة الدفع من الخادم";
-        setError(message);
-        if (onPaymentError) onPaymentError(message);
-        return;
+        throw new Error(
+          res.error?.message ||
+          res.error?.detail ||
+          "فشل إنشاء جلسة الدفع"
+        );
       }
 
-      const sessionId = res.data?.session_id || 
-                       res.data?.stripe_session_id;
+      const checkoutUrl = res.data?.checkoutUrl;
 
-      if (!sessionId) {
-        throw new Error("لم يتم استلام session_id من الخادم");
+      if (!checkoutUrl) {
+        throw new Error("لم يتم استلام رابط الدفع من الخادم");
       }
 
-      const { error: stripeError } = await stripe.redirectToCheckout({ 
-        sessionId 
-      });
+      // ✅ التحويل المباشر إلى Stripe
+      window.location.href = checkoutUrl;
 
-      if (stripeError) {
-        throw stripeError;
-      }
     } catch (err) {
-      const serverMessage = err?.response?.data?.message ||
-                          err?.response?.data?.detail ||
-                          err?.message ||
-                          "حدث خطأ غير متوقع";
-      setError(serverMessage);
-      if (onPaymentError) onPaymentError(serverMessage);
+      const message =
+        err?.message ||
+        "حدث خطأ غير متوقع أثناء محاولة الدفع";
+
+      setError(message);
+      onPaymentError?.(message);
     } finally {
       setLoading(false);
     }
@@ -71,7 +58,7 @@ export default function CheckoutForm({ contract, invoice, onPaymentError }) {
       <div className="stripe-payment-option">
         <button
           type="submit"
-          disabled={loading || !stripe}
+          disabled={loading}
           className="btn btn--lg btn--secondary payment-button"
         >
           {loading ? (

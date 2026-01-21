@@ -158,7 +158,11 @@ export const getDangerousClausesExamples = async () => {
 export const initiatePayment = async (contractId) => { 
   try {
     const res = await api.post(`/payments/stripe/${contractId}/`);
-    return apiResponse(true, res.data);
+    return apiResponse(true, {
+      checkoutUrl: res.data?.stripe_checkout_url,
+      sessionId: res.data?.session_id,
+      paymentId: res.data?.payment_id,
+    });
   } catch (error) {
     const processedError = handleApiError(error, 'initiatePayment');
     return apiResponse(false, null, processedError);
