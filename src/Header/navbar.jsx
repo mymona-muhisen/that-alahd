@@ -4,23 +4,22 @@ import { useState, useRef, useEffect } from "react";
 
 export default function Navbar() {
   const navigate = useNavigate();
-const { user, logout } = useAuth();
+  const { user, logout } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-
-const isAdmin = Boolean(
-  user?.is_staff === true || 
-  user?.is_superuser === true || 
-  user?.is_admin === true
-);
-
+  const isAdmin = Boolean(
+    user?.is_staff === true || 
+    user?.is_superuser === true || 
+    user?.is_admin === true
+  );
 
   const handleLogout = async () => {
     await logout();
     navigate("/login", { replace: true });
   };
-const toggleDropdown = () => {
+
+  const toggleDropdown = () => {
     setDropdownOpen(!dropdownOpen);
   };
 
@@ -28,17 +27,20 @@ const toggleDropdown = () => {
     setDropdownOpen(false);
   };
 
+  const goToHome = () => {
+    navigate("/");
+    closeDropdown();
+  };
+
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (!dropdownRef.current) return;
-
       if (!dropdownRef.current.contains(event.target)) {
         setDropdownOpen(false);
       }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-
     document.addEventListener("touchstart", handleClickOutside);
 
     return () => {
@@ -47,46 +49,42 @@ const toggleDropdown = () => {
     };
   }, []);
 
-const getRoleArabic = () => {
-  if (isAdmin) return "مدير النظام ";
-  if (user?.user_type === "lawyer") return "محامي ";
-  if (user?.user_type === "employee") return "موظف قضائي ";
-  if (user?.user_type === "citizen") return "مواطن ";
-  return "مستخدم";
-};
+  const getRoleArabic = () => {
+    if (isAdmin) return "مدير النظام ";
+    if (user?.user_type === "lawyer") return "محامي ";
+    if (user?.user_type === "employee") return "موظف قضائي ";
+    if (user?.user_type === "citizen") return "مواطن ";
+    return "مستخدم";
+  };
 
   const getInitial = () => {
     const name = user?.full_name || "مستخدم";
     return name.charAt(0);
   };
+
   return (
     <nav className="navbar">
-      {/* ===== Logo ===== */}
       <div className="navbar-left">
         <Link to="/" className="navbar-logo">
           <img src="/favIcon.png" alt="ذات العهد" className="brand-logo" />
-          <span className="brand-name" >
-            ذات العهد
-          </span>
+          <span className="brand-name">ذات العهد</span>
         </Link>
       </div>
 
-      {/* ===== Links ===== */}
       <div className="navbar-center">
-        <Link to="/" className="nav-link">
+        <Link to="/" className="nav-link" title="الرئيسية">
           <i className="fas fa-home"></i>
         </Link>
 
-        <Link to="/createContract" className="nav-link">
+        <Link to="/createContract" className="nav-link" title="إنشاء عقد">
           <i className="fas fa-file-contract"></i>
         </Link>
 
-        <Link to="/profile" className="nav-link">
+        <Link to="/profile" className="nav-link" title="الملف الشخصي">
           <i className="fas fa-user"></i>
         </Link>
       </div>
 
-      {/* ===== User Menu with Dropdown ===== */}
       <div className="navbar-right">
         <div className="user-section" ref={dropdownRef}>
           <button className="user-info-btn" onClick={toggleDropdown}>
@@ -115,12 +113,20 @@ const getRoleArabic = () => {
                   </div>
                   <div className="dropdown-role-badge">
                     {getRoleArabic()}
-                    {isAdmin && " ⚙️"}
+                    {isAdmin}
                   </div>
                 </div>
               </div>
 
               <div className="dropdown-divider"></div>
+
+              <button
+                className="dropdown-item"
+                onClick={goToHome}
+              >
+                <i className="fas fa-home"></i>
+                <span>الرئيسية</span>
+              </button>
 
               <Link
                 to="/profile"
@@ -132,21 +138,12 @@ const getRoleArabic = () => {
               </Link>
 
               <Link
-                to="/settings"
+                to="/createContract"
                 className="dropdown-item"
                 onClick={closeDropdown}
               >
-                <i className="fas fa-cog"></i>
-                <span>الإعدادات</span>
-              </Link>
-
-              <Link
-                to="/my-contracts"
-                className="dropdown-item"
-                onClick={closeDropdown}
-              >
-                <i className="fas fa-file-contract"></i>
-                <span>عقودي</span>
+                <i className="fas fa-plus-circle"></i>
+                <span>إنشاء عقد جديد</span>
               </Link>
 
               {isAdmin && (

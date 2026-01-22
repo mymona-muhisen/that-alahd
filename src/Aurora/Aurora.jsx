@@ -106,7 +106,7 @@ void main() {
 `;
 
 export default function Aurora({
-  colorStops = ["#3366ff", "#6610f2", "#ff9ecb"],
+  colorStops = ["#210491", "#3a4fdd", "#5875f5"],
   amplitude = 1,
   blend = 0.4,
   speed = 0.6,

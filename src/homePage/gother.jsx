@@ -1,7 +1,7 @@
 import MainPg from "./mainPg";
 import ServicesList from "./servicesList";
 import Header from "../Header/header";
-
+import Footer from "./footer";
 export default function gother() {
   return (
     <>
@@ -10,7 +10,10 @@ export default function gother() {
                 title="خدماتنا"
                 subtitle="نقدم مجموعة شاملة من الخدمات القانونية الرقمية لتلبية جميع احتياجاتك."
               />
-      <ServicesList />
+<div id="services-section">
+        <ServicesList />
+      </div>
+             <Footer />
     </>
   );
 }

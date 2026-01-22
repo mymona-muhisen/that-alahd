@@ -67,9 +67,9 @@ export default function App() {
           element={
             <>
               <Gother />
-              <footer>
+              {/* <footer>
                 <p>هل لديك مشروع؟ تواصل معنا!</p>
-              </footer>
+              </footer> */}
             </>
           }
         />
@@ -149,14 +149,10 @@ export default function App() {
           }
         />
 
-        {/* 404 */}
         <Route
           path="*"
           element={
-            <div style={{ padding: 40, textAlign: "center" }}>
-              <h2>404 - الصفحة غير موجودة</h2>
               <Navigate to="/" replace />
-            </div>
           }
         />
       </Routes>

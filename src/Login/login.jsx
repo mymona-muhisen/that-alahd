@@ -160,13 +160,7 @@ export default function LoginPage() {
               </div>
             )}
           </div>
-
-          <div className="login-links">
-            <Link to="/forgot-password">
-              <i className="fas fa-key" /> نسيت كلمة المرور؟
-            </Link>
-          </div>
-
+          
           <button
             type="submit"
             className="btn btn--lg btn--secondary"

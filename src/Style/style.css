@@ -326,7 +326,6 @@ body.modal-open {
   opacity: 0.9;
 }
 
-/* تأثير خط تحت الرابط عند Hover */
 .nav-link::after {
   content: '';
   position: absolute;
@@ -344,7 +343,6 @@ body.modal-open {
   width: 70%;
 }
 
-/* 4. الجزء الأيمن - معلومات المستخدم (تم تحسينه) */
 .navbar-right {
   position: relative;
 }
@@ -1762,7 +1760,6 @@ footer p {
   margin-top: 20px;
   margin: 20px 10px 0px 10px;
 }
-/* Main Page Styles */
 .hero-section {
   position: relative;
   height: 100vh;
@@ -1916,5 +1913,141 @@ padding: 5px;
   
   .modal-actions button {
     width: 100%;
+  }
+}
+.final-cta-section {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #4b6af6 0%, #2a0ba7 100%);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100"><path d="M0,50 Q250,0 500,50 T1000,50 V100 H0 Z" fill="white" opacity="0.1"/></svg>');
+  background-size: cover;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.final-cta-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.final-cta-title {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.final-cta-description {
+  font-size: 1.3rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.final-cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.final-cta-buttons .cta-btn {
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  border: 2px solid transparent;
+}
+
+.final-cta-buttons .cta-btn.primary {
+  background: white;
+  color: #667eea;
+  box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+}
+
+.final-cta-buttons .cta-btn.primary:hover {
+  background: #f8f9fa;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(255,255,255,0.4);
+}
+
+.final-cta-buttons .cta-btn.secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.final-cta-buttons .cta-btn.secondary:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: white;
+  transform: translateY(-3px);
+}
+
+.final-cta-note {
+  font-size: 0.95rem;
+  opacity: 0.8;
+  margin-top: 20px;
+  color: rgba(255,255,255,0.9);
+}
+
+@media (max-width: 768px) {
+  .final-cta-section {
+    padding: 70px 20px;
+  }
+  
+  .final-cta-title {
+    font-size: 2.2rem;
+  }
+  
+  .final-cta-description {
+    font-size: 1.1rem;
+  }
+  
+  .final-cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .final-cta-buttons .cta-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .final-cta-title {
+    font-size: 1.8rem;
+  }
+  
+  .final-cta-description {
+    font-size: 1rem;
   }
 }

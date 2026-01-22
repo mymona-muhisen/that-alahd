@@ -7,9 +7,9 @@ export default function MainPg() {
       <div className="aurora-background">
         <Aurora
           colorStops={[
-            "var(--color-blue-1)",
-            "var(--color-blue-9)",
-            "var(--color-blue-4)",
+            "#4e8df3", 
+            "#c26af2", 
+            "#5875f5",  
           ]}
           amplitude={1}
           blend={0.35}
