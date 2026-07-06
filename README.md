@@ -46,6 +46,12 @@ Routing is protected via custom guards (`ProtectedRoute`, `AuthRoute`, `AdminRou
 
 ---
 
+## 🎥 Project Preview
+
+[![Watch the Demo](https://img.youtube.com/vi/5tygPeZeXeM/0.jpg)](https://youtu.be/5tygPeZeXeM)---
+
+---
+
 ## ▶️ Running Locally
 
 ```bash
