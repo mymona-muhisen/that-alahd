@@ -62,7 +62,6 @@ export default function ProfileAnalytics() {
     <div style={{ padding: 20 }}>
       <h2>إحصائياتي</h2>
 
-      {/* الملخصات */}
       <div style={{ display: "flex", gap: 20, marginTop: 20 }}>
         <div style={{ flex: 1, background: "#f0f2f5", padding: 15, borderRadius: 8 }}>
           <h3>عقود اليوم</h3>
@@ -78,7 +77,6 @@ export default function ProfileAnalytics() {
         </div>
       </div>
 
-      {/* رسم حالة الدفع أولاً */}
       <div style={{ marginTop: 40 }}>
         <h3>حالة الدفع</h3>
         <BarChart width={400} height={250} data={paymentData}>
@@ -91,7 +89,6 @@ export default function ProfileAnalytics() {
         </BarChart>
       </div>
 
-      {/* ثم تطور العقود اليوم */}
       <div style={{ marginTop: 40 }}>
         <h3>تطور العقود اليوم</h3>
         <LineChart width={600} height={300} data={timelineData}>
@@ -103,7 +100,6 @@ export default function ProfileAnalytics() {
         </LineChart>
       </div>
 
-      {/* بيانات النشاط */}
       <div style={{ marginTop: 40 }}>
         <h3>نشاطي</h3>
         <p>أيام نشطة: {activity?.نشاطي?.أيام_نشطة ?? 0}</p>

@@ -1,113 +1,101 @@
-/* ============================================
-   BUTTONS - مستخرج بالكامل من الملف الأصلي
-   ============================================ */
 
-/* ========== 🎯 فئة .btn الأساسية ========== */
 .btn {
-  border-radius: var(--radius-lg); /* 10px */
-  font-weight: var(--font-bold); /* 700 */
+  border-radius: var(--radius-lg); 
+  font-weight: var(--font-bold); 
   cursor: pointer;
-  transition: all var(--transition-fast); /* 0.2s ease */
-  border: var(--border-2) solid; /* 2px solid */
-  padding: var(--space-3) var(--space-5); /* 6px 10px */
-  margin: var(--space-1); /* 2px */
+  transition: all var(--transition-fast);
+  border: var(--border-2) solid; 
+  padding: var(--space-3) var(--space-5);
+  margin: var(--space-1);
 }
 
-/* ========== 📏 أحجام الأزرار ========== */
 .btn--sm {
-  padding: var(--space-3) var(--space-5); /* 6px 10px */
-  font-size: var(--text-base); /* 14px */
+  padding: var(--space-3) var(--space-5); 
+  font-size: var(--text-base); 
 }
 
 .btn--lg {
-  padding: var(--space-5) var(--space-9); /* 10px 18px */
-  font-size: var(--text-md); /* 15px */
+  padding: var(--space-5) var(--space-9); 
+  font-size: var(--text-md); 
 }
 
-/* ========== 🟦 زر Outlined Blue ========== */
 .btn--secondary {
-  background: var(--color-white); /* #ffffff */
-  color: var(--color-blue-1); /* #3366ff */
-  border-color: var(--color-blue-1); /* #3366ff */
+  background: var(--color-white); 
+  color: var(--color-blue-1);
+  border-color: var(--color-blue-1);
 }
 
 .btn--secondary:hover {
-  background: var(--color-blue-1); /* #3366ff */
-  color: var(--color-white); /* #ffffff */
+  background: var(--color-blue-1); 
+  color: var(--color-white); 
 }
 
-/* ========== 🔴 زر Danger ========== */
 .btn--danger {
-  background: var(--color-danger-2); /* #ff4444 */
-  color: var(--color-white); /* #ffffff */
-  border-color: var(--color-danger-2); /* #ff4444 */
+  background: var(--color-danger-2); 
+  color: var(--color-white); 
+  border-color: var(--color-danger-2); 
 }
 
 .btn--danger:hover {
-  background: var(--color-danger-3); /* #cc3333 */
-  border-color: var(--color-danger-3); /* #cc3333 */
+  background: var(--color-danger-3); 
+  border-color: var(--color-danger-3); 
 }
 
-/* ========== 🎯 أزرار حفظ العقود ========== */
 .contract-save-buttons .btn {
-  background: var(--color-white); /* #ffffff */
-  color: var(--color-blue-1); /* #3366ff */
-  border-color: var(--color-blue-1); /* #3366ff */
+  background: var(--color-white); 
+  color: var(--color-blue-1); 
+  border-color: var(--color-blue-1); 
   min-width: 160px;
 }
 
 .contract-save-buttons .btn:hover {
-  background: var(--color-blue-1); /* #3366ff */
-  color: var(--color-white); /* #ffffff */
+  background: var(--color-blue-1); 
+  color: var(--color-white);
 }
 
-/* ========== 📝 زر المسودة ========== */
 .draft-button {
-  background: var(--color-white); /* #ffffff */
-  border: var(--border-1) solid var(--color-blue-6); /* 1px solid #003399 */
-  border-radius: var(--radius-md); /* 8px */
-  padding: var(--space-3) var(--space-5); /* 6px 10px */
-  color: var(--color-blue-6); /* #003399 */
+  background: var(--color-white); 
+  border: var(--border-1) solid var(--color-blue-6); 
+  border-radius: var(--radius-md); 
+  padding: var(--space-3) var(--space-5); 
+  color: var(--color-blue-6); 
 }
 
 .draft-button:hover {
-  background: var(--color-blue-1); /* #3366ff */
-  color: var(--color-white); /* #ffffff */
-  border-color: var(--color-blue-1); /* #3366ff */
+  background: var(--color-blue-1); 
+  color: var(--color-white); 
+  border-color: var(--color-blue-1); 
 }
 
-/* ========== ◀️ زر العودة في المودال ========== */
 .modal-back {
   background: transparent;
   border: none;
-  color: var(--color-gray-1); /* #1a3a5f */
-  font-size: var(--text-xl); /* 18px */
+  color: var(--color-gray-1);
+  font-size: var(--text-xl); 
   cursor: pointer;
 }
 
 .modal-back:hover {
-  color: var(--color-blue-1); /* #3366ff */
+  color: var(--color-blue-1);
 }
 
-/* ========== ❌ زر إغلاق المودال ========== */
 .modal-close {
   background: transparent;
   border: none;
-  font-size: var(--text-3xl); /* 28px */
+  font-size: var(--text-3xl); 
   cursor: pointer;
-  color: var(--color-gray-1); /* #1a3a5f */
-  transition: color var(--transition-fast), transform var(--transition-fast); /* 0.2s ease */
+  color: var(--color-gray-1); 
+  transition: color var(--transition-fast), transform var(--transition-fast); 
 }
 
 .modal-close:hover {
-  color: var(--color-blue-1); /* #3366ff */
+  color: var(--color-blue-1); 
   transform: scale(1.1);
 }
 
-/* ========== 📄 زر القوالب ========== */
 .template-button {
   margin-top: auto;
-  padding-top: var(--space-8); /* 16px */
+  padding-top: var(--space-8); 
   text-align: center;
 }
 
@@ -116,19 +104,18 @@
   justify-content: center;
 }
 
-/* ========== 👤 أزرار التنقل للمستخدم ========== */
 .nav-user .btn {
   display: flex;
   align-items: center;
-  gap: var(--space-4); /* 8px */
-  padding: var(--space-4) var(--space-8); /* 8px 16px */
+  gap: var(--space-4); 
+  padding: var(--space-4) var(--space-8);
   background: rgba(255, 255, 255, 0.2);
   border: var(--border-1) solid rgba(255, 255, 255, 0.3);
-  color: var(--color-white); /* white */
-  border-radius: var(--radius-20); /* 20px */
+  color: var(--color-white);
+  border-radius: var(--radius-20); 
   text-decoration: none;
-  font-size: var(--text-sm); /* 0.9rem */
-  transition: all var(--transition-base); /* 0.3s ease */
+  font-size: var(--text-sm); 
+  transition: all var(--transition-base);
 }
 
 .nav-user .btn:hover {
@@ -136,141 +123,133 @@
   transform: translateY(-2px);
 }
 
-/* ========== 🚪 زر تسجيل الخروج ========== */
 .logout-btn {
   background: transparent;
-  border: var(--border-2) solid var(--color-danger-2); /* 2px solid #ff4444 */
-  color: var(--color-danger-2); /* #ff4444 */
-  padding: var(--space-4) var(--space-8); /* 8px 16px */
-  border-radius: var(--radius-md); /* 8px */
+  border: var(--border-2) solid var(--color-danger-2);
+  color: var(--color-danger-2);
+  padding: var(--space-4) var(--space-8); 
+  border-radius: var(--radius-md);
   cursor: pointer;
-  font-weight: var(--font-semibold); /* 600 */
+  font-weight: var(--font-semibold);
   display: flex;
   align-items: center;
-  gap: var(--space-4); /* 8px */
-  margin-left: var(--space-8); /* 15px */
-  transition: all var(--transition-base); /* 0.3s ease */
+  gap: var(--space-4); 
+  margin-left: var(--space-8); 
+  transition: all var(--transition-base);
 }
 
 .logout-btn:hover {
-  background: var(--color-danger-2); /* #ff4444 */
-  color: var(--color-white); /* white */
+  background: var(--color-danger-2);
+  color: var(--color-white);
 }
 
 .logout-btn i {
-  font-size: var(--text-lg); /* 1rem */
+  font-size: var(--text-lg); 
 }
 
-/* ========== 📞 زر التواصل للمساعدة ========== */
 .help-contact-btn {
   text-decoration: none;
   width: 100%;
 }
 
-/* ========== 🔘 أزرار الوسائط الاجتماعية ========== */
 .social-btn {
   width: 50px;
   height: 50px;
-  border-radius: var(--radius-full); /* 50% */
-  border: var(--border-2) solid var(--color-gray-9); /* 2px solid #e0e9ff */
-  background: var(--color-white); /* white */
+  border-radius: var(--radius-full); 
+  border: var(--border-2) solid var(--color-gray-9);
+  background: var(--color-white); 
   cursor: pointer;
-  font-size: var(--text-2xl); /* 20px */
-  color: var(--color-gray-1); /* #1a3a5f */
+  font-size: var(--text-2xl); 
+  color: var(--color-gray-1);
 }
 
 .social-btn:hover {
-  border-color: var(--color-blue-1); /* #3366ff */
+  border-color: var(--color-blue-1); 
 }
 
-/* ========== 🔘 أزرار التبويب ========== */
 .tab-btn {
   background: none;
   border: none;
-  padding: var(--space-6) var(--space-10); /* 12px 20px */
-  border-radius: var(--radius-md); /* 8px */
+  padding: var(--space-6) var(--space-10); 
+  border-radius: var(--radius-md); 
   cursor: pointer;
-  font-size: var(--text-lg); /* 16px */
-  color: var(--color-gray-16); /* #666 */
-  transition: all var(--transition-base); /* 0.3s */
+  font-size: var(--text-lg); 
+  color: var(--color-gray-16); 
+  transition: all var(--transition-base); 
   display: flex;
   align-items: center;
-  gap: var(--space-4); /* 8px */
+  gap: var(--space-4); 
 }
 
 .tab-btn:hover {
-  background: var(--color-gray-26); /* #f5f5f5 */
-  color: var(--color-blue-3); /* #2059d5 */
+  background: var(--color-gray-26); 
+  color: var(--color-blue-3); 
 }
 
 .tab-btn.active {
-  background: var(--color-blue-3); /* #2059d5 */
-  color: var(--color-white); /* white */
+  background: var(--color-blue-3); 
+  color: var(--color-white); 
 }
 
-/* ========== 🎛️ أزرار القائمة المنسدلة ========== */
 .dropdown-item {
   display: flex;
   align-items: center;
-  gap: var(--space-6); /* 12px */
-  padding: var(--space-7) var(--space-10); /* 14px 20px */
+  gap: var(--space-6); 
+  padding: var(--space-7) var(--space-10); 
   text-decoration: none;
-  color: var(--color-gray-15); /* #555 */
-  transition: all var(--transition-fast); /* 0.2s ease */
+  color: var(--color-gray-15);
+  transition: all var(--transition-fast); 
   cursor: pointer;
   border: none;
   background: none;
   width: 100%;
   text-align: right;
-  font-family: var(--font-primary); /* 'Almarai', sans-serif */
-  font-size: var(--text-sm); /* 0.95rem */
+  font-family: var(--font-primary); 
+  font-size: var(--text-sm); 
 }
 
 .dropdown-item i {
   width: 20px;
-  color: var(--color-gray-16); /* #666 */
-  font-size: var(--text-lg); /* 1rem */
+  color: var(--color-gray-16);
+  font-size: var(--text-lg); 
   text-align: center;
 }
 
 .dropdown-item:hover {
-  background: var(--color-gray-5); /* #f8f9fa */
-  color: var(--color-blue-3); /* #2059d5 */
+  background: var(--color-gray-5); 
+  color: var(--color-blue-3); 
 }
 
 .dropdown-item:hover i {
-  color: var(--color-blue-3); /* #2059d5 */
+  color: var(--color-blue-3);
 }
 
-/* ========== 🚪 عنصر تسجيل الخروج في القائمة ========== */
 .logout-item {
-  color: var(--color-danger); /* #dc3545 */
+  color: var(--color-danger); 
 }
 
 .logout-item i {
-  color: var(--color-danger); /* #dc3545 */
+  color: var(--color-danger); 
 }
 
 .logout-item:hover {
   background: rgba(220, 53, 69, 0.05);
-  color: var(--color-danger-4); /* #bd2130 */
+  color: var(--color-danger-4);
 }
 
 .logout-item:hover i {
-  color: var(--color-danger-4); /* #bd2130 */
+  color: var(--color-danger-4); 
 }
 
-/* ========== 👆 زر معلومات المستخدم ========== */
 .user-info-btn {
   background: none;
   border: none;
-  padding: var(--space-16) var(--space-20); /* 30px */
-  margin: var(--space-5); /* 10px */
+  padding: var(--space-16) var(--space-20); 
+  margin: var(--space-5); 
   cursor: pointer;
   font-family: inherit;
 }
 
-/* ========== 🛒 أزرار صفحة الدفع ========== */
 .payment-btn {
   width: 100%;
   padding: var(--space-6) var(--space-8);
@@ -295,34 +274,6 @@
   opacity: var(--opacity-70);
 }
 
-/* ========== 📱 تصميم متجاوب للأزرار ========== */
-@media (max-width: 768px) {
-  .btn--lg {
-    padding: var(--space-4) var(--space-6); /* 8px 12px */
-    font-size: var(--text-base); /* 14px */
-  }
-  
-  .nav-user .btn {
-    padding: var(--space-3) var(--space-5); /* 6px 10px */
-    font-size: var(--text-xs); /* 0.8rem */
-  }
-  
-  .logout-btn {
-    padding: var(--space-3) var(--space-6); /* 6px 12px */
-    margin-left: var(--space-4); /* 8px */
-  }
-}
-
-@media (max-width: 600px) {
-  .btn {
-    padding: var(--space-2) var(--space-4); /* 4px 8px */
-    font-size: var(--text-sm); /* 13px */
-  }
-  
-  .contract-save-buttons .btn {
-    min-width: 120px;
-  }
-}
 .cta-btn {
   display: inline-flex;
   align-items: center;

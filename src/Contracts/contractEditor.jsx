@@ -677,7 +677,7 @@ async function handleSign() {
                 className="btn btn--lg btn--secondary"
                 onClick={handleSaveToBackend}
               >
-                حفظ العقد على الخادم
+                حفظ العقد كمسودة
               </button>
             </div>
             <div className="contract-sign-buttons">

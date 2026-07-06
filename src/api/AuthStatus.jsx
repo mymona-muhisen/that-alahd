@@ -78,38 +78,6 @@ export function AuthProvider({ children }) {
       throw error;
     }
   };
-  const syncUserProfile = async () => {
-  try {
-    const res = await fetch(
-      `${import.meta.env.VITE_API_BASE_URL}/users/profile/`,
-      {
-        headers: {
-          Authorization: `Bearer ${getStoredAuth()?.token}`,
-        },
-      }
-    );
-
-    if (!res.ok) throw new Error();
-
-    const user = await res.json();
-
-    const updated = {
-      ...getStoredAuth(),
-      user,
-    };
-
-    localStorage.setItem("auth", JSON.stringify(updated));
-
-    setAuth(prev => ({
-      ...prev,
-      user,
-      loading: false,
-    }));
-  } catch {
-    clearAll();
-  }
-};
-
 
   const startAutoRefresh = () => {
     const interval = setInterval(async () => {

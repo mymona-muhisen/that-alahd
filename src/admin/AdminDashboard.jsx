@@ -91,7 +91,6 @@ export default function AdminDashboard() {
   return (
     <div className="admin-dashboard-container">
 
-      {/* Header */}
       <div className="admin-dashboard-header">
         <h1>
           <i className="fas fa-tachometer-alt"></i> 
@@ -106,7 +105,6 @@ export default function AdminDashboard() {
         </button>
       </div>
 
-      {/* Tabs */}
       <div className="admin-dashboard-tabs">
         <button 
           onClick={() => setActiveTab("overview")} 
@@ -125,7 +123,6 @@ export default function AdminDashboard() {
 
       </div>
 
-      {/* Overview */}
       {activeTab === "overview" && (
         <div className="admin-dashboard-overview">
 
@@ -171,7 +168,6 @@ export default function AdminDashboard() {
             </ResponsiveContainer>
           </div>
 
-          {/* General Stats */}
           <div className="admin-dashboard-general-stats">
             <h3>
               <i className="fas fa-chart-bar"></i>
@@ -219,7 +215,6 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* Financial */}
       {activeTab === "financial" && (
         <div className="admin-dashboard-tab-content">
           <h3>
@@ -259,7 +254,6 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          {/* تفاصيل إضافية */}
           <div className="financial-details-section">
             <h4>
               <i className="fas fa-info-circle"></i>

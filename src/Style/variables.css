@@ -153,7 +153,6 @@
   --font-secondary: "Tajawal", sans-serif;
   --font-monospace: monospace;
   
-  /* = Font Sizes */
   --text-xs: 12px;
   --text-sm: 13px;
   --text-base: 14px;
@@ -167,7 +166,6 @@
   --text-6xl: 40px;
   --text-7xl: 48px;
   
-  /* Spacing  */
   --space-1: 2px;
   --space-2: 4px;
   --space-3: 6px;
@@ -193,7 +191,6 @@
   --space-56: 112px;
   --space-64: 128px;
   
-  /*  Dimensions  */
   --navbar-height: 70px;
   --sidebar-width: 350px;
   --container-width: 1200px;

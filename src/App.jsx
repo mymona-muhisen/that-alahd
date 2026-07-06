@@ -67,9 +67,6 @@ export default function App() {
           element={
             <>
               <Gother />
-              {/* <footer>
-                <p>هل لديك مشروع؟ تواصل معنا!</p>
-              </footer> */}
             </>
           }
         />

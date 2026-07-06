@@ -1,8 +1,3 @@
-/* ============================================
-   LAYOUT - مستخرج بالكامل من الملف الأصلي
-   ============================================ */
-
-/* ========== 📐 الحاويات الرئيسية ========== */
 .contract-list {
   padding: 100px 0px 0px;
   gap: 30px;
@@ -32,7 +27,6 @@
   gap: 20px;
 }
 
-/* ========== 🏗️ تخطيط النموذج ========== */
 .form-row-two {
   display: grid;
   grid-template-columns: 1fr 320px;
@@ -67,7 +61,6 @@
   align-items: center;
 }
 
-/* ========== 🎨 تخطيط تسجيل الدخول ========== */
 .login-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -102,7 +95,6 @@
   flex-direction: column;
 }
 
-/* ========== 🏪 تخطيط صفحة الدفع ========== */
 .checkout-page-container {
   max-width: 1200px;
   margin: 0 auto;
@@ -145,7 +137,6 @@
   margin-left: 20px;
 }
 
-/* ========== 📊 تخطيط الملف الشخصي ========== */
 .profile-container {
   max-width: 1200px;
   margin: 0 auto;
@@ -181,7 +172,6 @@
   margin-top: 30px;
 }
 
-/* ========== 🧩 تخطيط البطاقات والعناصر ========== */
 .contract-actions {
   display: flex;
   gap: 10px;
@@ -223,7 +213,6 @@
   border-radius: 8px;
 }
 
-/* ========== 🎭 تخطيط المودال ========== */
 .modal-header {
   display: flex;
   justify-content: space-between;
@@ -237,7 +226,6 @@
   text-align: center;
 }
 
-/* ========== ❗ تخطيط الأخطاء ========== */
 .empty-state {
   text-align: center;
   padding: 60px 20px;
@@ -250,8 +238,203 @@
   color: #666;
 }
 
-/* ========== 📱 التصميم المتجاوب ========== */
 @media (max-width: 992px) {
+    .user-dropdown {
+    right: 0; 
+    left: auto; 
+    width: 250px;
+  }
+  
+  .brand-name {
+    font-size: 1.4rem;
+  }
+  .navbar {
+    padding: 0 1.5rem;
+  }
+  
+  .brand-name {
+    display: none;
+  }
+  
+  .navbar-logo {
+    gap: 10px;
+  }
+  
+  .navbar-center {
+    gap: 20px;
+    left: 45%;
+  }
+  
+  .nav-link span {
+    display: none;
+  }
+  
+  .nav-link {
+    padding: 10px;
+  }
+  
+  .user-info-btn {
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .btn--lg {
+    padding: var(--space-4) var(--space-6); 
+    font-size: var(--text-base); 
+  }
+  
+  .nav-user .btn {
+    padding: var(--space-3) var(--space-5); 
+    font-size: var(--text-xs); 
+  }
+  
+  .logout-btn {
+    padding: var(--space-3) var(--space-6); 
+    margin-left: var(--space-4); 
+  }
+  .profile-card {
+flex-direction: column;
+text-align: center;
+}
+
+.profile-avatar {
+margin: 0 auto;
+}
+
+.contracts-grid {
+grid-template-columns: 1fr;
+}
+
+.info-grid {
+grid-template-columns: 1fr;
+}
+
+.payment-info-card,
+.contract-summary-card {
+padding: var(--space-6);
+}
+  .contract-form {
+padding: var(--space-6);
+}
+
+.contract-form-items {
+padding: var(--space-6);
+}
+
+.user-type-options {
+gap: var(--space-3);
+}
+   .final-cta-section {
+    padding: 70px 20px;
+  }
+  
+  .final-cta-title {
+    font-size: 2.2rem;
+  }
+  
+  .final-cta-description {
+    font-size: 1.1rem;
+  }
+  
+  .final-cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .final-cta-buttons .cta-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+  .contract-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .dangerous-examples-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-content {
+    width: 95%;
+    margin: 10px;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+  
+  .modal-actions button {
+    width: 100%;
+  }
+   .admin-dashboard-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .admin-dashboard-tabs {
+    flex-direction: column;
+  }
+  
+  .admin-dashboard-charts-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .admin-dashboard-chart-container {
+    padding: 15px;
+  }
+  
+  .admin-dashboard-cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  
+  .admin-dashboard-users-summary {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .navbar {
+    padding: 0 1rem;
+    height: 65px;
+  }
+  
+  .navbar-center {
+    position: static;
+    transform: none;
+    margin-left: 20px;
+    gap: 15px;
+  }
+  
+  .nav-link i {
+    font-size: 18px;
+  }
+  
+  .user-info-btn {
+    min-width: 180px;
+    padding: 5px 12px 5px 15px;
+  }
+  
+  .user-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+  
+  .user-name {
+    font-size: 13px;
+    max-width: 100px;
+  }
+  
+  .user-role {
+    font-size: 10px;
+    max-width: 100px;
+  }
+  
+  .user-dropdown {
+    width: 280px;
+    right: 0;
+    left: auto;
+    transform: none;
+  }
   .services-list {
     grid-template-columns: repeat(2, 300px);
     gap: 36px;
@@ -292,9 +475,48 @@
   .profile-stats {
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   }
-}
-
-@media (max-width: 768px) {
+    .navbar {
+    padding: 0 10px;
+  }
+  
+  .nav-links {
+    gap: 10px;
+  }
+  
+  .nav-link {
+    padding: 8px 10px;
+    min-width: 60px;
+  }
+  
+  .nav-link-text {
+    font-size: 0.75rem;
+  }
+  
+  .nav-link i {
+    font-size: 1rem;
+  }
+  
+  .user-info {
+    min-width: auto;
+    padding: 6px 12px;
+  }
+  
+  .user-name {
+    display: none;
+  }
+  
+  .user-role {
+    display: none;
+  }
+  
+  .user-dropdown {
+    left: 0;
+    width: 250px;
+  }
+  
+  .brand-text {
+    font-size: 1.2rem;
+  }
   .form-row-two,
   .form-row-three {
     grid-template-columns: 1fr;
@@ -327,6 +549,114 @@
 }
 
 @media (max-width: 600px) {
+   .btn {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+  }
+  
+  .contract-save-buttons .btn {
+    min-width: 120px;
+  }
+  .project-card {
+padding: var(--space-6);
+}
+
+.stat-card {
+padding: var(--space-6);
+}
+
+.contract-card {
+padding: var(--space-6);
+}
+
+.error-container {
+padding: var(--space-8);
+}
+  .form-row-two,
+.form-row-three {
+grid-template-columns: 1fr;
+}
+
+.input-row {
+grid-template-columns: 1fr;
+gap: var(--space-6);
+margin-left: 0;
+}
+
+.input-group {
+margin-left: 0;
+}
+
+.login-input,
+.payment-input {
+padding: var(--space-4);
+font-size: var(--text-base);
+}
+
+.radio-custom {
+padding: var(--space-4) var(--space-6);
+}
+
+.clauses-field {
+flex-direction: column;
+align-items: stretch;
+}
+
+.clauses-numbers {
+text-align: right;
+margin-bottom: var(--space-2);
+}
+  .navbar-center {
+    gap: 10px;
+    margin-left: 10px;
+  }
+  
+  .user-info-btn {
+    min-width: 160px;
+    gap: 8px;
+  }
+  
+  .user-details {
+    margin: 0 8px;
+  }
+  
+  .dropdown-header {
+    padding: 18px;
+  }
+  
+  .dropdown-avatar {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+  
+  .dropdown-name {
+    font-size: 15px;
+  }
+   .nav-link-text {
+    display: none;
+  }
+  
+  .nav-link {
+    min-width: 50px;
+  }
+  
+  .brand-text {
+    display: none;
+  }
+  
+  .login-card {
+    padding: 30px 20px;
+    margin: 10px 20px;
+  }
+  
+  .login-header h2 {
+    font-size: 24px;
+  }
+  
+  .login-form {
+    margin: 0 10px;
+  }
   .services-list {
     grid-template-columns: 300px;
     gap: 20px;

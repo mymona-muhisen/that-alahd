@@ -31,7 +31,6 @@ export default function CheckoutForm({ contract, invoice, onPaymentError }) {
         throw new Error("لم يتم استلام رابط الدفع من الخادم");
       }
 
-      // ✅ التحويل المباشر إلى Stripe
       window.location.href = checkoutUrl;
 
     } catch (err) {
