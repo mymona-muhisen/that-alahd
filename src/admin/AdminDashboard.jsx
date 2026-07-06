@@ -61,7 +61,7 @@ export default function AdminDashboard() {
     { 
       name: 'مدفوعة', 
       value: stats.daily.paid_invoices, 
-      color: '#00C49F'
+      color: 'var(--color-accent-teal)'
     },
     { 
       name: 'معلقة', 
@@ -71,7 +71,7 @@ export default function AdminDashboard() {
     { 
       name: 'إجمالي', 
       value: stats.daily.total_invoices, 
-      color: 'var(--color-blue-1)'
+      color: 'var(--color-primary-500)'
     }
   ] : [];
 
@@ -142,7 +142,7 @@ export default function AdminDashboard() {
             <h3>الفواتير اليومية</h3>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={invoiceData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-light)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-neutral-300)" />
                 <XAxis 
                   dataKey="name" 
                   stroke="var(--text-muted)"
@@ -152,10 +152,10 @@ export default function AdminDashboard() {
                 />
                 <Tooltip 
                   contentStyle={{
-                    background: 'var(--bg-primary)',
-                    border: '1px solid var(--border-light)',
+                    background: 'var(--color-white)',
+                    border: '1px solid var(--color-neutral-300)',
                     borderRadius: '8px',
-                    color: 'var(--text-primary)'
+                    color: 'var(--color-neutral-900)'
                   }}
                 />
                 <Legend />

@@ -66,7 +66,7 @@ export default function ContractList() {
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <h3>
-                <i className="fas fa-exclamation-triangle" style={{ color: "#dc3545", marginLeft: "8px" }}></i>
+                <i className="fas fa-exclamation-triangle" style={{ color: "var(--color-danger)", marginLeft: "8px" }}></i>
                 أمثلة البنود الخطرة في العقود
               </h3>
               <button 
@@ -90,8 +90,8 @@ export default function ContractList() {
                     className="example-card"
                     style={{
                       borderLeft: `4px solid ${
-                        example.risk_level === 'high' ? '#dc3545' : 
-                        example.risk_level === 'medium' ? '#ffc107' : '#28a745'
+                        example.risk_level === 'high' ? 'var(--color-danger)' : 
+                        example.risk_level === 'medium' ? 'var(--color-warning)' : 'var(--color-success)'
                       }`
                     }}
                   >

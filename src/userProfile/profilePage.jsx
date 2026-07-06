@@ -280,15 +280,15 @@ const [userSignature, setUserSignature] = useState({
                                 <div className="signature-section" style={{
                   marginTop: '30px',
                   padding: '20px',
-                  background: '#f8f9fa',
+                  background: 'var(--color-neutral-100)',
                   borderRadius: '10px',
-                  border: '1px solid #e9ecef'
+                  border: '1px solid var(--color-neutral-200)'
                 }}>
                   <h3 style={{ 
                     display: 'flex', 
                     alignItems: 'center', 
                     gap: '10px',
-                    color: '#1e3c72',
+                    color: 'var(--color-navy-500)',
                     marginBottom: '15px'
                   }}>
                     <i className="fas fa-signature"></i>
@@ -321,12 +321,12 @@ const [userSignature, setUserSignature] = useState({
                             gap: '8px',
                             marginBottom: '8px'
                           }}>
-                            <i className="fas fa-key" style={{ color: '#1e3c72' }}></i>
+                            <i className="fas fa-key" style={{ color: 'var(--color-navy-500)' }}></i>
                             <strong>المفتاح العام:</strong>
                             <span style={{
                               fontFamily: 'monospace',
                               fontSize: '0.9rem',
-                              background: '#fff',
+                              background: 'var(--color-white)',
                               padding: '4px 8px',
                               borderRadius: '4px',
                               border: '1px solid #ddd'
@@ -369,8 +369,8 @@ const [userSignature, setUserSignature] = useState({
                       <div style={{ 
                         marginTop: '15px',
                         fontSize: '0.9rem',
-                        color: '#666',
-                        background: '#fff',
+                        color: 'var(--color-neutral-600)',
+                        background: 'var(--color-white)',
                         padding: '10px',
                         borderRadius: '6px',
                         border: '1px dashed #ddd'
@@ -383,7 +383,7 @@ const [userSignature, setUserSignature] = useState({
                     <div className="no-signature" style={{
                       textAlign: 'center',
                       padding: '20px',
-                      background: '#fff',
+                      background: 'var(--color-white)',
                       borderRadius: '8px',
                       border: '2px dashed #ddd'
                     }}>

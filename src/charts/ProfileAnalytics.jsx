@@ -85,7 +85,7 @@ export default function ProfileAnalytics() {
           <YAxis />
           <Tooltip />
           <Legend />
-          <Bar dataKey="value" fill="#1e3c72" />
+          <Bar dataKey="value" fill="var(--color-navy-500)" />
         </BarChart>
       </div>
 
@@ -96,7 +96,7 @@ export default function ProfileAnalytics() {
           <XAxis dataKey="date" />
           <YAxis />
           <Tooltip />
-          <Line type="monotone" dataKey="count" stroke="#1e3c72" />
+          <Line type="monotone" dataKey="count" stroke="var(--color-navy-500)" />
         </LineChart>
       </div>
 

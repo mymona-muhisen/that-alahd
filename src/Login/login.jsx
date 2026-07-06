@@ -101,7 +101,7 @@ export default function LoginPage() {
 
           <h2>
             مرحباً بعودتك إلى{" "}
-            <span style={{ color: "#2059d5" }}>ذات العهد</span>
+            <span style={{ color: "var(--color-primary-600)" }}>ذات العهد</span>
           </h2>
 
           <p>سجل الدخول للاستمرار في استخدام خدماتنا القانونية</p>

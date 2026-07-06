@@ -216,7 +216,7 @@ export default function SignUpPage() {
             />
           </div>
           <h2>
-            أنشئ حسابك في <span style={{ color: "#2059d5" }}>ذات العهد</span>
+            أنشئ حسابك في <span style={{ color: "var(--color-primary-600)" }}>ذات العهد</span>
           </h2>
           <p>انضم إلينا للاستفادة من جميع خدماتنا القانونية</p>
         </div>
@@ -342,7 +342,7 @@ export default function SignUpPage() {
               <div className="loading-types" style={{ 
                 padding: "15px", 
                 textAlign: "center",
-                backgroundColor: "var(--color-gray-10)",
+                backgroundColor: "var(--color-primary-50)",
                 borderRadius: "8px",
                 marginTop: "10px"
               }}>

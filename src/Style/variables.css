@@ -1,37 +1,86 @@
 :root {
   direction: rtl;
-  
-  --color-blue-1: #3366ff;
-  --color-blue-2: #1a40cc;
-  --color-blue-3: #2059d5;
-  --color-blue-4: #113366;
+
+  /* ============================================
+     SEMANTIC COLOR SYSTEM (canonical — use these)
+     ============================================ */
+
+  /* Primary brand blue */
+  --color-primary-900: #061546;
+  --color-primary-800: #113366;
+  --color-primary-700: #1a40cc;
+  --color-primary-600: #2059d5;
+  --color-primary-500: #3366ff; /* main brand color */
+  --color-primary-400: #4a90e2;
+  --color-primary-100: #e0e9ff;
+  --color-primary-50:  #f0f4ff;
+  --color-primary-25:  #f8faff;
+
+  /* Navy — secondary dark surfaces (headers, footer, dark sections) */
+  --color-navy-900: #1a3a5f;
+  --color-navy-700: #2b4c7e;
+  --color-navy-600: #2c5298;
+  --color-navy-500: #1e3c72;
+
+  /* Neutral gray scale */
+  --color-neutral-900: #333333;
+  --color-neutral-600: #666666;
+  --color-neutral-500: #666d80;
+  --color-neutral-400: #a0aec0;
+  --color-neutral-300: #dee2e6;
+  --color-neutral-200: #e9ecef;
+  --color-neutral-100: #f8f9fa;
+  --color-neutral-50:  #fbfdff;
+
+  /* Accent (charts / highlights) */
+  --color-accent-teal: #00c49f;
+  --color-accent-orange: #ff9800;
+
+  /* Base */
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Status */
+  --color-success: #28a745;
+  --color-warning: #ffc107;
+  --color-danger: #dc3545;
+
+  /* ============================================
+     LEGACY ALIASES (kept for anything not yet
+     migrated — new code should use tokens above)
+     ============================================ */
+
+  --color-blue-1: var(--color-primary-500);
+  --color-blue-2: var(--color-primary-700);
+  --color-blue-3: var(--color-primary-600);
+  --color-blue-4: var(--color-primary-800);
   --color-blue-5: #2255cc;
   --color-blue-6: #003399;
-  --color-blue-7: #4a90e2;
+  --color-blue-7: var(--color-primary-400);
   --color-blue-8: #2c5aa0;
   --color-blue-9: #635bff;
-  --color-blue-10: #061546;
+  --color-blue-10: var(--color-primary-900);
   
-  --color-gray-1: #1a3a5f;
-  --color-gray-2: #2b4c7e;
-  --color-gray-3: #666d80;
+  --color-gray-1: var(--color-navy-900);
+  --color-gray-2: var(--color-navy-700);
+  --color-gray-3: var(--color-neutral-500);
   --color-gray-4: #f6f9fc;
-  --color-gray-5: #f8f9fa;
-  --color-gray-6: #e9ecef;
-  --color-gray-7: #dee2e6;
+  --color-gray-5: var(--color-neutral-100);
+  --color-gray-6: var(--color-neutral-200);
+  --color-gray-7: var(--color-neutral-300);
   --color-gray-8: #e5e7eb;
-  --color-gray-9: #e0e9ff;
-  --color-gray-10: #f0f4ff;
+  --color-gray-9: var(--color-primary-100);
+  --color-gray-10: var(--color-primary-50);
   --color-gray-11: #f3f4f6;
   --color-gray-12: #e1e5e9;
   --color-gray-13: #3e485f;
   --color-gray-14: #4b5563;
   --color-gray-15: #555;
-  --color-gray-16: #666;
+  --color-gray-16: var(--color-neutral-600);
   --color-gray-17: #777;
   --color-gray-18: #888;
   --color-gray-19: #999;
-  --color-gray-20: #a0aec0;
+  --color-gray-20: var(--color-neutral-400);
   --color-gray-21: #c9c9c9;
   --color-gray-22: #d1d1d1;
   --color-gray-23: #dddddd;
@@ -39,18 +88,16 @@
   --color-gray-25: #f2f2f2;
   --color-gray-26: #f5f5f5;
   --color-gray-27: #f9fafb;
-  --color-gray-28: #fbfdff;
+  --color-gray-28: var(--color-neutral-50);
   --color-gray-29: #fcfcfc;
   --color-gray-30: #fefefe;
   
-  --color-white: #ffffff;
   --color-white-transparent-1: rgba(255, 255, 255, 0.1);
   --color-white-transparent-2: rgba(255, 255, 255, 0.2);
   --color-white-transparent-3: rgba(255, 255, 255, 0.3);
   --color-white-transparent-9: rgba(255, 255, 255, 0.9);
   --color-white-transparent-95: rgba(255, 255, 255, 0.95);
   
-  --color-black: #000000;
   --color-black-transparent-1: rgba(0, 0, 0, 0.1);
   --color-black-transparent-5: rgba(0, 0, 0, 0.05);
   --color-black-transparent-8: rgba(0, 0, 0, 0.08);
@@ -58,18 +105,15 @@
   --color-black-transparent-25: rgba(15, 23, 42, 0.25);
   --color-black-transparent-55: rgba(15, 23, 42, 0.55);
   
-  --color-success: #28a745;
   --color-success-light: #d4edda;
   --color-success-dark: #155724;
   --color-success-1e7e34: #1e7e34;
   
-  --color-warning: #ffc107;
   --color-warning-light: #fff3cd;
   --color-warning-dark: #856404;
   --color-warning-2: #cc8800;
   --color-warning-cc7700: #cc7700;
   
-  --color-danger: #dc3545;
   --color-danger-light: #ffeeee;
   --color-danger-dark: #990000;
   --color-danger-2: #ff4444;
@@ -81,7 +125,7 @@
   --color-info: #17a2b8;
   --color-info-2: #93c5ff;
   
-  --color-orange: #ff9900;
+  --color-orange: var(--color-accent-orange);
   --color-orange-2: #cc7700;
   --color-orange-3: #cc8800;
   --color-purple: #6f42c1;
@@ -90,15 +134,15 @@
   --color-cyan: #93c5ff;
   --color-indigo: #6610f2;
   
-  --text-dark: #333333;
-  --text-light: #ffffff;
+  --text-dark: var(--color-neutral-900);
+  --text-light: var(--color-white);
   --text-muted: rgba(255, 255, 255, 0.95);
   --text-383d41: #383d41;
   
-  --gradient-blue: linear-gradient(135deg, #3366ff 0%, #1a40cc 100%);
-  --gradient-blue-light: linear-gradient(135deg, #ffffff, #f8faff);
-  --gradient-dark: linear-gradient(135deg, #3366ff 0%, #061546 100%);
-  --gradient-gray-blue: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  --gradient-blue: linear-gradient(135deg, var(--color-primary-500) 0%, var(--color-primary-700) 100%);
+  --gradient-blue-light: linear-gradient(135deg, var(--color-white), var(--color-primary-25));
+  --gradient-dark: linear-gradient(135deg, var(--color-primary-500) 0%, var(--color-primary-900) 100%);
+  --gradient-gray-blue: linear-gradient(135deg, var(--color-neutral-100) 0%, var(--color-neutral-200) 100%);
   --gradient-blue-transparent: linear-gradient(
     135deg,
     rgba(51, 102, 255, 0.08),
@@ -106,13 +150,13 @@
   );
   --gradient-footer: linear-gradient(
     135deg,
-    #1a3a5f 0%,
-    #1a3a5f 25%,
-    #1a40cc 50%,
-    #1a3a5f 75%,
-    #1a3a5f 100%
+    var(--color-navy-900) 0%,
+    var(--color-navy-900) 25%,
+    var(--color-primary-700) 50%,
+    var(--color-navy-900) 75%,
+    var(--color-navy-900) 100%
   );
-  --gradient-scrollbar: linear-gradient(to right, transparent, #e0e9ff, transparent);
+  --gradient-scrollbar: linear-gradient(to right, transparent, var(--color-primary-100), transparent);
   
   --shadow-card: 0 4px 12px rgba(43, 76, 126, 0.08);
   --shadow-card-hover: 0 5px 15px rgba(0, 0, 0, 0.2);
